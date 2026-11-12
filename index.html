@@ -1998,6 +1998,54 @@ body:not(.paa-forside) .hv-dots{bottom:7px}
 .mk3-fk-tekst{margin:0;font-size:14px;line-height:1.55;color:#33362d}
 .mk3-fk.mk2-aaben{border-color:#c9a84c}
 @media(prefers-reduced-motion:reduce){.hv-track,.hv-slide,.hv-ball,.hv-copy,.hv-bg{animation:none!important;transition:none!important}.hv-intro .hv-ball{opacity:1;transform:none}}
+/* ═══ DIN VEJ TIL GOLFKORTET (Forløbet) – syv foldbare trin + "Hvad gør jeg, hvis …?" ═══ */
+.vej{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.vej-intro{font-size:14px;line-height:1.5;color:#5c4e2e;margin:-4px 0 14px}
+.vej-kort{background:#fff;border:1px solid #e3d5a8;border-radius:var(--r-md);box-shadow:0 1px 4px rgba(0,0,0,.07);overflow:hidden;transition:border-color .25s,box-shadow .25s}
+.vej-kort.aaben{border-color:#c9a84c;box-shadow:0 3px 12px rgba(143,109,31,.18)}
+.vej-h{margin:0;font:inherit}
+.vej-knap{width:100%;min-height:58px;display:flex;align-items:center;gap:13px;padding:11px 14px;background:transparent;border:0;margin:0;text-align:left;font:inherit;color:#1a3d1a;cursor:pointer;-webkit-tap-highlight-color:rgba(201,168,76,.22);touch-action:manipulation}
+.vej-kort.aaben .vej-knap{background:linear-gradient(180deg,#fbf6ea,#f6efd9)}
+.vej-knap:focus-visible{outline:3px solid #c9a84c;outline-offset:-3px}
+.vej-nr{flex:none;width:34px;height:34px;border-radius:50%;background:#1a3d1a;color:#c9a84c;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;transition:background .25s,color .25s}
+.vej-kort.aaben .vej-nr{background:#c9a84c;color:#1a3d1a}
+.vej-navn{flex:1;min-width:0;font-size:15.5px;font-weight:700;line-height:1.25}
+.vej-pil{flex:none;width:11px;height:11px;border-right:2.5px solid #c9a84c;border-bottom:2.5px solid #c9a84c;transform:rotate(45deg) translate(-2px,-2px);transition:transform .3s}
+.vej-kort.aaben .vej-pil{transform:rotate(-135deg) translate(-2px,-2px)}
+.vej-panel{overflow:hidden}
+.vej-indre{padding:14px 16px 16px;border-top:1px solid #efe5c6;font-size:14px;line-height:1.6;color:#3d3d3d}
+/* Med JavaScript er alle trin lukkede som udgangspunkt (uden JavaScript står de åbne og kan læses) */
+.vej-js .vej-panel{max-height:0;visibility:hidden;transition:max-height .35s ease,visibility 0s linear .35s}
+.vej-js .vej-kort.aaben .vej-panel{visibility:visible;transition:max-height .35s ease,visibility 0s}
+.vej-rk{margin:0 0 13px}
+.vej-rk:last-child{margin-bottom:0}
+.vej-lbl{display:block;font-size:10.5px;letter-spacing:1.6px;text-transform:uppercase;color:#8a7a5a;font-weight:700;margin-bottom:3px}
+.vej-rk p{margin:0}
+.vej-rk p+p{margin-top:6px}
+.vej-ul{list-style:none;margin:2px 0 0;padding:0}
+.vej-ul li{position:relative;padding:3px 0 3px 20px}
+.vej-ul li::before{content:"";position:absolute;left:3px;top:.72em;width:7px;height:7px;background:#c9a84c;transform:rotate(45deg)}
+.vej-indre a.vej-tlf{color:#1a3d1a;font-weight:700;text-decoration:underline;text-decoration-color:#c9a84c;text-underline-offset:3px;white-space:nowrap;display:inline-block;padding:2px 0}
+.vej-note{margin:12px 0 0;padding:11px 13px;background:#fbf6ea;border:1px solid #e3d5a8;border-left:4px solid #c9a84c;border-radius:var(--r-sm);color:#4a3f20}
+.vej-note b{color:#1a3d1a}
+.vej-note.vej-vigtig{background:#1a3d1a;border-color:#1a3d1a;border-left-color:#c9a84c;color:#fff}
+.vej-note.vej-vigtig b{color:#e9c98b}
+.vej-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.vej-chips span{padding:4px 11px;border-radius:999px;background:#eef3e4;border:1px solid #c9d8b4;color:#1a3d1a;font-size:13px;font-weight:600}
+.vej-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:46px;margin:12px 0 0;padding:10px 14px;border-radius:var(--r-sm);border:1.5px solid #1a3d1a;background:#1a3d1a;color:#fff;font-weight:600;font-size:14px;line-height:1.25;font-family:inherit;text-decoration:none;text-align:center;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:rgba(201,168,76,.3)}
+.vej-btn:active{background:#2d5a2d}
+.vej-btn.vej-lys{background:#fffaf0;color:#1a3d1a;border-color:#c9a84c}
+.vej-btn.vej-lys:active{background:#f6efd9}
+.vej-btn:focus-visible{outline:3px solid #c9a84c;outline-offset:2px}
+.vej-spm{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+.vej-q{background:#fff;border-radius:var(--r-md);padding:15px 17px;box-shadow:0 1px 4px rgba(0,0,0,.08);border-left:4px solid #c9a84c}
+.vej-q-sp{font-size:15px;font-weight:700;color:#1a3d1a;margin-bottom:6px;line-height:1.3}
+.vej-q-sv{font-size:14px;line-height:1.6;color:#444}
+.vej-q-sv p{margin:0}
+.vej-q-sv p+p{margin-top:6px}
+.vej-q a.vej-tlf{color:#1a3d1a;font-weight:700;text-decoration:underline;text-decoration-color:#c9a84c;text-underline-offset:3px;white-space:nowrap;display:inline-block;padding:2px 0}
+@media (prefers-reduced-motion:reduce){.vej-kort,.vej-nr,.vej-pil,.vej-js .vej-panel,.vej-js .vej-kort.aaben .vej-panel{transition:none!important}}
+
 /* ═══ VELKOMSTANIMATION V6 (styres af LYG_INTRO_CONFIG i scriptet lige efter <body>) ═══ */
 /* Tidslinje (6,3 s): 0-0,2 mørkegrøn · 0,2-3,3 bolden ruller fra venstre mod højre og afslører fotoet
    · 3,3-4,0 afsløringen fuldføres · teksten står 3,6-5,7 · 5,7-6,3 glidende overgang til Velkommen */
@@ -2560,6 +2608,141 @@ var LYG_INTRO_CONFIG = {
   </div>
 
 
+  <!-- ═══ DIN VEJ TIL GOLFKORTET: syv foldbare trin (ét åbent ad gangen) ═══ -->
+  <div class="sek" id="din-vej">
+    <div class="sek-tag">Din vej til golfkortet</div>
+    <div class="sek-titel">Syv trin fra første møde til golfkort</div>
+    <p class="vej-intro">Alt det, du ellers ville få i handouts og mails, samlet ét sted. Tryk på et trin for at åbne det.</p>
+    <div class="vej" id="vej">
+
+      <div class="vej-kort" id="vej-kort-1">
+        <h3 class="vej-h"><button type="button" class="vej-knap" id="vej-k1" aria-expanded="false" aria-controls="vej-p1"><span class="vej-nr" aria-hidden="true">1</span><span class="vej-navn">Velkommen til Lyngbygaard</span><span class="vej-pil" aria-hidden="true"></span></button></h3>
+        <div class="vej-panel" id="vej-p1" role="region" aria-labelledby="vej-k1"><div class="vej-indre">
+          <div class="vej-rk"><span class="vej-lbl">Dit hold</span><p>Se dit hold og dets startdato under fanen Hold.</p></div>
+          <div class="vej-rk"><span class="vej-lbl">Mødetid og mødested</span><p>Mødetid og mødested står i dit holds program (Hold → Se program). Klubben ligger på Lyngbygårdsvej 29, 8220 Brabrand.</p></div>
+          <div class="vej-rk"><span class="vej-lbl">Kontaktperson</span>
+            <p>Begyndermix og banevejledning: Anders Andersen, <a class="vej-tlf" href="tel:40104820">4010 4820</a></p>
+            <p>Træning, teori og regler: Morten Paulsen, <a class="vej-tlf" href="tel:61302112">61 30 21 12</a></p>
+            <p>Alt andet: sekretariatet, <a class="vej-tlf" href="tel:87441070">8744 1070</a></p></div>
+          <div class="vej-rk"><span class="vej-lbl">Det skal du medbringe</span>
+            <ul class="vej-ul">
+              <li>Fodtøj og tøj, du kan bevæge dig i – du skal gå langt</li>
+              <li>Egne bolde til banen – bolde fra Driving Range må ikke med</li>
+              <li>Dit DGU-nummer og login fra Golfbox (tjek din mail, også spam)</li>
+            </ul>
+            <p style="margin-top:6px">Lån af udstyr er inkluderet.</p></div>
+          <button type="button" class="vej-btn vej-lys" onclick="skiftSide('hold')">Gå til Hold</button>
+        </div></div>
+      </div>
+
+      <div class="vej-kort" id="vej-kort-2">
+        <h3 class="vej-h"><button type="button" class="vej-knap" id="vej-k2" aria-expanded="false" aria-controls="vej-p2"><span class="vej-nr" aria-hidden="true">2</span><span class="vej-navn">Introduktion til golf</span><span class="vej-pil" aria-hidden="true"></span></button></h3>
+        <div class="vej-panel" id="vej-p2" role="region" aria-labelledby="vej-k2"><div class="vej-indre">
+          <div class="vej-rk"><span class="vej-lbl">Klubben</span><p>Som begynder har du fri adgang til klubhus og træningsfaciliteter samt fri adgang til træningsbolde.</p></div>
+          <div class="vej-rk"><span class="vej-lbl">Træningsfaciliteter</span><p>Driving Range, putting green og indspilsgreens. Rangebolde er klubbens egne træningsbolde og må aldrig tages med ud på banen.</p></div>
+          <div class="vej-rk"><span class="vej-lbl">Golfudstyr</span><p>Lån af udstyr er inkluderet i forløbet.</p></div>
+          <div class="vej-rk"><span class="vej-lbl">De vigtigste begreber</span>
+            <div class="vej-chips"><span>Tee</span><span>Fairway</span><span>Rough</span><span>Green</span><span>Bunker</span><span>Out of bounds</span><span>Pitchmark</span><span>Divot</span><span>FORE!</span></div></div>
+          <button type="button" class="vej-btn vej-lys" onclick="skiftSide('faq')">Se forklaringerne i FAQ</button>
+        </div></div>
+      </div>
+
+      <div class="vej-kort" id="vej-kort-3">
+        <h3 class="vej-h"><button type="button" class="vej-knap" id="vej-k3" aria-expanded="false" aria-controls="vej-p3"><span class="vej-nr" aria-hidden="true">3</span><span class="vej-navn">Træning med proen</span><span class="vej-pil" aria-hidden="true"></span></button></h3>
+        <div class="vej-panel" id="vej-p3" role="region" aria-labelledby="vej-k3"><div class="vej-indre">
+          <div class="vej-rk"><span class="vej-lbl">Det lærer du</span>
+            <ul class="vej-ul"><li>Putning</li><li>Indspil</li><li>Bunkerslag</li><li>Lange slag</li></ul></div>
+          <div class="vej-rk"><span class="vej-lbl">Sådan foregår det</span><p>Undervisning og træning foregår med PGA-uddannede golftrænere på dit hold. Tid og sted står i dit holds program.</p></div>
+          <div class="vej-rk"><span class="vej-lbl">Spørgsmål om træning</span><p>Morten Paulsen, golftræner (PGA Pro), <a class="vej-tlf" href="tel:61302112">61 30 21 12</a></p></div>
+          <div class="vej-note">Vil du have mere træning? Se <b>Fællestræning</b> længere nede på siden.</div>
+        </div></div>
+      </div>
+
+      <div class="vej-kort" id="vej-kort-4">
+        <h3 class="vej-h"><button type="button" class="vej-knap" id="vej-k4" aria-expanded="false" aria-controls="vej-p4"><span class="vej-nr" aria-hidden="true">4</span><span class="vej-navn">Regelprøven</span><span class="vej-pil" aria-hidden="true"></span></button></h3>
+        <div class="vej-panel" id="vej-p4" role="region" aria-labelledby="vej-k4"><div class="vej-indre">
+          <div class="vej-rk"><span class="vej-lbl">Sådan forbereder du dig</span><p>Læs regelmaterialet igennem, inden teoriundervisningen. Underviseren tager jer med på banen og gennemgår forskellige scenarier. De officielle regler og R&amp;A's app finder du under <b>Lær reglerne</b> længere nede på siden.</p></div>
+          <div class="vej-rk"><span class="vej-lbl">Sådan gennemfører du prøven</span><p>Regelprøven tages online hos Dansk Golf Union. Brug helst en computer, da siden kan have problemer på mobil.</p>
+            <a class="vej-btn" href="https://www.danskgolfunion.dk/regelproeve" target="_blank" rel="noopener noreferrer">Åbn regelprøven</a></div>
+          <div class="vej-note"><b>Består du ikke første gang?</b> Kontakt Morten Paulsen (teori og regler), <a class="vej-tlf" href="tel:61302112">61 30 21 12</a>, eller sekretariatet, <a class="vej-tlf" href="tel:87441070">8744 1070</a>. De fortæller dig, hvordan du kommer videre.</div>
+        </div></div>
+      </div>
+
+      <div class="vej-kort" id="vej-kort-5">
+        <h3 class="vej-h"><button type="button" class="vej-knap" id="vej-k5" aria-expanded="false" aria-controls="vej-p5"><span class="vej-nr" aria-hidden="true">5</span><span class="vej-navn">Banevejledning</span><span class="vej-pil" aria-hidden="true"></span></button></h3>
+        <div class="vej-panel" id="vej-p5" role="region" aria-labelledby="vej-k5"><div class="vej-indre">
+          <div class="vej-note vej-vigtig" style="margin:0 0 13px"><b>Banevejledning er ikke almindelig slagtræning.</b> Her lærer du at begå dig på golfbanen – ikke at forbedre dine slag.</div>
+          <div class="vej-rk"><span class="vej-lbl">Det handler om</span>
+            <ul class="vej-ul">
+              <li><b>Sikkerhed og hensyn til andre</b> – råb straks og højt "FORE!", hvis din bold kan være på vej mod andre</li>
+              <li><b>Golfetikette</b> – fx at gå uden om andres puttelinje på greenen</li>
+              <li><b>Spilletempo og placering på banen</b> – gennemgås undervejs sammen med de erfarne spillere</li>
+              <li><b>Vedligeholdelse af banen</b> – reparér pitchmarks og læg divots tilbage</li>
+              <li><b>At spille sammen med andre</b> – du går med erfarne spillere, som guider dig</li>
+            </ul></div>
+          <div class="vej-rk"><span class="vej-lbl">Spørgsmål om banevejledning</span><p>Anders Andersen, <a class="vej-tlf" href="tel:40104820">4010 4820</a></p></div>
+          <div class="vej-note">Hvordan det foregår, og hvad du skal have på, står under <b>Ud på banen</b> længere nede på siden.</div>
+        </div></div>
+      </div>
+
+      <div class="vej-kort" id="vej-kort-6">
+        <h3 class="vej-h"><button type="button" class="vej-knap" id="vej-k6" aria-expanded="false" aria-controls="vej-p6"><span class="vej-nr" aria-hidden="true">6</span><span class="vej-navn">Begyndermix</span><span class="vej-pil" aria-hidden="true"></span></button></h3>
+        <div class="vej-panel" id="vej-p6" role="region" aria-labelledby="vej-k6"><div class="vej-indre">
+          <div class="vej-rk"><span class="vej-lbl">Hvad er det?</span><p>Du spiller sammen med erfarne golfspillere, som guider og vejleder dig undervejs. Begyndermix handler om at lære at begå sig på banen – ikke om slagteknisk undervisning.</p></div>
+          <div class="vej-note vej-vigtig"><b>Krav:</b> Du skal deltage i mindst ét Begyndermix for at opnå golfkortet.</div>
+          <!-- POINTKRAV: teksten nedenfor må først gøres endelig, når klubbens ansvarlige har bekræftet kravet -->
+          <div class="vej-rk" style="margin-top:13px"><span class="vej-lbl">Pointkrav</span><p>Målet er mindst 18 Stableford-point på 9 huller fra handicap 54. Pointkravet afventer endelig bekræftelse fra klubben.</p></div>
+          <div class="vej-rk"><span class="vej-lbl">Spørgsmål om Begyndermix</span><p>Anders Andersen, <a class="vej-tlf" href="tel:40104820">4010 4820</a></p></div>
+          <div class="vej-note">Du booker Begyndermix i Golfbox – se <b>Begyndermix</b> længere nede på siden.</div>
+        </div></div>
+      </div>
+
+      <div class="vej-kort" id="vej-kort-7">
+        <h3 class="vej-h"><button type="button" class="vej-knap" id="vej-k7" aria-expanded="false" aria-controls="vej-p7"><span class="vej-nr" aria-hidden="true">7</span><span class="vej-navn">Dit golfkort – og hvad så?</span><span class="vej-pil" aria-hidden="true"></span></button></h3>
+        <div class="vej-panel" id="vej-p7" role="region" aria-labelledby="vej-k7"><div class="vej-indre">
+          <div class="vej-rk"><span class="vej-lbl">Når alle krav er opfyldt</span><p>Så har du opfyldt kravene til golfkortet og må spille uden en erfaren golfspiller. Er du i tvivl om næste skridt, kontakt sekretariatet, <a class="vej-tlf" href="tel:87441070">8744 1070</a>.</p></div>
+          <div class="vej-rk"><span class="vej-lbl">Golfkortet</span><p>Dit DGU-nummer og login fra Golfbox bruger du i Mit Golf-appen og i Golfbox.</p></div>
+          <div class="vej-rk"><span class="vej-lbl">Handicap</span><p>Du starter på handicap 54. Det opdateres automatisk i Mit Golf, når du registrerer dine runder.</p></div>
+          <div class="vej-rk"><span class="vej-lbl">GolfBox og starttider</span><p>Book tider i Golfbox eller i Mit Golf. Adgang til 18-hulsbanen kræver DGU-handicap og et medlemskab, der giver adgang til banen.</p></div>
+          <div class="vej-rk"><span class="vej-lbl">Find andre at spille med</span><p>Skriv i Facebook-gruppen "Lyngbygaard Golf – Begyndere", eller mød op til Begyndermix om mandagen.</p></div>
+          <div class="vej-rk"><span class="vej-lbl">Klubbens fællesskaber</span><p>Se mulighederne under Medlemskab → Find dit fællesskab.</p></div>
+          <div class="vej-rk"><span class="vej-lbl">Fortsæt med Begyndermix</span><p>Begyndermix spilles hver mandag på 9-hulsbanen, og vi anbefaler, at du spiller det så ofte som muligt. Spørg Anders Andersen, <a class="vej-tlf" href="tel:40104820">4010 4820</a>, om mulighederne.</p></div>
+          <button type="button" class="vej-btn vej-lys" onclick="skiftSide('medlemskab')">Se medlemskab og fællesskaber</button>
+        </div></div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+/* Din vej til golfkortet: ét kort åbent ad gangen, alle lukkede som start */
+(function(){
+  var rod=document.getElementById('vej'); if(!rod) return;
+  var kort=[].slice.call(rod.querySelectorAll('.vej-kort'));
+  function hoej(k){var p=k.querySelector('.vej-panel');return p.scrollHeight;}
+  function luk(k){
+    var b=k.querySelector('.vej-knap'),p=k.querySelector('.vej-panel');
+    k.classList.remove('aaben'); b.setAttribute('aria-expanded','false'); p.style.maxHeight='0px';
+  }
+  function aaben(k){
+    var b=k.querySelector('.vej-knap'),p=k.querySelector('.vej-panel');
+    k.classList.add('aaben'); b.setAttribute('aria-expanded','true'); p.style.maxHeight=hoej(k)+'px';
+  }
+  rod.classList.add('vej-js'); rod.parentNode.classList.add('vej-js');
+  kort.forEach(function(k){
+    luk(k);
+    k.querySelector('.vej-knap').addEventListener('click',function(){
+      var var_aaben=k.classList.contains('aaben');
+      kort.forEach(luk);
+      if(!var_aaben){ aaben(k); }
+    });
+  });
+  window.addEventListener('resize',function(){
+    kort.forEach(function(k){ if(k.classList.contains('aaben')) k.querySelector('.vej-panel').style.maxHeight=hoej(k)+'px'; });
+  });
+})();
+</script>
+
   <div class="sek">
     <div class="sek-tag">Regelundervisning</div>
     <div class="sek-titel">Lær reglerne</div>
@@ -2625,6 +2808,17 @@ var LYG_INTRO_CONFIG = {
       <a href="https://www.golfbox.dk" target="_blank" class="send-knap" style="text-decoration:none">
         <span class="ico-inline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="3" x2="6" y2="20"/><path d="M6 4l10 3.2-10 3.2z"/></svg></span>Book fællestræning i Golfbox
       </a>
+    </div>
+  </div>
+
+  <!-- ═══ HVAD GØR JEG, HVIS ...? ═══ -->
+  <div class="sek" id="vej-hvis">
+    <div class="sek-tag">Hurtige svar</div>
+    <div class="sek-titel">Hvad gør jeg, hvis ...?</div>
+    <div class="vej-spm">
+      <div class="vej-q"><div class="vej-q-sp">Jeg ikke består regelprøven?</div><div class="vej-q-sv">Kontakt Morten Paulsen, <a class="vej-tlf" href="tel:61302112">61 30 21 12</a>, eller sekretariatet, <a class="vej-tlf" href="tel:87441070">8744 1070</a>, og få hjælp til at komme videre.</div></div>
+      <div class="vej-q"><div class="vej-q-sp">Jeg bliver forhindret i at deltage i træning eller banevejledning?</div><div class="vej-q-sv">Skriv til din kontaktperson: Anders Andersen, <a class="vej-tlf" href="tel:40104820">4010 4820</a> (banevejledning), Morten Paulsen, <a class="vej-tlf" href="tel:61302112">61 30 21 12</a> (træning), eller sekretariatet, <a class="vej-tlf" href="tel:87441070">8744 1070</a>.</div></div>
+      <div class="vej-q"><div class="vej-q-sp">Jeg har fået golfkortet, men mangler nogen at spille med?</div><div class="vej-q-sv">Skriv i Facebook-gruppen "Lyngbygaard Golf – Begyndere", mød op til Begyndermix om mandagen, eller se klubbens fællesskaber under Medlemskab.</div></div>
     </div>
   </div>
 

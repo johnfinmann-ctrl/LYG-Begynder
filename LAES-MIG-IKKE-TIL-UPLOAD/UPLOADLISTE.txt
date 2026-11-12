@@ -1,17 +1,18 @@
-UPLOADLISTE – LYG-BEGYNDER KOMPLET V5.2 (opdateret 7. nov 2026, med velkomstanimation V6)
+UPLOADLISTE – LYG-BEGYNDER KOMPLET V5.2 (opdateret 12. nov 2026: Din vej til golfkortet + Golfeksperten-rettelse)
 ====================================================================
 DENNE MAPPE (LAES-MIG-IKKE-TIL-UPLOAD) SKAL IKKE UPLOADES.
 
-SKAL UPLOADES NU (kun denne ene fil er ændret siden den version, der ligger på GitHub):
-  index.html   md5 d5fb950c22504e434eb79fe7e808b4d3
-  (indeholder velkomstanimation V6 med tekst, 1,9 MB; nyt driver- og putterbillede og alt det øvrige lå allerede på GitHub)
+SKAL UPLOADES NU (kun disse to filer er ændret siden den version, der ligger på GitHub):
+  index.html         md5 1974cd343d78de2a695f959fcc02ab1e   (1947010 byte)
+                     (ny sektion "Din vej til golfkortet" + "Hvad gør jeg, hvis ...?" på siden Forløbet; intet eksisterende indhold er fjernet)
+  sponsor-strip.js   md5 55f5bf1e798e3c097dfa625fdec6744f
+                     (Golfeksperten-link rettet til https://www.golfexperten.dk og hele feltet kan trykkes)
 
-UÆNDRET – skal ikke uploades igen (identisk med GitHub 4. nov):
+UÆNDRET – skal ikke uploades igen:
   lykkehjul.html           md5 0b6f4eb1b967356740816b408c1279d4
   golfstart-chat.html      md5 5c893f54a71ecb95684e26ffc35c7b99
   golfstart-widget.js      md5 bd7a223de8ffb04aa1ad690267311a0e
   golfstart-chat.js        md5 16a8c2d2282b345dc928b2a258a2d610
-  sponsor-strip.js         md5 f38e69bc99ad8f3ba8999bad5f3e7752
   lyg-begynder-velkomst.mp4, graduation-golf.png, lykkehjul-demo.html, golfstart-test-*.html/js, golfstart-v3-test.html, README.md, VEJLEDNING.txt, tjek-lykkehjul.sh
 
-HUSK: Er index.html på GitHub Pages først opdateret, kan en telefon vise den gamle version til siden genindlæses.
+HUSK: Er filerne på GitHub Pages først opdateret, kan en telefon vise den gamle version til siden genindlæses.

@@ -63,3 +63,24 @@ H. VELKOMSTANIMATION V6 MED TEKST (7. nov, demo godkendt; nu integreret)
 - Ændret i index.html siden V6 uden tekst: animationens CSS-blok (tekst + nye tider), ét ekstra element (.i-tekst) i overlayet, tekst-/tidsindstillinger i LYG_INTRO_CONFIG og én linje i scriptet, der sætter teksten. Alt andet er uændret (billedserie, navigation, sponsorbjælke, lykkehjul, pop op'er, GolfStart AI).
 - TESTET: integration 39/39 (iPhone 390, iPad 820, pc 1280: længde 6,2-6,3 s), demo 41/41, boldens bane uændret (målt), tekstens placering på 7 skærmstørrelser, billedinterval maks. 17 ms. Regression: billedserie 58/58, pop op 62/62, 39/39, 57/57, Medlemskab 116/116, Næste 116/116. Mobiltest af Lykkehjul-siden (tilbageknap/panel under statuslinjen) gav 32/36 allerede på forrige build; lykkehjul.html er uændret.
 - IKKE TESTET: rigtig iPhone/iPad. Animationen er målt i Chromium-emulering.
+
+
+════════════════════════════════════════════════════════════
+12. NOV 2026 – DIN VEJ TIL GOLFKORTET + GOLFEKSPERTEN-RETTELSE
+════════════════════════════════════════════════════════════
+Ændrede filer: index.html (md5 1974cd343d78de2a695f959fcc02ab1e), sponsor-strip.js (md5 55f5bf1e798e3c097dfa625fdec6744f).
+
+A) Din vej til golfkortet (side Forløbet)
+  - 7 foldbare trin, alle lukkede som start, kun ét åbent ad gangen, blød animation, tastatur/skærmlæser (aria-expanded).
+  - Sektionen "Hvad gør jeg, hvis ...?" med tre korte svar nederst på Forløbet.
+  - Indhold er hentet fra appens eget materiale (kontaktpersoner, telefonnumre, regelprøve-link, FAQ).
+  - Pointkravet (18 Stableford-point) er formuleret som "afventer endelig bekræftelse fra klubben". Der er en HTML-kommentar "POINTKRAV" i trin 6, hvor teksten kan gøres endelig.
+  - Test (Playwright/Chromium, emuleret iPhone 390, iPad 820, computer 1280, lille telefon 320): 80/80 bestået – 7 kort, lukkede som start, kun ét åbent, åbne/lukke, ingen vandret overflow, regelprøve-link, knap til Medlemskab, ingen JS-fejl.
+  - Eksisterende indhold: index.html er kun udvidet (0 fjernede linjer); intro V6, billeder, popup, medlemskaber, lykkehjul, GolfStart AI og navigation er ikke rørt.
+
+B) Golfeksperten i sponsorbjælken
+  - Årsag 1: forkert domæne (golfeksperten.dk) – rettet til golfexperten.dk.
+  - Årsag 2: dubletter i den rullende bjælke var sat til "inert", så kun de første ca. 3 felter kunne trykkes; Golfeksperten ruller væk efter få sekunder. Rettet, så hele bjælken kan trykkes.
+  - Test: 21/21 (rigtige tryk på alle tre sponsorer åbner korrekt adresse på iPhone/iPad/computer; animation kører stadig).
+
+IKKE TESTET: rigtig iPhone/iPad (kun emulering). Kunne ikke åbne golfexperten.dk fra testmiljøet.

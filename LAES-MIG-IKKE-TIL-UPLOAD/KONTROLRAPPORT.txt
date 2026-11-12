@@ -68,7 +68,7 @@ H. VELKOMSTANIMATION V6 MED TEKST (7. nov, demo godkendt; nu integreret)
 ════════════════════════════════════════════════════════════
 12. NOV 2026 – DIN VEJ TIL GOLFKORTET + GOLFEKSPERTEN-RETTELSE
 ════════════════════════════════════════════════════════════
-Ændrede filer: index.html (md5 1974cd343d78de2a695f959fcc02ab1e), sponsor-strip.js (md5 55f5bf1e798e3c097dfa625fdec6744f).
+Ændrede filer: index.html (md5 1974cd343d78de2a695f959fcc02ab1e), sponsor-strip.js (md5 8a51c3c8d101de91de472861f3d0c661).
 
 A) Din vej til golfkortet (side Forløbet)
   - 7 foldbare trin, alle lukkede som start, kun ét åbent ad gangen, blød animation, tastatur/skærmlæser (aria-expanded).
@@ -84,3 +84,5 @@ B) Golfeksperten i sponsorbjælken
   - Test: 21/21 (rigtige tryk på alle tre sponsorer åbner korrekt adresse på iPhone/iPad/computer; animation kører stadig).
 
 IKKE TESTET: rigtig iPhone/iPad (kun emulering). Kunne ikke åbne golfexperten.dk fra testmiljøet.
+
+TILFØJELSE 12. nov (sponsorbjælke): bjælken gik i stå efter tryk på et sponsorlink (fokus blev på linket og pausede animationen). Rettet i sponsor-strip.js: pause kun ved tastaturfokus, og fokus fjernes ved retur. Test: 6/6 kører efter tryk (før rettelsen 0/6); sponsortest 21/21.

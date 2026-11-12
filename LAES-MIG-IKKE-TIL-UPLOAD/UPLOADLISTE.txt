@@ -5,7 +5,7 @@ DENNE MAPPE (LAES-MIG-IKKE-TIL-UPLOAD) SKAL IKKE UPLOADES.
 SKAL UPLOADES NU (kun disse to filer er ændret siden den version, der ligger på GitHub):
   index.html         md5 1974cd343d78de2a695f959fcc02ab1e   (1947010 byte)
                      (ny sektion "Din vej til golfkortet" + "Hvad gør jeg, hvis ...?" på siden Forløbet; intet eksisterende indhold er fjernet)
-  sponsor-strip.js   md5 55f5bf1e798e3c097dfa625fdec6744f
+  sponsor-strip.js   md5 8a51c3c8d101de91de472861f3d0c661
                      (Golfeksperten-link rettet til https://www.golfexperten.dk og hele feltet kan trykkes)
 
 UÆNDRET – skal ikke uploades igen:

@@ -21,7 +21,7 @@
 .lyg-sponsor-item{width:132px;padding:0 12px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;height:100%;color:#1a3d1a;text-decoration:none;text-align:center;white-space:nowrap;touch-action:manipulation;-webkit-tap-highlight-color:rgba(201,168,76,.25)}
 .lyg-sponsor-item img{max-width:108px;max-height:30px;object-fit:contain}
 .lyg-sponsor-pause{border:0;background:transparent;color:#1a3d1a;cursor:pointer;padding:8px;font-size:16px}
-.lyg-sponsors:focus-within .lyg-sponsor-track,.lyg-sponsors[data-paused=true] .lyg-sponsor-track{animation-play-state:paused}
+.lyg-sponsors:has(:focus-visible) .lyg-sponsor-track,.lyg-sponsors[data-paused=true] .lyg-sponsor-track{animation-play-state:paused}
 @media(hover:hover){.lyg-sponsors:hover .lyg-sponsor-track{animation-play-state:paused}}
 @keyframes lyg-sponsor-roll{to{transform:translateX(-50%)}}
 html.lyg-has-sponsors body{padding-bottom:calc(var(--sponsor-nav-height) + 68px)}
@@ -52,4 +52,7 @@ html.lyg-has-sponsors #lyg-golfstart-launcher{bottom:calc(var(--sponsor-nav-heig
   document.body.append(bar);document.documentElement.classList.add('lyg-has-sponsors');
   const measure=()=>document.documentElement.style.setProperty('--sponsor-nav-height',nav.getBoundingClientRect().height+'px');
   measure();new ResizeObserver(measure).observe(nav);
+  const frigiv=()=>{const f=document.activeElement;if(f&&bar.contains(f)&&f!==pause)f.blur();};
+  bar.addEventListener('click',e=>{if(e.target.closest('a'))setTimeout(frigiv,0);});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)frigiv();});window.addEventListener('pageshow',frigiv);
 })();

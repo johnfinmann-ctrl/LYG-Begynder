@@ -1,0 +1,43 @@
+GOLFBIBLIOTEK – VEJLEDNING (LYG-Begynder V5.3, 26. november 2026)
+==================================================================
+DENNE FIL SKAL IKKE UPLOADES.
+
+HVOR ER DET?
+  index.html → søg efter "GOLFBIBLIOTEK_CONFIG". Alt indhold styres af dette ene objekt.
+  I appen: Oversigt → Links (øverst på siden). Genveje fra Forløbet → Din vej til golfkortet, trin 2 og 4.
+
+1) NÅR DGU GODKENDER 2026-UDGAVEN
+  I GOLFBIBLIOTEK_CONFIG.haefte:
+    digitalUrl: 'https://…'      ← indsæt DGU's officielle link
+    status:     'godkendt'       ← skifter knappen til "Læs hæftet" og fjerner advarslen
+    visAeldre:  false            ← (valgfrit) skjuler linket til den ældre udgave
+  Ingen anden kode skal ændres.
+
+2) FORSIDEBILLEDET
+  Må kun bruges i en privat testversion, indtil DGU har givet tilladelse.
+    privatTest: true  og  haefte.forsideBillede: 'billeder/dgu-forside.jpg'
+  Upload IKKE billedet eller PDF-filen til GitHub uden skriftlig tilladelse fra DGU.
+  I den offentlige version: privatTest: false (som nu) → der vises et ikon i stedet.
+
+3) NYT MATERIALE (hæfte, video, kursus)
+  Tilføj et punkt i den relevante kategori under kategorier[…].punkter:
+    { type:'ekstern', titel:'…', kilde:'Udgiver · kort note', url:'https://…' }
+    type: 'ekstern' (Åbn) · 'pdf' (PDF) · 'video' (Kursus) · 'intern' (genvej i appen)
+  Intern genvej: { type:'intern', titel:'…', kilde:'…', gaaTil:{ side:'faq' } }
+    gaaTil kan være: side (velkommen/forloeb/hold/tilmeld/kontakt/links/faq/naeste/ekstra/medlemskab),
+    vej: 1–7 (åbner trin i Din vej), faq:'Starten af et FAQ-spørgsmål', anker:'apps',
+    anker:'link:<del af adressen>' (ruller ned til en eksisterende linkknap på Links – bruges for at undgå dubletter).
+  Ny kategori: kopiér en eksisterende { id, ikon, titel, beskrivelse, punkter }.
+    ikon: 'bog' | 'flag' | 'ord' | 'blyant' | 'kort' | 'hus'
+
+4) GOLFSTART AI – DEL 2 (forberedt, ikke aktiveret)
+  GOLFBIBLIOTEK_CONFIG.kilder = oversigt over videnskilder:
+    titel, udgiver, url, aar, kontrol (seneste kontrol), godkendelse.
+  DGU-hæftets indhold må først indarbejdes i AI-vidensbasen, når rettighederne er afklaret
+  (status 'afventer rettigheder'). Chatbot (golfstart-*.js/html) og Cloudflare Worker er IKKE ændret.
+
+5) SLÅ BIBLIOTEKET FRA
+  aktiv: false → sektionen og de to genvejsknapper i Din vej skjules automatisk.
+
+6) KONTROL AF LINKS
+  Opdatér senestKontrolleret (vises nederst i biblioteket) og kilder[].kontrol, når links er gennemgået.

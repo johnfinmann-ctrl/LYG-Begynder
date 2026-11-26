@@ -86,3 +86,39 @@ B) Golfeksperten i sponsorbjælken
 IKKE TESTET: rigtig iPhone/iPad (kun emulering). Kunne ikke åbne golfexperten.dk fra testmiljøet.
 
 TILFØJELSE 12. nov (sponsorbjælke): bjælken gik i stå efter tryk på et sponsorlink (fokus blev på linket og pausede animationen). Rettet i sponsor-strip.js: pause kun ved tastaturfokus, og fokus fjernes ved retur. Test: 6/6 kører efter tryk (før rettelsen 0/6); sponsortest 21/21.
+
+
+════════════════════════════════════════════════════════════
+24. NOV 2026 – V5.3: VINTER-POP OP, VINTERINFORMATION, MENTORER, FAQ
+════════════════════════════════════════════════════════════
+Ændret: index.html (md5 9035cad0eee405989955a1f823b35cfd). Alle andre appfiler er uændrede (kontrolleret med filsammenligning mod V5.2).
+
+Gennemført
+ 1. Vinter-pop op: ny tekst, kl. 10.00 fremhævet, gylden knap "Se aktuel banestatus" (https://lyg.dk/baner-faciliteter/#aktuel-banestatus), uden emojis. Logo, farver og animation uændret. X og knapper er altid synlige; kun teksten ruller.
+ 2. Vinterinformation som klikbart felt øverst i "Brugbar info" på Velkommen. Ingen kobling til klokkeslæt – banen vises aldrig som åben.
+    Automatisk banestatus er kun forberedt (BANESTATUS_CONFIG.AUTOMATISK, slået fra, ingen Worker).
+ 3. Kontakt: ny sektion "Dine mentorer". Anders Andersen vises (oplysninger fra de eksisterende kontaktoplysninger). Mentor 2 og 3 er forberedt i koden og skjult.
+    Portrætbillede og præsentation for Anders er ikke leveret og vises derfor ikke (ingen opfundne oplysninger).
+ 4. FAQ: fire nye spørgsmål; vinterspørgsmålet har banestatus-link, mentorspørgsmålet har intern genvej til mentorsektionen.
+
+Tests (Playwright/Chromium – EMULERING af iPhone 390, iPhone SE 320, iPhone liggende 844, iPad 820, computer 1280)
+ - Nye funktioner: 199/199 bestået (pop op vises/lukker med X, knap og Esc, vises ikke igen ved navigation, kl. 10.00 fremhævet, knapper inden for skærmen også på SE/liggende, banestatus-links åbner lyg.dk, infofelt klikbart, mentorer, skjulte profiler, aktivering af forberedt profil, FAQ, genvej, ingen JS-fejl).
+ - Regression: 60/60 (introanimation + pop op-flow, alle sider uden overflow, sponsorbjælke ruller, lykkehjul- og GolfStart AI-knap findes, ingen JS-fejl).
+ - Sponsorbjælke og links: 21/21 + 6/6 (bjælken kører videre efter tryk). Din vej til golfkortet: 80/80.
+ - Eksterne links er testet mod en stand-in-side (lyg.dk kan ikke åbnes fra testmiljøet) – korrekt adresse bekræftet, ikke selve lyg.dk's indhold.
+
+IKKE TESTET: rigtig iPhone, iPad og computer (kun emulering). Skærmlæser og iOS-Safari-specifikke forhold er ikke afprøvet.
+
+
+════════════════════════════════════════════════════════════
+27. NOV 2026 – V5.4: SAMMENLÆGNING AF V5.3 OG GOLFBIBLIOTEK
+════════════════════════════════════════════════════════════
+BAGGRUND  To parallelle chats byggede hver sin "V5.3" ud fra samme V5.2-grundlag (index.html md5 1974cd343d78de2a695f959fcc02ab1e). Hver for sig ville en upload overskrive den andens ændringer.
+METODE    Tre-vejs sammenfletning (base = V5.2, A = V5.3 vinter/mentorer/FAQ md5 9035cad0eee405989955a1f823b35cfd, B = golfbibliotek md5 3cc2f08079947732d8be45a6a2baabc3). Resultat: 0 konflikter. Golfbibliotek-versionen var rent additiv i forhold til V5.2 (0 fjernede linjer).
+RESULTAT  index.html md5 4e9d78f14129eeb3e690b69fa947e599 (1990050 byte). Alle linjer fra A findes i resultatet. Alle linjer fra B findes i resultatet, undtagen 8 linjer af den gamle pop op-CSS, som V5.3 bevidst erstattede med det nye pop op-design.
+ØVRIGE FILER  Uændrede fra V5.2 (md5 i UPLOADLISTE.txt).
+TESTET (Chromium-emulering, iPhone 390, iPhone SE 320, iPad 820, pc 1280)
+  - V5.3-tests på den sammenlagte fil: 199/199 (pop op, vinterinfo, mentorer, FAQ), regression 60/60, Din vej 80/80, sponsor 21/21 + kører efter tryk.
+  - Golfbibliotek: 194/194 – bibliotek øverst på Links, 6 kategorier lukkede og kun én åben ad gangen, alle eksterne links _blank+noopener+https, alle interne genveje og "Tilbage"-knapper, genvej i Din vej trin 2 og 4 (≥ 44 px) og retur til samme trin, FAQ-mål findes, ingen vandret overflow, ingen JS-fejl, aktiv:false skjuler sektion og genveje, samspil med mentorer og vinterinfo.
+IKKE TESTET  Rigtig iPhone/iPad. De eksterne links (DGU, R&A, GolfBox, e-kurser) er ikke åbnet fra testmiljøet. Den anden chats egen kontrol havde noteret tre afvigelser fra dens opgave; de er ikke gennemgået her, fordi opgaveteksten ikke ligger i denne chat.
+BEMÆRK  (1) Golfbibliotekets ældre PDF (5. udgave, 2016) ligger hos KLC Viborg, ikke hos DGU, og har advarselstekst i appen. Overvej, om klubben vil have linket med. Det slås fra med visAeldre:false i GOLFBIBLIOTEK_CONFIG. (2) GOLFBIBLIOTEK_CONFIG.version viser stadig "1.0 (LYG-Begynder V5.3)"; kun en intern etiket.

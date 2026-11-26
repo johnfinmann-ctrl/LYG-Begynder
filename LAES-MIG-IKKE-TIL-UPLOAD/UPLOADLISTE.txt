@@ -1,18 +1,48 @@
-UPLOADLISTE – LYG-BEGYNDER KOMPLET V5.2 (opdateret 12. nov 2026: Din vej til golfkortet + Golfeksperten-rettelse)
+UPLOADLISTE – LYG-BEGYNDER KOMPLET V5.4 (27. nov 2026)
 ====================================================================
+V5.4 = V5.3 (vinterpop op, vinterinfo, mentorer, 4 FAQ-punkter) + Dit digitale golfbibliotek (fra den separate golfbibliotek-chat) sammenlagt i ÉN index.html.
 DENNE MAPPE (LAES-MIG-IKKE-TIL-UPLOAD) SKAL IKKE UPLOADES.
 
-SKAL UPLOADES NU (kun disse to filer er ændret siden den version, der ligger på GitHub):
-  index.html         md5 1974cd343d78de2a695f959fcc02ab1e   (1947010 byte)
-                     (ny sektion "Din vej til golfkortet" + "Hvad gør jeg, hvis ...?" på siden Forløbet; intet eksisterende indhold er fjernet)
-  sponsor-strip.js   md5 8a51c3c8d101de91de472861f3d0c661
-                     (Golfeksperten-link rettet til https://www.golfexperten.dk og hele feltet kan trykkes)
+SKAL UPLOADES TIL GITHUB (repo johnfinmann-ctrl/LYG-Begynder, gren main, mappens rod):
+  index.html     md5 4e9d78f14129eeb3e690b69fa947e599   (1990050 byte)   <- DEN ENESTE FIL, DER SKAL UPLOADES
 
-UÆNDRET – skal ikke uploades igen:
+Erstat den eksisterende index.html. Upload ikke ZIP-filen, og upload ikke mappen LAES-MIG-IKKE-TIL-UPLOAD.
+Upload IKKE den separate V5.3-fil fra golfbibliotek-chatten – den indeholder ikke vinterpop op, mentorer og FAQ-punkterne og ville overskrive dem.
+
+UÆNDRET siden V5.2 (skal ikke uploades igen, md5 kontrolleret):
+  sponsor-strip.js         md5 8a51c3c8d101de91de472861f3d0c661
   lykkehjul.html           md5 0b6f4eb1b967356740816b408c1279d4
   golfstart-chat.html      md5 5c893f54a71ecb95684e26ffc35c7b99
   golfstart-widget.js      md5 bd7a223de8ffb04aa1ad690267311a0e
   golfstart-chat.js        md5 16a8c2d2282b345dc928b2a258a2d610
-  lyg-begynder-velkomst.mp4, graduation-golf.png, lykkehjul-demo.html, golfstart-test-*.html/js, golfstart-v3-test.html, README.md, VEJLEDNING.txt, tjek-lykkehjul.sh
+  (Cloudflare Worker lyg-golfstart-ai er ikke ændret og ikke deployet)
 
-HUSK: Er filerne på GitHub Pages først opdateret, kan en telefon vise den gamle version til siden genindlæses.
+UPLOAD ALDRIG: DGU-hæftets PDF eller forsidebillede (kræver skriftlig tilladelse fra DGU).
+
+EFTER UPLOAD (vent 1-2 min, luk fanen/appen helt og åbn igen):
+  [ ] Pop op "VI ER HER HELE VINTEREN!" med knap "Se aktuel banestatus"
+  [ ] Velkommen: vinterinformation øverst i Brugbar info
+  [ ] Kontakt: "Dine mentorer" (Anders Andersen)
+  [ ] FAQ: golfbuggy, tøj, vinter, mentorer
+  [ ] Oversigt -> Links: "Dit digitale golfbibliotek" øverst, seks lukkede kategorier
+  [ ] Forløbet -> Din vej, trin 2 og 4: knap "Læs mere i dit digitale golfbibliotek"
+  [ ] Sponsorbjælke, lykkehjul og GolfStart AI som før
+
+— TIDLIGERE VERSIONER —
+UPLOADLISTE – LYG-BEGYNDER KOMPLET V5.3 (24. nov 2026)
+====================================================================
+DENNE MAPPE (LAES-MIG-IKKE-TIL-UPLOAD) SKAL IKKE UPLOADES.
+
+SKAL UPLOADES TIL GITHUB (repo johnfinmann-ctrl/LYG-Begynder, gren main, mappens rod):
+  index.html     md5 9035cad0eee405989955a1f823b35cfd   (1960121 byte)   ← DEN ENESTE ÆNDREDE APPFIL I V5.3
+
+Erstat den eksisterende index.html. Ingen andre filer skal uploades.
+
+UÆNDRET siden V5.2 (skal ikke uploades igen):
+  sponsor-strip.js   md5 8a51c3c8d101de91de472861f3d0c661
+  lykkehjul.html, golfstart-chat.html, golfstart-chat.js, golfstart-widget.js, lyg-begynder-velkomst.mp4,
+  graduation-golf.png, README.md, VEJLEDNING.txt og testfilerne.
+
+Intet i Cloudflare ændres. Worker lyg-golfstart-ai er ikke berørt.
+BACKUP: den forrige version ligger i LYG-Begynder-KOMPLET-V5.2.zip (uændret).
+Efter upload: luk appen helt og åbn den igen. Sig til, så kontrollerer jeg filen på GitHub.

@@ -1,0 +1,25 @@
+LYG-BEGYNDER V5.3 – SÅDAN ÆNDRER DU DE NYE DELE
+================================================
+Alt ligger i index.html. Søg efter det store ord i anførselstegn.
+
+1) VINTER-POP OP  → søg "INFO_POPUP_CONFIG"
+   - Teksten ligger i meddelelsen med id 'vinter'. En almindelig linje er et afsnit, { h: '...' } er en overskrift,
+     og **tekst** fremhæver (fx **kl. 10.00**). "knap" er den gyldne knap til banestatus.
+   - Vises hver gang appen åbnes, ikke ved navigation mellem sider.
+   - Slå fra: AKTIV: false (alt) eller aktiv: false (kun én meddelelse). Den tidligere vinter-tekst ligger bevaret som 'vinter-v1' (slået fra).
+
+2) VINTERINFORMATION I INFOFELTET (Velkommen → Brugbar info) → søg "BANESTATUS_CONFIG"
+   - URL = link til officiel banestatus, VINTER_TEKST = teksten. Samme link bruges i pop op og FAQ.
+   - Hele feltet er et link. Appen gætter aldrig, om banen er åben. Der er ingen kobling til klokken.
+   - AUTOMATISK er FORBEREDT men slået fra (AKTIV: false, ENDPOINT: ''). Det er kun en pladsholder i indstillingerne.
+     Når klubben har en pålidelig, dateret datakilde, kan den tilknyttes (kræver en lille kodeudvidelse og en godkendt
+     tjeneste). Regler for senere brug: kun dateret status fra i dag, aldrig automatisk "åben" efter kl. 10.00,
+     og ved tvivl vises "Se aktuel banestatus på LYG.dk".
+
+3) MENTORER (Kontakt → Mentorer) → søg "MENTOR_CONFIG"
+   - Tre pladser. Kun profiler med aktiv: true vises. Mentor 1 (Anders Andersen) er aktiv.
+   - Udfyld for mentor 2/3: navn, rolle, foto (sti til billedfil, som uploades sammen med appen), telefon, email,
+     praesentation – og sæt aktiv: true. Tomme felter vises ikke. Telefon og e-mail bliver klikbare automatisk.
+   - Skjules hele sektionen, hvis ingen mentor er aktiv.
+
+4) FAQ: fire nye spørgsmål (golfbuggy, tøj, vinteråbning, mentorer) ligger efter "Hvor finder jeg mit DGU-nummer?".

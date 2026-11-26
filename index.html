@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- LYG-Begynder V5.3 · 26.11.2026 · Golfbibliotek tilføjet under Oversigt → Links -->
 <html lang="da">
 <head>
 <meta charset="UTF-8">
@@ -1966,24 +1967,46 @@ body:not(.paa-forside) .hv-dots{bottom:7px}
 .hv-brand img{display:block;width:58px;height:45px;object-fit:contain;filter:drop-shadow(0 1px 2px rgba(255,255,255,.7))}
 .hv-brand span{font-size:11px;font-weight:800;line-height:1.1;color:#fff;text-shadow:0 1px 5px #082b18,0 1px 3px #082b18;white-space:nowrap}
 @media(max-width:430px){.hv-brand{width:77px;right:12px;top:12px}}
+/* ═══ DINE MENTORER ═══ */
+.mentor-intro{margin:0 0 14px;font-size:14px;line-height:1.6;color:#444}
+.mentor-kort{align-items:flex-start}
+.mentor-foto{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none;border:2px solid #c9a84c;background:#e8dcc0}
+.mentor-avatar{width:64px;height:64px;flex:none;border-radius:50%;background:#1a3d1a;display:flex;align-items:center;justify-content:center;border:2px solid #c9a84c}
+.mentor-avatar svg{width:30px;height:30px}
+.mentor-tekst{font-size:13px;line-height:1.55;color:#444;margin:8px 0 0}
+.mentor-link{display:flex;align-items:center;gap:6px;min-height:36px;font-size:14px;color:#1a3d1a;text-decoration:none;font-weight:500;overflow-wrap:anywhere}
+/* ═══ VINTERINFORMATION (informationsfelt, hele feltet er et link) ═══ */
+a.info-kort.vinter-info{display:block;text-decoration:none;color:inherit;border-left:4px solid #c9a84c;background:linear-gradient(155deg,#fffaf0,#f4ecd3);cursor:pointer;-webkit-tap-highlight-color:rgba(201,168,76,.25);position:relative;padding-right:40px}
+a.info-kort.vinter-info::after{content:"";position:absolute;right:16px;top:50%;width:9px;height:9px;margin-top:-6px;border-top:2.5px solid #17381b;border-right:2.5px solid #17381b;transform:rotate(45deg)}
+a.info-kort.vinter-info .info-kort-tekst{color:#17381b;font-weight:500;line-height:1.5}
+a.info-kort.vinter-info:focus-visible{outline:3px solid #c9a84c;outline-offset:2px}
+@media(hover:hover){a.info-kort.vinter-info:hover{box-shadow:0 2px 10px rgba(23,56,27,.18)}}
 /* ═══ INFO-POP OP (meddelelse ved åbning) ═══ */
 #infopopup{position:fixed;inset:0;z-index:10000;display:none;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 16px) 16px calc(env(safe-area-inset-bottom,0px) + 16px);background:rgba(10,32,14,.62);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
 #infopopup.vis{display:flex;animation:ip-bg .25s ease-out}
-.ip-kort{position:relative;width:100%;max-width:420px;max-height:calc(100dvh - 32px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));overflow:auto;-webkit-overflow-scrolling:touch;background:#fffaf0;border:2px solid #c9a84c;border-radius:20px;box-shadow:0 18px 50px rgba(5,25,10,.5);animation:ip-kort .32s cubic-bezier(.2,.8,.3,1)}
-.ip-top{background:linear-gradient(155deg,#245a2b,#17381b);padding:22px 64px 18px 22px;border-bottom:3px solid #c9a84c}
+.ip-kort{position:relative;width:100%;max-width:420px;max-height:calc(100dvh - 32px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;overflow:hidden;background:#fffaf0;border:2px solid #c9a84c;border-radius:20px;box-shadow:0 18px 50px rgba(5,25,10,.5);animation:ip-kort .32s cubic-bezier(.2,.8,.3,1)}
+.ip-top{flex:none;background:linear-gradient(155deg,#245a2b,#17381b);padding:22px 64px 18px 22px;border-bottom:3px solid #c9a84c}
 .ip-maerke{display:block;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#d9c27a;margin-bottom:6px}
 .ip-titel{margin:0;font-size:26px;line-height:1.15;font-weight:800;color:#fff7dc}
 .ip-x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:1.5px solid #c9a84c;background:rgba(255,250,240,.12);color:#f3e2b0;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;-webkit-tap-highlight-color:transparent}
 .ip-x svg{width:20px;height:20px}
 .ip-x:focus-visible,.ip-luk:focus-visible{outline:3px solid #c9a84c;outline-offset:2px}
-.ip-krop{padding:20px 22px 6px}
+.ip-krop{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:18px 22px 8px}
 .ip-krop p{margin:0 0 12px;font-size:16px;line-height:1.55;color:#33362d}
 .ip-sign{margin:6px 0 0;padding:12px 0 0;border-top:1px solid #e0d3a8;font-size:15px;font-weight:700;line-height:1.4;color:#1a3d1a}
-.ip-fod{padding:14px 22px 22px}
+.ip-fod{flex:none;display:flex;flex-direction:column;gap:10px;padding:12px 22px 20px;border-top:1px solid #e0d3a8;background:#fffaf0}
+.ip-h{margin:14px 0 6px;font-size:13px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#17381b}
+.ip-h:first-child{margin-top:0}
+.ip-hl{display:inline-block;padding:0 7px;border-radius:7px;background:#17381b;color:#f3e2b0;font-weight:800;white-space:nowrap}
+.ip-bane{display:none;align-items:center;justify-content:center;width:100%;min-height:50px;box-sizing:border-box;border-radius:14px;border:1.5px solid #17381b;background:linear-gradient(155deg,#e2c46f,#c9a84c);color:#17381b;font:inherit;font-size:16px;font-weight:800;text-decoration:none;text-align:center;-webkit-tap-highlight-color:transparent}
+.ip-bane.vis{display:flex}
+.ip-bane:focus-visible{outline:3px solid #17381b;outline-offset:2px}
 .ip-luk{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;border-radius:14px;border:1.5px solid #c9a84c;background:linear-gradient(155deg,#245a2b,#17381b);color:#f3e2b0;font:inherit;font-size:16px;font-weight:700;cursor:pointer;-webkit-tap-highlight-color:transparent}
 @keyframes ip-bg{from{opacity:0}to{opacity:1}}
 @keyframes ip-kort{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
 @media(max-width:380px){.ip-titel{font-size:23px}.ip-krop p{font-size:15px}}
+@media(max-height:640px){.ip-top{padding:14px 60px 12px 18px}.ip-titel{font-size:21px}.ip-maerke{margin-bottom:3px}.ip-krop{padding:12px 18px 4px}.ip-krop p{font-size:15px;line-height:1.45;margin-bottom:9px}.ip-fod{padding:10px 18px 14px;gap:8px}.ip-luk,.ip-bane{min-height:46px}}
+@media(max-height:430px){.ip-fod{flex-direction:row}.ip-fod>*{flex:1}}
 @media(prefers-reduced-motion:reduce){#infopopup.vis,.ip-kort{animation:none}}
 /* ═══ NÆSTE: medlemskaber og fællesskaber som fold-ud (genbruger mk2-stil) ═══ */
 .mk2-ind .info-kort{background:#fffdf6;border:1px solid #eadfbd;border-left:4px solid #1a3d1a;box-shadow:none;margin:12px 0 0;padding:14px 16px}
@@ -2523,6 +2546,10 @@ var LYG_INTRO_CONFIG = {
 
   <div class="sek">
     <div class="sek-tag">Brugbar info</div>
+    <!-- ═══ VINTERINFORMATION / BANESTATUS (tekst og link styres af BANESTATUS_CONFIG nederst) ═══ -->
+    <a class="info-kort vinter-info" id="vinter-info" data-banestatus-link href="https://lyg.dk/baner-faciliteter/#aktuel-banestatus" target="_blank" rel="noopener noreferrer">
+      <div class="info-kort-tekst"><strong>Vinterinformation:</strong> <span data-banestatus-tekst>Banen er altid lukket frem til kl. 10.00. Ved fortsat frost udskydes starterne. Se aktuel banestatus på LYG.dk.</span></div>
+    </a>
     <div class="info-kort">
       <div class="info-kort-titel"><span class="ico-inline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.3" width="18" height="13.4" rx="2"/><path d="M3.3 7l8.7 6 8.7-6"/></svg></span>DGU-nummer og login</div>
       <div class="info-kort-tekst">Du har ved tilmelding modtaget en mail fra Golfbox med dit DGU-nr. samt login til diverse apps. Tjek din mail — inkl. spam-mappe.</div>
@@ -2644,6 +2671,7 @@ var LYG_INTRO_CONFIG = {
           <div class="vej-rk"><span class="vej-lbl">De vigtigste begreber</span>
             <div class="vej-chips"><span>Tee</span><span>Fairway</span><span>Rough</span><span>Green</span><span>Bunker</span><span>Out of bounds</span><span>Pitchmark</span><span>Divot</span><span>FORE!</span></div></div>
           <button type="button" class="vej-btn vej-lys" onclick="skiftSide('faq')">Se forklaringerne i FAQ</button>
+          <button type="button" class="gb-genvej" onclick="aabnGolfbibliotek('kom-i-gang',2)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.2c2-1 5-1 7 0v14c-2-1-5-1-7 0z"/><path d="M20 5.2c-2-1-5-1-7 0v14c2-1 5-1 7 0z"/></svg>Læs mere i dit digitale golfbibliotek</button>
         </div></div>
       </div>
 
@@ -2665,6 +2693,7 @@ var LYG_INTRO_CONFIG = {
           <div class="vej-rk"><span class="vej-lbl">Sådan gennemfører du prøven</span><p>Regelprøven tages online hos Dansk Golf Union. Brug helst en computer, da siden kan have problemer på mobil.</p>
             <a class="vej-btn" href="https://www.danskgolfunion.dk/regelproeve" target="_blank" rel="noopener noreferrer">Åbn regelprøven</a></div>
           <div class="vej-note"><b>Består du ikke første gang?</b> Kontakt Morten Paulsen (teori og regler), <a class="vej-tlf" href="tel:61302112">61 30 21 12</a>, eller sekretariatet, <a class="vej-tlf" href="tel:87441070">8744 1070</a>. De fortæller dig, hvordan du kommer videre.</div>
+          <button type="button" class="gb-genvej" onclick="aabnGolfbibliotek('regelproeve',4)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.2c2-1 5-1 7 0v14c-2-1-5-1-7 0z"/><path d="M20 5.2c-2-1-5-1-7 0v14c2-1 5-1 7 0z"/></svg>Materialer til regelprøven i golfbiblioteket</button>
         </div></div>
       </div>
 
@@ -3043,6 +3072,14 @@ var LYG_INTRO_CONFIG = {
     </div>
   </div>
 
+  <!-- ═══ DINE MENTORER (profiler styres af MENTOR_CONFIG nederst; kun profiler med aktiv: true vises) ═══ -->
+  <div class="sek" id="mentorer">
+    <div class="sek-tag">Mentorer</div>
+    <div class="sek-titel">Dine mentorer</div>
+    <p class="mentor-intro">Vores mentorer hjælper dig med at komme godt i gang med golf, finde dig til rette i klubben og blive en del af fællesskabet i Lyngbygaard.</p>
+    <div id="mentor-liste"></div>
+  </div>
+
   <div class="sek">
     <div class="sek-tag">Klubben</div>
     <div class="sek-titel">Lyngbygaard Golf</div>
@@ -3067,6 +3104,321 @@ var LYG_INTRO_CONFIG = {
 
 <!-- ═══ LINKS & APPS ═══ -->
 <div id="side-links" class="side">
+
+<!-- ═══ GOLFBIBLIOTEK (V5.3): Dit digitale golfbibliotek – indhold styres af GOLFBIBLIOTEK_CONFIG nedenfor ═══ -->
+<style>
+#golfbibliotek{scroll-margin-top:72px}
+.gb-intro{margin:-4px 0 14px;font-size:14px;line-height:1.45;color:#4a5a4a}
+.gb-haefte{background:#1a3d1a;color:#f5efe0;border-radius:var(--r-lg,23px);padding:16px 16px 14px;box-shadow:0 2px 10px rgba(26,61,26,.18);border-top:3px solid #c9a84c;scroll-margin-top:72px}
+.gb-anb{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#1a3d1a;background:#c9a84c;border-radius:999px;padding:4px 10px;margin-bottom:12px}
+.gb-h-top{display:flex;gap:13px;align-items:flex-start}
+.gb-forside{flex:0 0 auto;width:62px;height:86px;border-radius:6px;object-fit:cover;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.gb-ring{flex:0 0 auto;width:48px;height:48px;border-radius:50%;background:#f5efe0;color:#1a3d1a;display:flex;align-items:center;justify-content:center}
+.gb-ring svg{width:25px;height:25px}
+.gb-h-tekst{min-width:0}
+.gb-status{display:inline-block;font-size:11.5px;font-weight:600;color:#e9d9a6;border:1px solid rgba(201,168,76,.55);border-radius:999px;padding:2px 9px;margin-bottom:6px}
+.gb-h-titel{margin:0 0 3px;font-size:18px;line-height:1.25;font-weight:700;color:#fff}
+.gb-h-meta{font-size:13px;color:#d8cfb6;margin-bottom:7px}
+.gb-h-beskr{font-size:14px;line-height:1.45;color:#efe8d6;margin:0}
+.gb-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;margin-top:14px;padding:11px 14px;border-radius:var(--r-sm,11px);background:#c9a84c;color:#1a3d1a;border:0;font:inherit;font-size:15px;font-weight:700;text-decoration:none;text-align:center;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:rgba(255,255,255,.25);box-sizing:border-box}
+.gb-btn svg{width:17px;height:17px;flex:0 0 auto}
+.gb-advarsel{margin:10px 0 0;padding:9px 11px;border-radius:var(--r-sm,11px);background:rgba(245,239,224,.12);border-left:3px solid #c9a84c;font-size:13px;line-height:1.45;color:#f5efe0}
+.gb-om{margin-top:10px;border-top:1px solid rgba(245,239,224,.18)}
+.gb-om-knap{width:100%;min-height:46px;display:flex;align-items:center;justify-content:space-between;gap:10px;background:transparent;border:0;padding:8px 2px;font:inherit;font-size:14px;font-weight:600;color:#e9d9a6;cursor:pointer;touch-action:manipulation}
+.gb-om-knap .gb-pil{border-color:#e9d9a6}
+.gb-om-panel{display:none;padding:2px 2px 6px;font-size:13px;line-height:1.5;color:#efe8d6}
+.gb-om.aaben .gb-om-panel{display:block}
+.gb-om dl{margin:0 0 8px;display:grid;grid-template-columns:auto 1fr;gap:3px 12px}
+.gb-om dt{color:#c9b98a}.gb-om dd{margin:0;color:#fff}
+.gb-om p{margin:6px 0 0}
+.gb-kat-tag{margin:22px 0 10px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#6e5f2c}
+.gb-liste{display:flex;flex-direction:column;gap:9px}
+.gb-kat{background:#fff;border:1px solid #e3d5a8;border-radius:var(--r-md,17px);box-shadow:0 1px 4px rgba(0,0,0,.06);overflow:hidden}
+.gb-kat.aaben{border-color:#c9a84c;box-shadow:0 2px 8px rgba(201,168,76,.22)}
+.gb-kat-knap{width:100%;min-height:64px;display:flex;align-items:center;gap:13px;padding:10px 14px;background:transparent;border:0;margin:0;text-align:left;font:inherit;color:#1a3d1a;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:rgba(201,168,76,.22)}
+.gb-ikon{flex:0 0 auto;width:42px;height:42px;border-radius:50%;background:#1a3d1a;color:#f5efe0;display:flex;align-items:center;justify-content:center}
+.gb-ikon svg{width:21px;height:21px}
+.gb-kat-tekst{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.gb-kat-navn{font-size:15.5px;font-weight:700;line-height:1.25}
+.gb-kat-beskr{font-size:13px;color:#5f6b5f;line-height:1.35}
+.gb-pil{flex:0 0 auto;width:9px;height:9px;border-right:2px solid #c9a84c;border-bottom:2px solid #c9a84c;transform:rotate(-45deg);transition:transform .25s;margin-right:4px}
+.aaben>.gb-kat-knap .gb-pil,.gb-om.aaben .gb-pil{transform:rotate(45deg)}
+.gb-panel{max-height:0;overflow:hidden;visibility:hidden;transition:max-height .3s ease,visibility 0s linear .3s}
+.gb-kat.aaben>.gb-panel{visibility:visible;transition:max-height .3s ease,visibility 0s}
+.gb-indre{padding:2px 14px 14px;display:flex;flex-direction:column;gap:8px}
+.gb-punkt{display:flex;align-items:center;gap:11px;min-height:52px;padding:9px 12px;border-radius:var(--r-sm,11px);background:#fbf6ea;border:1px solid #eadfbd;color:#1a3d1a;text-decoration:none;text-align:left;font:inherit;cursor:pointer;width:100%;box-sizing:border-box;touch-action:manipulation;-webkit-tap-highlight-color:rgba(201,168,76,.25)}
+.gb-punkt-tekst{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.gb-punkt-navn{font-size:14.5px;font-weight:600;line-height:1.3}
+.gb-punkt-kilde{font-size:12px;color:#6b6b55;line-height:1.3}
+.gb-type{flex:0 0 auto;display:flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:#6e5f2c;letter-spacing:.04em}
+.gb-type svg{width:15px;height:15px}
+.gb-begreber{margin:0;padding:10px 12px;border-radius:var(--r-sm,11px);background:#f5f2ed;border:1px solid #eadfbd}
+.gb-begreber dt{font-size:14px;font-weight:700;color:#1a3d1a;margin-top:7px}
+.gb-begreber dt:first-child{margin-top:0}
+.gb-begreber dd{margin:1px 0 0;font-size:13.5px;line-height:1.45;color:#333}
+.gb-luk{align-self:flex-end;min-height:44px;min-width:88px;padding:8px 14px;border-radius:999px;border:1.5px solid #1a3d1a;background:#fff;color:#1a3d1a;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;touch-action:manipulation}
+.gb-luk svg{width:14px;height:14px}
+.gb-fod{margin:14px 2px 0;font-size:12px;line-height:1.45;color:#56604f}
+#gb-tilbage{position:fixed;left:50%;transform:translateX(-50%);top:calc(76px + env(safe-area-inset-top,0px));z-index:900;display:none;align-items:center;gap:7px;min-height:44px;padding:9px 16px;border-radius:999px;background:#1a3d1a;color:#f5efe0;border:1.5px solid #c9a84c;font:inherit;font-size:14px;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer;max-width:calc(100% - 32px);white-space:nowrap}
+#gb-tilbage.vis{display:flex}
+#gb-tilbage svg{width:15px;height:15px}
+.gb-genvej{display:flex;align-items:center;gap:8px;margin-top:10px;min-height:44px;padding:8px 12px;border-radius:var(--r-sm,11px);background:#f5efe0;border:1px dashed #c9a84c;color:#1a3d1a;font:inherit;font-size:13.5px;font-weight:600;text-align:left;cursor:pointer;width:100%;box-sizing:border-box;touch-action:manipulation}
+.gb-genvej svg{width:16px;height:16px;flex:0 0 auto}
+@media (max-width:380px){.gb-type-t{display:none}.gb-type svg{width:17px;height:17px}}
+@media (prefers-reduced-motion:reduce){.gb-panel,.gb-pil{transition:none}}
+</style>
+
+<div class="sek" id="golfbibliotek">
+  <div class="sek-tag">Links og materialer</div>
+  <div class="sek-titel">Dit digitale golfbibliotek</div>
+  <p class="gb-intro">Alt det, du kan læse og lære, inden du tager ud på banen.</p>
+  <div id="gb-rod"></div>
+</div>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════
+   GOLFBIBLIOTEK_CONFIG – ret alt indhold her (ingen anden kode skal ændres)
+   ─ Når DGU har godkendt 2026-udgaven: indsæt linket i haefte.digitalUrl,
+     sæt haefte.status = 'godkendt' og evt. visAeldre = false.
+   ─ Forsidebilledet: må KUN vises i en privat testversion (privatTest: true)
+     indtil DGU har givet tilladelse til offentlig brug.
+   ─ Nyt materiale: tilføj et punkt i en kategori:
+       { type:'ekstern'|'pdf'|'video'|'intern', titel:'', kilde:'', url:'' }
+       intern: { type:'intern', titel:'', kilde:'', gaaTil:{ side:'faq'|'forloeb'|..., vej:4, faq:'Hvad er tee', anker:'apps' } }
+   ─ kilder: oversigt over videnskilder til GolfStart AI del 2 (bruges ikke af chatbotten endnu).
+   ═══════════════════════════════════════════════════════════════ */
+var GOLFBIBLIOTEK_CONFIG = {
+  aktiv: true,
+  version: '1.0 (LYG-Begynder V5.3)',
+  senestKontrolleret: '2026-11-26',
+  privatTest: false,
+
+  haefte: {
+    titel: 'Kom i gang – Golf for begyndere',
+    udgiver: 'Dansk Golf Union',
+    udgave: '9. udgave',
+    oplag: '1. oplag 2026',
+    isbn: '978-87-91886-32-4',
+    illustrationer: 'Birger Bromann',
+    beskrivelse: 'En god introduktion til golfsporten, golfudstyr, regler, handicap og livet som ny golfspiller.',
+    status: 'afventer',                 /* 'afventer' | 'godkendt' */
+    statusTekst: '2026 · afventer digital udgave',
+    digitalUrl: '',                     /* indsæt DGU's officielle link til 2026-udgaven her */
+    digitalKnap: 'Læs hæftet',
+    visAeldre: true,
+    /* Bestillingens adresse (…begyndere_0_0.pdf) kunne ikke åbnes fra kontrolmiljøet. Adressen nedenfor ligger på samme server
+       og er kontrolleret: 5. udgave 2016, ISBN 978-87-91886-14-0. Tjek gerne _0_0-adressen i en browser og skift, hvis den er nyere. */
+    aeldreUrl: 'https://api.klcviborg.dk/sites/default/files/materialer/dgu_folder_-_kom_i_gang._golf_for_begyndere.pdf',
+    aeldreKnap: 'Læs ældre PDF-udgave (2016)',
+    aeldreAdvarsel: 'Bemærk: PDF-linket er til 5. udgave fra 2016. Den indeholder ikke de nyeste golfregler (gældende regler er fra 2023) og beskriver det tidligere handicapsystem. Brug altid de aktuelle golfregler – se Golfregler og etikette nedenfor.',
+    aeldreKilde: 'Hostet af KLC Viborg (ikke et DGU-link)',
+    forsideBillede: '',                 /* kun til privat test – se privatTest */
+    rettigheder: 'Kopiering af hæftet må kun ske med skriftlig tilladelse fra Dansk Golf Union. Hæftet er derfor ikke kopieret ind i appen – der linkes kun til det.'
+  },
+
+  kategorier: [
+    { id:'kom-i-gang', ikon:'bog', titel:'Kom i gang med golf', beskrivelse:'Begynderhæftet og din vej til golfkortet',
+      punkter:[
+        { type:'intern', titel:'DGU\'s begynderhæfte', kilde:'Øverst i biblioteket', gaaTil:{ haefte:true } },
+        { type:'intern', titel:'Din vej til golfkortet', kilde:'Syv trin i appen – Forløbet', gaaTil:{ side:'forloeb', anker:'din-vej' } }
+      ]},
+    { id:'regler', ikon:'flag', titel:'Golfregler og etikette', beskrivelse:'Officielle regler, sikkerhed og hensyn til banen',
+      punkter:[
+        { type:'intern', titel:'Golfreglerne på dansk', kilde:'Dansk Golf Union · de gældende regler (2023) – længere nede på siden', gaaTil:{ side:'links', anker:'link:danskgolfunion.dk/golfreglerne-1' } },
+        { type:'video', titel:'E-kursus: Golfreglerne – begyndere', kilde:'Dansk Golf Union · ingen forkundskaber', url:'https://rise.articulate.com/share/cS2Il-tiB5ZB8mFII0a4Sp1DjcHcGSUD' },
+        { type:'video', titel:'E-kursus: Etikette på golfbanen', kilde:'Dansk Golf Union · sikkerhed, hensyn og pleje af banen', url:'https://rise.articulate.com/share/CsfdmQHNlpSHKSWJHjodOiDYy-7TJBHk' },
+        { type:'video', titel:'E-kursus: Rundt på banen', kilde:'Dansk Golf Union · reglerne hul for hul', url:'https://rise.articulate.com/share/K5RrL6ZkhisWcpoPfSAeeeO8S_fybAxm' },
+        { type:'intern', titel:'Sikkerhed og etikette på Lyngbygaard', kilde:'Banevejledning – trin 5 i Din vej', gaaTil:{ side:'forloeb', vej:5 } }
+      ]},
+    { id:'begreber', ikon:'ord', titel:'Golfens begreber', beskrivelse:'Fairway, rough, par, birdie, bogey og flere',
+      begreber:[
+        { ord:'Par', forklaring:'Det antal slag, en dygtig spiller forventes at bruge på et hul – typisk 3, 4 eller 5.' },
+        { ord:'Birdie', forklaring:'Ét slag under par på et hul.' },
+        { ord:'Bogey', forklaring:'Ét slag over par på et hul. To slag over kaldes dobbeltbogey.' }
+      ],
+      punkter:[
+        { type:'intern', titel:'Tee, fairway, rough, green og bunker', kilde:'Forklaringer i FAQ', gaaTil:{ side:'faq', faq:'Hvad er tee' } },
+        { type:'intern', titel:'Stableford', kilde:'Forklaring i FAQ', gaaTil:{ side:'faq', faq:'Hvad betyder 18 Stableford' } },
+        { type:'intern', titel:'Handicap', kilde:'Forklaring i FAQ', gaaTil:{ side:'faq', faq:'Hvordan fungerer handicap' } }
+      ]},
+    { id:'regelproeve', ikon:'blyant', titel:'Regelprøven', beskrivelse:'Forberedelse og DGU\'s officielle online prøve',
+      punkter:[
+        { type:'ekstern', titel:'DGU\'s online regelprøve', kilde:'Dansk Golf Union · virker bedst på computer', url:'https://www.golf.dk/regelproven' },
+        { type:'ekstern', titel:'DGU\'s begyndermaterialer', kilde:'Dansk Golf Union · e-kurser, videoer og scorekort', url:'https://www.danskgolfunion.dk/begynderundervisning' },
+        { type:'intern', titel:'Sådan tager du regelprøven', kilde:'Trin 4 i Din vej', gaaTil:{ side:'forloeb', vej:4 } }
+      ]},
+    { id:'handicap', ikon:'kort', titel:'Handicap og GolfBox', beskrivelse:'Handicap, tidsbestilling og registrering af scores',
+      punkter:[
+        { type:'intern', titel:'Handicap, GolfBox og starttider', kilde:'Trin 7 i Din vej', gaaTil:{ side:'forloeb', vej:7 } },
+        { type:'ekstern', titel:'At spille sig til handicap 54', kilde:'Dansk Golf Union', url:'https://www.danskgolfunion.dk/spille-sig-til-handicap-54' },
+        { type:'ekstern', titel:'WHS begynder – sådan virker det', kilde:'GolfBox Support', url:'https://golfbox.zendesk.com/hc/da/articles/360018699800-WHS-WHS-begynder-handicap' },
+        { type:'intern', titel:'GolfBox og Mit Golf-appen', kilde:'Vigtige apps – længere nede på siden', gaaTil:{ side:'links', anker:'apps' } }
+      ]},
+    { id:'lyg', ikon:'hus', titel:'Lyngbygaard Golf', beskrivelse:'Klubbens oplysninger og lokale regler',
+      punkter:[
+        { type:'intern', titel:'Lokalregler 2026', kilde:'Lyngbygaard Golf · PDF – længere nede på siden', gaaTil:{ side:'links', anker:'link:Lokalregler-Lyngbygaard-2026.pdf' } },
+        { type:'intern', titel:'Kontakt og åbningstider', kilde:'Siden Kontakt i appen', gaaTil:{ side:'kontakt' } },
+        { type:'intern', titel:'Medlemskaber efter forløbet', kilde:'Siden Medlemskab i appen', gaaTil:{ side:'medlemskab' } }
+      ]}
+  ],
+
+  /* Godkendte videnskilder – forberedt til GolfStart AI del 2. Chatbot og Worker er IKKE ændret.
+     godkendelse sættes af klubben: 'godkendt' = må bruges af GolfStart AI · 'afventer rettigheder' = må ikke i AI-vidensbasen */
+  kilder: [
+    { titel:'Kom i gang – Golf for begyndere, 9. udg.', udgiver:'Dansk Golf Union', url:'(digital udgave ikke fundet)', aar:'2026', kontrol:'2026-11-26', godkendelse:'afventer rettigheder' },
+    { titel:'Kom i gang – Golf for begyndere, 5. udg.', udgiver:'Dansk Golf Union (hostet af KLC Viborg)', url:'https://api.klcviborg.dk/sites/default/files/materialer/dgu_folder_-_kom_i_gang._golf_for_begyndere.pdf', aar:'2016', kontrol:'2026-11-26', godkendelse:'midlertidigt link – forældede regler, ikke til AI' },
+    { titel:'Golfreglerne (dansk)', udgiver:'R&A / Dansk Golf Union', url:'https://www.randa.org/da-DK/rog/the-rules-of-golf', aar:'2023', kontrol:'2026-11-26', godkendelse:'link kontrolleret – afventer klubbens godkendelse' },
+    { titel:'Golfreglerne – DGU', udgiver:'Dansk Golf Union', url:'https://www.danskgolfunion.dk/golfreglerne-1', aar:'2023', kontrol:'2026-11-26', godkendelse:'link kontrolleret – afventer klubbens godkendelse' },
+    { titel:'E-kursus: Golfreglerne – begyndere', udgiver:'Dansk Golf Union', url:'https://rise.articulate.com/share/cS2Il-tiB5ZB8mFII0a4Sp1DjcHcGSUD', aar:'2023', kontrol:'2026-11-26', godkendelse:'link kontrolleret – afventer klubbens godkendelse' },
+    { titel:'E-kursus: Etikette på golfbanen', udgiver:'Dansk Golf Union', url:'https://rise.articulate.com/share/CsfdmQHNlpSHKSWJHjodOiDYy-7TJBHk', aar:'2023', kontrol:'2026-11-26', godkendelse:'link kontrolleret – afventer klubbens godkendelse' },
+    { titel:'E-kursus: Rundt på banen', udgiver:'Dansk Golf Union', url:'https://rise.articulate.com/share/K5RrL6ZkhisWcpoPfSAeeeO8S_fybAxm', aar:'2023', kontrol:'2026-11-26', godkendelse:'link kontrolleret – afventer klubbens godkendelse' },
+    { titel:'Begynderundervisning – materialer', udgiver:'Dansk Golf Union', url:'https://www.danskgolfunion.dk/begynderundervisning', aar:'2023', kontrol:'2026-11-26', godkendelse:'link kontrolleret – afventer klubbens godkendelse' },
+    { titel:'Online regelprøve', udgiver:'Dansk Golf Union', url:'https://www.golf.dk/regelproven', aar:'løbende', kontrol:'2026-11-26', godkendelse:'link kontrolleret – afventer klubbens godkendelse' },
+    { titel:'At spille sig til handicap 54', udgiver:'Dansk Golf Union', url:'https://www.danskgolfunion.dk/spille-sig-til-handicap-54', aar:'2022', kontrol:'2026-11-26', godkendelse:'link kontrolleret – afventer klubbens godkendelse' },
+    { titel:'WHS begynder handicap', udgiver:'GolfBox', url:'https://golfbox.zendesk.com/hc/da/articles/360018699800-WHS-WHS-begynder-handicap', aar:'2024', kontrol:'2026-11-26', godkendelse:'link kontrolleret – afventer klubbens godkendelse' },
+    { titel:'Lokalregler 2026 (PDF)', udgiver:'Lyngbygaard Golf', url:'https://lyg.dk/wp-content/uploads/2026/03/Lokalregler-Lyngbygaard-2026.pdf', aar:'2026', kontrol:'2026-11-26', godkendelse:'afventer klubbens godkendelse' },
+    { titel:'Begyndergolf', udgiver:'Lyngbygaard Golf', url:'https://lyg.dk/begyndergolf/', aar:'2026', kontrol:'2026-11-26', godkendelse:'afventer klubbens godkendelse' }
+  ]
+};
+
+(function(){
+  var C = window.GOLFBIBLIOTEK_CONFIG, rod = document.getElementById('gb-rod');
+  if (!rod || !C || C.aktiv === false) { var s=document.getElementById('golfbibliotek'); if(s && C && C.aktiv===false) s.style.display='none';
+    window.aabnGolfbibliotek = function(){};
+    [].slice.call(document.querySelectorAll('.gb-genvej')).forEach(function(b){ b.style.display='none'; });
+    return; }
+
+  var IKON = {
+    bog:'<path d="M4 5.2c2-1 5-1 7 0v14c-2-1-5-1-7 0z"/><path d="M20 5.2c-2-1-5-1-7 0v14c2-1 5-1 7 0z"/>',
+    flag:'<line x1="6" y1="3" x2="6" y2="21"/><path d="M6 4l11 3.4L6 10.8z"/><path d="M3.5 21h6"/>',
+    ord:'<path d="M5 6h14M5 11h9M5 16h12"/><circle cx="19" cy="11" r="1.2"/>',
+    blyant:'<path d="M4.5 19.5l.8-3.6L15.8 5.4l2.8 2.8L8.1 18.7l-3.6.8z"/><path d="M14.3 6.9l2.8 2.8"/>',
+    kort:'<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M9 9.5v10M14.5 9.5v10"/>',
+    hus:'<path d="M3.5 11L12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/>'
+  };
+  var UD = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
+  var IND = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+  var X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  function svg(k){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(IKON[k]||IKON.bog)+'</svg>'; }
+  function esc(t){ return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+
+  /* ── Hæftet ── */
+  var H = C.haefte, h = '';
+  var godkendt = H.status === 'godkendt' && H.digitalUrl;
+  h += '<div class="gb-haefte" id="gb-haefte"><span class="gb-anb">Anbefalet til alle begyndere</span><div class="gb-h-top">';
+  if (C.privatTest && H.forsideBillede) h += '<img class="gb-forside" src="'+esc(H.forsideBillede)+'" alt="Forside: '+esc(H.titel)+'">';
+  else h += '<span class="gb-ring">'+svg('bog')+'</span>';
+  h += '<div class="gb-h-tekst">'+(godkendt?'':'<span class="gb-status">'+esc(H.statusTekst)+'</span>')+
+       '<h3 class="gb-h-titel">'+esc(H.titel)+'</h3><div class="gb-h-meta">'+esc(H.udgiver)+' · '+esc(H.udgave)+'</div>'+
+       '<p class="gb-h-beskr">'+esc(H.beskrivelse)+'</p></div></div>';
+  if (godkendt) h += '<a class="gb-btn" href="'+esc(H.digitalUrl)+'" target="_blank" rel="noopener">'+esc(H.digitalKnap)+UD+'</a>';
+  else if (H.visAeldre && H.aeldreUrl) h += '<a class="gb-btn" href="'+esc(H.aeldreUrl)+'" target="_blank" rel="noopener" aria-describedby="gb-adv">'+esc(H.aeldreKnap)+UD+'</a><p class="gb-advarsel" id="gb-adv">'+esc(H.aeldreAdvarsel)+'</p>';
+  h += '<div class="gb-om"><button type="button" class="gb-om-knap" aria-expanded="false" aria-controls="gb-om-p">Om 2026-udgaven<span class="gb-pil" aria-hidden="true"></span></button>'+
+       '<div class="gb-om-panel" id="gb-om-p"><dl><dt>Udgiver</dt><dd>'+esc(H.udgiver)+'</dd><dt>Udgave</dt><dd>'+esc(H.udgave)+', '+esc(H.oplag)+'</dd><dt>ISBN</dt><dd>'+esc(H.isbn)+'</dd><dt>Illustrationer</dt><dd>'+esc(H.illustrationer)+'</dd></dl>'+
+       (godkendt?'':'<p>Den digitale 2026-udgave er endnu ikke fundet hos DGU. Linket opdateres, når DGU har givet tilladelse.</p>')+
+       (!godkendt && H.visAeldre ? '<p>Ældre PDF: '+esc(H.aeldreKilde)+'.</p>' : '')+
+       '<p>'+esc(H.rettigheder)+'</p></div></div></div>';
+
+  /* ── Kategorier ── */
+  h += '<div class="gb-kat-tag">Læs og lær mere</div><div class="gb-liste">';
+  C.kategorier.forEach(function(k, i){
+    var pid = 'gb-p-'+k.id, kid = 'gb-k-'+k.id;
+    h += '<div class="gb-kat" data-kat="'+esc(k.id)+'"><button type="button" class="gb-kat-knap" id="'+kid+'" aria-expanded="false" aria-controls="'+pid+'">'+
+         '<span class="gb-ikon">'+svg(k.ikon)+'</span><span class="gb-kat-tekst"><span class="gb-kat-navn">'+esc(k.titel)+'</span><span class="gb-kat-beskr">'+esc(k.beskrivelse)+'</span></span><span class="gb-pil" aria-hidden="true"></span></button>'+
+         '<div class="gb-panel" id="'+pid+'" role="region" aria-labelledby="'+kid+'"><div class="gb-indre">';
+    if (k.begreber && k.begreber.length) {
+      h += '<dl class="gb-begreber">';
+      k.begreber.forEach(function(b){ h += '<dt>'+esc(b.ord)+'</dt><dd>'+esc(b.forklaring)+'</dd>'; });
+      h += '</dl>';
+    }
+    (k.punkter||[]).forEach(function(p, j){
+      var tekst = '<span class="gb-punkt-tekst"><span class="gb-punkt-navn">'+esc(p.titel)+'</span><span class="gb-punkt-kilde">'+esc(p.kilde)+'</span></span>';
+      if (p.type === 'intern') {
+        h += '<button type="button" class="gb-punkt" data-gaa="'+i+'-'+j+'">'+tekst+'<span class="gb-type"><span class="gb-type-t">I appen</span>'+IND+'</span></button>';
+      } else {
+        var lbl = p.type==='pdf' ? 'PDF' : (p.type==='video' ? 'Kursus' : 'Åbn');
+        h += '<a class="gb-punkt" href="'+esc(p.url)+'" target="_blank" rel="noopener">'+tekst+'<span class="gb-type" aria-label="'+lbl+', åbner i nyt vindue"><span class="gb-type-t">'+lbl+'</span>'+UD+'</span></a>';
+      }
+    });
+    h += '<button type="button" class="gb-luk" data-luk="1">'+X+'Luk</button></div></div></div>';
+  });
+  h += '</div><p class="gb-fod">Eksterne links åbner i et nyt vindue. Kilder: Dansk Golf Union, R&amp;A, GolfBox og Lyngbygaard Golf. Senest kontrolleret '+esc(C.senestKontrolleret.split('-').reverse().join('.'))+'.</p>';
+  rod.innerHTML = h;
+
+  /* ── Fold ud/ind: én kategori ad gangen ── */
+  var kats = [].slice.call(rod.querySelectorAll('.gb-kat'));
+  function luk(k){ k.classList.remove('aaben'); k.querySelector('.gb-kat-knap').setAttribute('aria-expanded','false'); k.querySelector('.gb-panel').style.maxHeight='0px'; }
+  function aaben(k){ k.classList.add('aaben'); k.querySelector('.gb-kat-knap').setAttribute('aria-expanded','true'); var p=k.querySelector('.gb-panel'); p.style.maxHeight=p.scrollHeight+'px'; }
+  kats.forEach(function(k){
+    k.querySelector('.gb-kat-knap').addEventListener('click', function(){ var var_aaben=k.classList.contains('aaben'); kats.forEach(luk); if(!var_aaben) aaben(k); });
+    k.querySelector('[data-luk]').addEventListener('click', function(){ luk(k); var b=k.querySelector('.gb-kat-knap'); try{ b.focus({preventScroll:true}); }catch(e){ b.focus(); } k.scrollIntoView({block:'nearest'}); });
+  });
+  window.addEventListener('resize', function(){ kats.forEach(function(k){ if(k.classList.contains('aaben')) k.querySelector('.gb-panel').style.maxHeight=k.querySelector('.gb-panel').scrollHeight+'px'; }); });
+  var om = rod.querySelector('.gb-om');
+  om.querySelector('.gb-om-knap').addEventListener('click', function(){ var a=om.classList.toggle('aaben'); this.setAttribute('aria-expanded', a?'true':'false'); });
+
+  /* ── Interne genveje + "Tilbage til golfbiblioteket" ── */
+  var tilbage = document.createElement('button');
+  tilbage.type='button'; tilbage.id='gb-tilbage';
+  tilbage.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Tilbage til golfbiblioteket';
+  document.body.appendChild(tilbage);
+  var egetSkift = false, aabenKat = null;
+  function skift(side){ if (typeof window.skiftSide === 'function') { egetSkift = true; try { window.skiftSide(side); } finally { egetSkift = false; } } }
+  function rul(el){ if(!el) return; el.style.scrollMarginTop='72px'; setTimeout(function(){ el.scrollIntoView({behavior:'smooth', block:'start'}); }, 60); }
+  function maal(g){
+    if (g.haefte) return document.getElementById('gb-haefte');
+    if (g.vej) { var b=document.getElementById('vej-k'+g.vej); if (b && b.getAttribute('aria-expanded')!=='true') b.click(); return document.getElementById('vej-kort-'+g.vej); }
+    if (g.faq) { var it=[].slice.call(document.querySelectorAll('#side-faq .faq-item')).filter(function(x){ var q=x.querySelector('.faq-spg'); return q && q.textContent.indexOf(g.faq)===0; })[0];
+      if (it && !it.classList.contains('open') && !it.classList.contains('aaben') && typeof window.skiftFaq==='function') { window.skiftFaq(it); } return it; }
+    if (g.anker === 'apps') { var t=[].slice.call(document.querySelectorAll('#side-links .sek-titel')).filter(function(x){return x.textContent.trim()==='Download nu';})[0]; return t ? t.parentNode : null; }
+    if (g.anker && g.anker.indexOf('link:')===0) { var h=g.anker.slice(5); return [].slice.call(document.querySelectorAll('#side-links a.link-knap')).filter(function(a){ return !a.closest('#golfbibliotek') && (a.getAttribute('href')||'').indexOf(h)>-1; })[0] || null; }
+    if (g.anker) return document.getElementById(g.anker);
+    return null;
+  }
+  rod.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('[data-gaa]') : null; if (!b) return;
+    var ij = b.getAttribute('data-gaa').split('-'), k = C.kategorier[+ij[0]], p = k && k.punkter[+ij[1]]; if (!p) return;
+    var g = p.gaaTil || {};
+    aabenKat = k.id;
+    if (g.side && g.side !== 'links') { retur = null; skift(g.side); visTilbage('Tilbage til golfbiblioteket'); }
+    else if (g.side === 'links' && g.anker) { retur = null; visTilbage('Tilbage til golfbiblioteket'); }
+    rul(maal(g));
+  });
+  var retur = null; /* null = tilbage til biblioteket, ellers {vej:n} = tilbage til Din vej */
+  function visTilbage(tekst){
+    tilbage.lastChild.nodeValue = tekst;
+    var tb = document.querySelector('.topbar'), y = tb ? tb.getBoundingClientRect().bottom : 0;
+    if (y > 0) tilbage.style.top = Math.round(y + 10) + 'px';
+    tilbage.classList.add('vis');
+  }
+  tilbage.addEventListener('click', function(){
+    tilbage.classList.remove('vis');
+    if (retur && retur.vej) { var r = retur; retur = null; skift('forloeb'); rul(maal({vej:r.vej})); return; }
+    skift('links');
+    var k = aabenKat && rod.querySelector('.gb-kat[data-kat="'+aabenKat+'"]');
+    if (k && !k.classList.contains('aaben')) k.querySelector('.gb-kat-knap').click();
+    rul(k || document.getElementById('golfbibliotek'));
+  });
+  /* skjul tilbage-knappen, når brugeren selv skifter side */
+  function pakInd(){
+    var org = window.skiftSide;
+    if (typeof org !== 'function' || org.__gb) return;
+    var ny = function(){ if (!egetSkift) tilbage.classList.remove('vis'); return org.apply(this, arguments); };
+    ny.__gb = true; window.skiftSide = ny;
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', pakInd); else pakInd();
+  /* genvej til biblioteket (bruges fra "Din vej til golfkortet") */
+  window.aabnGolfbibliotek = function(katId, fraVej){
+    skift('links');
+    if (fraVej) { retur = {vej: fraVej}; visTilbage('Tilbage til Din vej'); }
+    var k = katId && rod.querySelector('.gb-kat[data-kat="'+katId+'"]');
+    if (k && !k.classList.contains('aaben')) k.querySelector('.gb-kat-knap').click();
+    rul(k || document.getElementById('golfbibliotek'));
+  };
+})();
+</script>
+<!-- ═══ /GOLFBIBLIOTEK ═══ -->
+
 
   <div class="sek">
     <div class="sek-tag">Vigtige apps</div>
@@ -3301,6 +3653,26 @@ var LYG_INTRO_CONFIG = {
       <div class="faq-item" onclick="skiftFaq(this)">
         <div class="faq-spg">Hvor finder jeg mit DGU-nummer?<div class="faq-pil">▾</div></div>
         <div class="faq-svar">Dit DGU-nummer fremgår af den velkomstmail du modtog fra Golfbox ved tilmelding. Du kan også finde det i <strong>Mit Golf-appen</strong> eller ved at kontakte sekretariatet.</div>
+      </div>
+
+      <div class="faq-item" onclick="skiftFaq(this)">
+        <div class="faq-spg">Hvor mange personer må køre i en golfbuggy?<div class="faq-pil">▾</div></div>
+        <div class="faq-svar">Der må maksimalt være <strong>to personer</strong> i en golfbuggy. Dette gælder også, hvis I er flere spillere i samme bold.</div>
+      </div>
+
+      <div class="faq-item" onclick="skiftFaq(this)">
+        <div class="faq-spg">Hvilket tøj skal jeg have på, når jeg spiller golf?<div class="faq-pil">▾</div></div>
+        <div class="faq-svar">Du skal altid være iført fornuftigt tøj, der passer til vejret og til golfspillet.<br><br>Det er ikke tilladt at spille eller træne med bar overkrop eller bar mave.<br><br>Vælg praktisk og behageligt tøj, som giver god bevægelsesfrihed.</div>
+      </div>
+
+      <div class="faq-item" onclick="skiftFaq(this)">
+        <div class="faq-spg">Hvornår åbner banen om vinteren?<div class="faq-pil">▾</div></div>
+        <div class="faq-svar">På grund af risikoen for frost og rimfrost er banen i vinterhalvåret altid lukket frem til <strong>kl. 10.00</strong>.<br><br>Er der fortsat frost eller rimfrost kl. 10.00, udskydes starterne i rækkefølge, indtil frosten er væk fra banen.<br><br>Er du i tvivl, skal du altid kontrollere den aktuelle banestatus på LYG.dk.<br><br><a data-banestatus-link href="https://lyg.dk/baner-faciliteter/#aktuel-banestatus" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" style="display:inline-block;padding:10px 16px;border-radius:12px;background:#1a3d1a;color:#f3e2b0;font-weight:700;text-decoration:none">Se aktuel banestatus på LYG.dk</a></div>
+      </div>
+
+      <div class="faq-item" onclick="skiftFaq(this)">
+        <div class="faq-spg">Hvem kan hjælpe mig som ny golfspiller?<div class="faq-pil">▾</div></div>
+        <div class="faq-svar">Lyngbygaards mentorer hjælper dig med at komme godt i gang med golf og blive en del af klubbens fællesskab.<br><br>Du finder dine mentorer og deres tilgængelige kontaktoplysninger under Kontakt i BegynderAppen.<br><br><a href="#mentorer" onclick="event.stopPropagation();aabnMentorer();return false" style="display:inline-block;padding:10px 16px;border-radius:12px;background:#1a3d1a;color:#f3e2b0;font-weight:700;text-decoration:none">Gå til dine mentorer</a></div>
       </div>
 
       <!-- ═══ GOLFREGLER – lidt ad gangen (illustration, kun visuelt supplement) ═══ -->
@@ -5065,7 +5437,7 @@ var HERO_CONFIG = { sider: ['velkommen','forloeb','hold','tilmeld','kontakt','li
     <button type="button" class="ip-x" id="ip-x" aria-label="Luk meddelelsen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <div class="ip-top"><span class="ip-maerke" id="ip-maerke"></span><h2 class="ip-titel" id="ip-titel"></h2></div>
     <div class="ip-krop" id="ip-krop"></div>
-    <div class="ip-fod"><button type="button" class="ip-luk" id="ip-luk"></button></div>
+    <div class="ip-fod"><a class="ip-bane" id="ip-bane" href="#" target="_blank" rel="noopener noreferrer"></a><button type="button" class="ip-luk" id="ip-luk"></button></div>
   </div>
 </div>
 <script>
@@ -5081,9 +5453,26 @@ var INFO_POPUP_CONFIG = {
   FORSINKELSE_MS: 600,
   mærke: 'Lyngbygaard Golf',
   knapTekst: 'Gå til appen',
+  /* Tekstlinjer: en almindelig streng = afsnit · { h: '...' } = overskrift · **tekst** = fremhævet (fx **kl. 10.00**).
+     "knap": { tekst, url } viser en tydelig link-knap, der altid er synlig nederst. */
   meddelelser: [
     { id: 'vinter', aktiv: true,
-      titel: 'Vi er her hele vinteren! ⛳',
+      titel: 'VI ER HER HELE VINTEREN!',
+      tekst: [
+        { h: 'Vinteråbning af banen' },
+        'På grund af risikoen for frost og rimfrost er banen i vinterhalvåret altid lukket frem til **kl. 10.00**.',
+        'Er der fortsat frost eller rimfrost **kl. 10.00**, udskydes starterne i rækkefølge, indtil frosten er væk fra banen.',
+        { h: 'Brasseriet og kontoret holder åbent' },
+        'Brasseriet holder også åbent i vinterperioden. Kig forbi til en kop kaffe, lidt godt at spise og hyggeligt samvær.',
+        'Kontoret står naturligvis også klar til at hjælpe dig.',
+        { h: 'Er du i tvivl om, hvorvidt banen er åben i dag?' },
+        'Tjek den aktuelle banestatus på LYG.dk, inden du tager afsted.'
+      ],
+      knap: { tekst: 'Se aktuel banestatus', url: 'https://lyg.dk/baner-faciliteter/#aktuel-banestatus' },
+      afslutning: 'Vi glæder os til at se dig!' },
+    /* Bevaret (slået fra): den tidligere vinter-meddelelse */
+    { id: 'vinter-v1', aktiv: false,
+      titel: 'Vi er her hele vinteren!',
       tekst: [
         'Selvom golfsæsonen går på hæld, er der stadig liv på Lyngbygaard.',
         'Kontoret og Brasseriet holder åbent hele vinteren og står klar til at hjælpe og servicere dig.',
@@ -5111,7 +5500,7 @@ var INFO_POPUP_CONFIG = {
   function taste(e){
     if (e.key === 'Escape') { e.preventDefault(); luk(); return; }
     if (e.key === 'Tab') {
-      var f = [document.getElementById('ip-x'), document.getElementById('ip-luk')];
+      var f = [document.getElementById('ip-x'), document.getElementById('ip-bane'), document.getElementById('ip-luk')].filter(function(el){ return el && (el.id !== 'ip-bane' || el.classList.contains('vis')); });
       var i = f.indexOf(document.activeElement);
       e.preventDefault(); f[(i + (e.shiftKey ? f.length - 1 : 1)) % f.length].focus();
     }
@@ -5121,7 +5510,13 @@ var INFO_POPUP_CONFIG = {
     document.getElementById('ip-maerke').textContent = C.mærke;
     document.getElementById('ip-titel').textContent = valgt.titel;
     var k = document.getElementById('ip-krop'); k.textContent = '';
-    valgt.tekst.forEach(function(t){ var p = document.createElement('p'); p.textContent = t; k.appendChild(p); });
+    function fremhaev(el, t){ t.split('**').forEach(function(del, n){ if (!del) return; if (n % 2) { var m = document.createElement('span'); m.className = 'ip-hl'; m.textContent = del; el.appendChild(m); } else { el.appendChild(document.createTextNode(del)); } }); }
+    valgt.tekst.forEach(function(t){
+      if (t && typeof t === 'object') { var h = document.createElement('div'); h.className = 'ip-h'; h.textContent = t.h || ''; k.appendChild(h); return; }
+      var p = document.createElement('p'); fremhaev(p, String(t)); k.appendChild(p);
+    });
+    var bk = document.getElementById('ip-bane');
+    if (valgt.knap && valgt.knap.url) { bk.textContent = valgt.knap.tekst; bk.href = valgt.knap.url; bk.classList.add('vis'); } else { bk.classList.remove('vis'); }
     if (valgt.afslutning) { var a = document.createElement('p'); a.className = 'ip-sign'; a.textContent = valgt.afslutning; k.appendChild(a); }
     document.getElementById('ip-luk').textContent = C.knapTekst;
     foerFokus = document.activeElement;
@@ -5136,6 +5531,60 @@ var INFO_POPUP_CONFIG = {
   /* vises én gang pr. indlæsning – skift mellem appens sider genindlæser ikke siden */
   (window.lygVentPaaIntro||function(f){f()})(function(){ setTimeout(vis, C.FORSINKELSE_MS || 0); },'slut');
 })();
+</script>
+<script>
+/* ═══════════════ BANESTATUS (vinterinformation) – KONFIGURATION ═══════════════
+   Teksten og linket i informationsfeltet på Velkommen, i FAQ og i pop op'en peger alle på klubbens officielle banestatus.
+   Der gættes aldrig på, om banen er åben: feltet viser kun den faste vinterinformation.
+   AUTOMATISK er FORBEREDT, men slået fra og uden forbindelse til nogen tjeneste. Først når klubben har en entydig,
+   dateret datakilde, tilknyttes den her (se VEJLEDNING-V5.3.txt). */
+var BANESTATUS_CONFIG = {
+  URL: 'https://lyg.dk/baner-faciliteter/#aktuel-banestatus',
+  VINTER_TEKST: 'Banen er altid lukket frem til kl. 10.00. Ved fortsat frost udskydes starterne. Se aktuel banestatus på LYG.dk.',
+  AUTOMATISK: { AKTIV: false, ENDPOINT: '', MAX_ALDER_MINUTTER: 45 }
+};
+(function(){
+  var C = BANESTATUS_CONFIG;
+  document.querySelectorAll('[data-banestatus-link]').forEach(function(a){ a.setAttribute('href', C.URL); });
+  document.querySelectorAll('[data-banestatus-tekst]').forEach(function(e){ e.textContent = C.VINTER_TEKST; });
+})();
+
+/* ═══════════════ DINE MENTORER – KONFIGURATION ═══════════════
+   Der er plads til tre mentorer. Kun profiler med aktiv: true vises i den offentlige app.
+   Udfyld navn, foto (sti til billede), telefon, e-mail og præsentation, og sæt aktiv: true.
+   Felter, der er tomme, vises ikke. Der må ikke indsættes opfundne oplysninger. */
+var MENTOR_CONFIG = [
+  { aktiv: true,  navn: 'Anders Andersen', rolle: 'Mentor · Begyndermix & Banevejledning',
+    foto: '', telefon: '4010 4820', email: 'andanders715@gmail.com', praesentation: '' },
+  { aktiv: false, navn: 'Mentor 2 – afventer oplysninger.', rolle: 'Mentor', foto: '', telefon: '', email: '', praesentation: '' },
+  { aktiv: false, navn: 'Mentor 3 – afventer oplysninger.', rolle: 'Mentor', foto: '', telefon: '', email: '', praesentation: '' }
+];
+(function(){
+  var liste = document.getElementById('mentor-liste'); if (!liste) return;
+  var sek = document.getElementById('mentorer');
+  var antal = 0;
+  MENTOR_CONFIG.forEach(function(m){
+    if (!m || !m.aktiv || !m.navn) return;
+    antal++;
+    var kort = document.createElement('div'); kort.className = 'kontakt-kort mentor-kort';
+    if (m.foto) { var img = document.createElement('img'); img.className = 'mentor-foto'; img.src = m.foto; img.alt = 'Portræt af ' + m.navn; img.loading = 'lazy'; kort.appendChild(img); }
+    else { var av = document.createElement('div'); av.className = 'mentor-avatar'; av.setAttribute('aria-hidden','true'); av.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="#c9a84c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M6 20v-2a6 6 0 0 1 12 0v2"/></svg>'; kort.appendChild(av); }
+    var info = document.createElement('div'); info.className = 'kontakt-info';
+    var n = document.createElement('div'); n.className = 'kontakt-navn'; n.textContent = m.navn; info.appendChild(n);
+    if (m.rolle) { var r = document.createElement('div'); r.className = 'kontakt-rolle'; r.textContent = m.rolle; info.appendChild(r); }
+    var IK_TLF = '<span class="ico-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 3.6c1 0 1.9.4 1.9 1.6 0 1.6-1.4 2.1-.9 3.7.7 2.1 2.3 3.7 4.4 4.4 1.6.5 2.1-.9 3.7-.9 1.2 0 1.6.9 1.6 1.9 0 1.9-1.4 3.4-3.3 3.4-6.2 0-11.3-5.1-11.3-11.3 0-1.9 1.5-3.3 3.4-3.3z"/></svg></span>';
+    var IK_MAIL = '<span class="ico-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.3" width="18" height="13.4" rx="2"/><path d="M3.3 7l8.7 6 8.7-6"/></svg></span>';
+    if (m.telefon) { var t = document.createElement('a'); t.className = 'kontakt-link mentor-link'; t.href = 'tel:' + String(m.telefon).replace(/[^0-9+]/g,''); t.innerHTML = IK_TLF; t.appendChild(document.createTextNode(m.telefon)); info.appendChild(t); }
+    if (m.email) { var e = document.createElement('a'); e.className = 'kontakt-link mentor-link'; e.href = 'mailto:' + m.email; e.innerHTML = IK_MAIL; e.appendChild(document.createTextNode(m.email)); info.appendChild(e); }
+    if (m.praesentation) { var pr = document.createElement('p'); pr.className = 'mentor-tekst'; pr.textContent = m.praesentation; info.appendChild(pr); }
+    kort.appendChild(info); liste.appendChild(kort);
+  });
+  if (!antal && sek) sek.style.display = 'none';
+})();
+function aabnMentorer(){
+  skiftSide('kontakt');
+  setTimeout(function(){ var el = document.getElementById('mentorer'); if (el) { var y = el.getBoundingClientRect().top + window.pageYOffset - 70; window.scrollTo(0, Math.max(0, y)); } }, 60);
+}
 </script>
 <script src="./golfstart-widget.js" defer></script>
 <script src="./sponsor-strip.js" defer></script>

@@ -13,3 +13,7 @@ NY MEDDELELSE       Kopiér en { id:..., aktiv:..., ... }-blok i "meddelelser" o
 FORSINKELSE         FORSINKELSE_MS (standard 600 ms efter appen er åbnet).
 
 Pop op'en ligger over den eksisterende installationsbesked (PWA), som er uændret.
+
+
+OPDATERING V5.3: Teksten kan nu indeholde overskrifter ({ h: '...' }), fremhævning (**tekst**) og en link-knap ("knap").
+Se VEJLEDNING-V5.3.txt. Pop op'en er bygget, så X og knapperne altid er synlige; kun teksten ruller på små skærme.

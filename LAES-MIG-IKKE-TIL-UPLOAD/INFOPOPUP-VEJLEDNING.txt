@@ -17,3 +17,20 @@ Pop op'en ligger over den eksisterende installationsbesked (PWA), som er uændre
 
 OPDATERING V5.3: Teksten kan nu indeholde overskrifter ({ h: '...' }), fremhævning (**tekst**) og en link-knap ("knap").
 Se VEJLEDNING-V5.3.txt. Pop op'en er bygget, så X og knapperne altid er synlige; kun teksten ruller på små skærme.
+
+
+══════════ V5.5 (27. nov 2026): ROTERENDE BUDSKABER ══════════
+Pop op'en viser nu FEM automatisk skiftende budskaber i stedet for den statiske vintertekst.
+Overskriften "VI ER HER HELE VINTEREN!", mærket "Lyngbygaard Golf" og taglinen "The place to Play" står fast. De to knapper "Se aktuel banestatus" og "Gå til appen" er synlige under hele rotationen.
+
+SÅDAN ÆNDRER DU BUDSKABERNE   Søg efter INFO_POPUP_CONFIG i index.html -> meddelelsen id 'vinter-rotation' -> listen "budskaber".
+  Ret et budskab      Ændr "titel" eller "tekst". **tekst** bliver fremhævet (fx **kl. 10.00**).
+  Fjern et budskab    Sæt aktiv: false på budskabet (eller slet blokken).
+  Tilføj et budskab   Kopiér en blok { aktiv: true, ikon: 'kop', titel: '...', tekst: '...' } og læg den, hvor den skal stå i rækkefølgen. Prikkerne tilpasser sig selv.
+  Ikoner              'ur' | 'frost' | 'kop' | 'kontor' | 'pin' (tegnet som linjeikoner, ingen emojis). Uden ikon vises ingen cirkel.
+HASTIGHED OG FADE   ROTATION: { INTERVAL_MS: 4000, FADE_MS: 300, STARTER_PAUSET: false }
+  STARTER_PAUSET: true = rotationen starter på pause. Ved "reducer bevægelse" på enheden starter den altid på pause og uden fade.
+TAGLINE             tagline: 'The place to Play' (tom streng skjuler den). Bemærk: teksten fandtes ikke i V5.4, den er tilføjet under overskriften.
+BETJENING           Forrige/næste-pile, prikker, pause/fortsæt-knap, piltaster. Manuelt valg nulstiller 4-sekunders-uret. Rotationen stopper, når pop op'en lukkes, og når fanen er skjult.
+STØRRELSE           Alle budskaber ligger oven på hinanden i ét felt, så pop op'en har fast størrelse og intet hopper.
+GAMMEL STATISK TEKST  Er bevaret slået fra som meddelelsen 'vinter' (aktiv:false). Sæt 'vinter' til aktiv:true og 'vinter-rotation' til aktiv:false for at gå tilbage. Alle fem budskaber siger intet om, at banen automatisk er åben efter kl. 10.00.

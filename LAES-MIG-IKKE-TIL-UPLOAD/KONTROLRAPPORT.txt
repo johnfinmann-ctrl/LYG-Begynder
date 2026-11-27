@@ -122,3 +122,18 @@ TESTET (Chromium-emulering, iPhone 390, iPhone SE 320, iPad 820, pc 1280)
   - Golfbibliotek: 194/194 – bibliotek øverst på Links, 6 kategorier lukkede og kun én åben ad gangen, alle eksterne links _blank+noopener+https, alle interne genveje og "Tilbage"-knapper, genvej i Din vej trin 2 og 4 (≥ 44 px) og retur til samme trin, FAQ-mål findes, ingen vandret overflow, ingen JS-fejl, aktiv:false skjuler sektion og genveje, samspil med mentorer og vinterinfo.
 IKKE TESTET  Rigtig iPhone/iPad. De eksterne links (DGU, R&A, GolfBox, e-kurser) er ikke åbnet fra testmiljøet. Den anden chats egen kontrol havde noteret tre afvigelser fra dens opgave; de er ikke gennemgået her, fordi opgaveteksten ikke ligger i denne chat.
 BEMÆRK  (1) Golfbibliotekets ældre PDF (5. udgave, 2016) ligger hos KLC Viborg, ikke hos DGU, og har advarselstekst i appen. Overvej, om klubben vil have linket med. Det slås fra med visAeldre:false i GOLFBIBLIOTEK_CONFIG. (2) GOLFBIBLIOTEK_CONFIG.version viser stadig "1.0 (LYG-Begynder V5.3)"; kun en intern etiket.
+
+
+════════════════════════════════════════════════════════════
+27. NOV 2026 – V5.5: ROTERENDE BUDSKABER I POP OP'EN
+════════════════════════════════════════════════════════════
+UDGANGSPUNKT  V5.4 (index.html md5 4e9d78f14129eeb3e690b69fa947e599, ligger på GitHub). Kun index.html er ændret: md5 6128a790bf6a4d85f10e4aa45487b5a1.
+ÆNDRING  Den statiske vintertekst i pop op'en er erstattet af fem automatisk skiftende budskaber (Vinteråbning, Frost og rimfrost, Brasseriet holder åbent, Kontoret holder åbent, Er banen åben i dag?), tekst ordret som i opgaven. Skift hvert 4 s, fade 300 ms, kontinuerlig rotation, fast størrelse (alle budskaber ligger stablet i ét felt), 5 prikker, forrige/næste, pause/fortsæt, piltaster. Rotationen stopper ved lukning og når fanen er skjult. Linjeikoner (SVG), ingen emojis. Faste knapper "Se aktuel banestatus" og "Gå til appen" er synlige hele tiden. Ingen nye netværkskald, ingen database, ingen ny popup.
+BEVARET  Den gamle statiske meddelelse ligger slået fra ('vinter') og kan genaktiveres. Styres af INFO_POPUP_CONFIG (se INFOPOPUP-VEJLEDNING.txt).
+ANTAGELSE  "The place to Play" fandtes ikke i V5.4. Den er tilføjet som lille tagline under overskriften (config: tagline).
+SERVICE WORKER / CACHEVERSION  Appen har ingen service worker, intet manifest og ingen cacheversion (bekræftet af to uafhængige kontroller). Der er derfor intet opdateret, og der er ikke oprettet en ny. Eksisterende brugere får ændringen ved næste indlæsning; GitHub Pages cacher højst ca. 10 min.
+TESTET (Chromium-emulering; iPhone 390, SE 320, Android 412, iPad 820, pc 1280, liggende 667x375)
+  - Rotation 158/158: tekst præcis, interval 4000 ms, fade 0,3 s og crossfade målt, loop 1-2-3-4-5-1-2, ingen layoutforskydning i 9 s, begge knapper synlige/trykbare, prikker/pile/taster/pause, stopper ved lukning, ikke ved sideskift, vises ved ny åbning, reducer bevægelse, config (skjul/tilføj/interval/start på pause), gammel statisk tekst kan genaktiveres, ingen JS-fejl.
+  - Regression: pop op/vinterinfo/mentorer/FAQ 191/191, Din vej 80/80, golfbibliotek 194/194, sponsorbjælke 21/21 + kører efter tryk, helapp 60/60.
+  - Uafhængig kontrol af separat underagent mod kravlisten: ingen funktionelle fejl. Fundet og rettet: versionskommentaren i toppen af index.html stod på V5.3 (nu V5.5).
+IKKE TESTET  Rigtig iPhone/iPad/Android (Safari, safe-area, dvh). Kun Chromium.

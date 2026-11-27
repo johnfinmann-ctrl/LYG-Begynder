@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- LYG-Begynder V5.3 · 26.11.2026 · Golfbibliotek tilføjet under Oversigt → Links -->
+<!-- LYG-Begynder V5.5 · 27.11.2026 · V5.4 (vinterpop op, mentorer, FAQ, golfbibliotek) + roterende budskaber i pop op'en -->
 <html lang="da">
 <head>
 <meta charset="UTF-8">
@@ -2002,6 +2002,29 @@ a.info-kort.vinter-info:focus-visible{outline:3px solid #c9a84c;outline-offset:2
 .ip-bane.vis{display:flex}
 .ip-bane:focus-visible{outline:3px solid #17381b;outline-offset:2px}
 .ip-luk{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;border-radius:14px;border:1.5px solid #c9a84c;background:linear-gradient(155deg,#245a2b,#17381b);color:#f3e2b0;font:inherit;font-size:16px;font-weight:700;cursor:pointer;-webkit-tap-highlight-color:transparent}
+/* V5.5: roterende budskaber i pop op'en */
+.ip-tag{display:block;margin-top:6px;font-size:12px;font-style:italic;letter-spacing:1.2px;color:#e9c98b}
+.ip-scene{display:grid;position:relative}
+.ip-slide{grid-area:1/1;min-width:0;opacity:0;visibility:hidden;transition:opacity var(--ip-fade,300ms) ease,visibility 0s linear var(--ip-fade,300ms)}
+.ip-slide.on{opacity:1;visibility:visible;transition:opacity var(--ip-fade,300ms) ease,visibility 0s}
+.ip-slide-top{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.ip-ikon{flex:none;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(155deg,#245a2b,#17381b);border:1.5px solid #c9a84c}
+.ip-ikon svg{width:24px;height:24px;stroke:#e9c98b;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ip-slide-titel{margin:0;font-size:19px;line-height:1.2;font-weight:800;color:#17381b}
+.ip-slide p{margin:0;font-size:16px;line-height:1.55;color:#33362d}
+.ip-kontrol{display:flex;align-items:center;justify-content:center;gap:0;margin:8px 0 2px}
+.ip-nav{flex:none;width:40px;height:44px;display:flex;align-items:center;justify-content:center;border:0;background:none;padding:0;color:#17381b;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ip-nav span{width:32px;height:32px;border-radius:50%;border:1.5px solid #c9a84c;background:#fffaf0;display:flex;align-items:center;justify-content:center}
+.ip-nav svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.ip-nav .ip-fyld{fill:currentColor;stroke:none}
+.ip-prikker{display:flex;align-items:center;justify-content:center;margin:0 4px}
+.ip-prik{flex:none;width:24px;height:44px;border:0;background:none;padding:0;position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ip-prik::before{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#d3c58e;transition:width .2s,margin .2s,background .2s}
+.ip-prik[aria-current=true]::before{width:18px;margin-left:-9px;border-radius:4px;background:#17381b}
+.ip-nav:focus-visible,.ip-prik:focus-visible{outline:3px solid #c9a84c;outline-offset:-2px;border-radius:10px}
+@media(max-width:380px){.ip-slide-titel{font-size:17px}.ip-slide p{font-size:15px}.ip-ikon{width:40px;height:40px}.ip-krop{padding-left:16px!important;padding-right:16px!important}}
+@media(max-height:640px){.ip-slide p{font-size:15px;line-height:1.45}.ip-ikon{width:38px;height:38px}.ip-ikon svg{width:20px;height:20px}.ip-kontrol{margin-top:4px}}
+@media(prefers-reduced-motion:reduce){.ip-slide,.ip-slide.on,.ip-prik::before{transition:none}}
 @keyframes ip-bg{from{opacity:0}to{opacity:1}}
 @keyframes ip-kort{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
 @media(max-width:380px){.ip-titel{font-size:23px}.ip-krop p{font-size:15px}}
@@ -5435,7 +5458,7 @@ var HERO_CONFIG = { sider: ['velkommen','forloeb','hold','tilmeld','kontakt','li
 <div id="infopopup" role="dialog" aria-modal="true" aria-labelledby="ip-titel" aria-hidden="true">
   <div class="ip-kort">
     <button type="button" class="ip-x" id="ip-x" aria-label="Luk meddelelsen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-    <div class="ip-top"><span class="ip-maerke" id="ip-maerke"></span><h2 class="ip-titel" id="ip-titel"></h2></div>
+    <div class="ip-top"><span class="ip-maerke" id="ip-maerke"></span><h2 class="ip-titel" id="ip-titel"></h2><span class="ip-tag" id="ip-tag" hidden></span></div>
     <div class="ip-krop" id="ip-krop"></div>
     <div class="ip-fod"><a class="ip-bane" id="ip-bane" href="#" target="_blank" rel="noopener noreferrer"></a><button type="button" class="ip-luk" id="ip-luk"></button></div>
   </div>
@@ -5453,10 +5476,28 @@ var INFO_POPUP_CONFIG = {
   FORSINKELSE_MS: 600,
   mærke: 'Lyngbygaard Golf',
   knapTekst: 'Gå til appen',
+  /* Tagline under overskriften. Tom streng = skjult. */
+  tagline: 'The place to Play',
+  /* Roterende budskaber (gælder meddelelser med "budskaber"): skift hvert INTERVAL_MS, fade FADE_MS.
+     STARTER_PAUSET: true = rotationen starter på pause (brugeren kan selv starte den). Ved "reducer bevægelse" starter den altid på pause. */
+  ROTATION: { INTERVAL_MS: 4000, FADE_MS: 300, STARTER_PAUSET: false },
   /* Tekstlinjer: en almindelig streng = afsnit · { h: '...' } = overskrift · **tekst** = fremhævet (fx **kl. 10.00**).
      "knap": { tekst, url } viser en tydelig link-knap, der altid er synlig nederst. */
   meddelelser: [
-    { id: 'vinter', aktiv: true,
+    /* V5.5: fem automatisk skiftende budskaber. Tilføj/fjern/ret et budskab = én blok i "budskaber" (aktiv:false skjuler det).
+       ikon: 'ur' | 'frost' | 'kop' | 'kontor' | 'pin'. **tekst** = fremhævet. De to faste knapper vises under hele rotationen. */
+    { id: 'vinter-rotation', aktiv: true,
+      titel: 'VI ER HER HELE VINTEREN!',
+      budskaber: [
+        { aktiv: true, ikon: 'ur',     titel: 'Vinteråbning',            tekst: 'Banen er i vinterhalvåret altid lukket frem til **kl. 10.00**.' },
+        { aktiv: true, ikon: 'frost',  titel: 'Frost og rimfrost',       tekst: 'Er der fortsat frost **kl. 10.00**, udskydes starterne i rækkefølge, indtil frosten er væk.' },
+        { aktiv: true, ikon: 'kop',    titel: 'Brasseriet holder åbent', tekst: 'Kig forbi til kaffe, lidt godt at spise og hyggeligt samvær.' },
+        { aktiv: true, ikon: 'kontor', titel: 'Kontoret holder åbent',   tekst: 'Vi står naturligvis klar til at hjælpe dig.' },
+        { aktiv: true, ikon: 'pin',    titel: 'Er banen åben i dag?',    tekst: 'Tjek den aktuelle banestatus, inden du tager afsted.' }
+      ],
+      knap: { tekst: 'Se aktuel banestatus', url: 'https://lyg.dk/baner-faciliteter/#aktuel-banestatus' } },
+    /* Bevaret (slået fra): den statiske vinter-meddelelse fra V5.3/V5.4 */
+    { id: 'vinter', aktiv: false,
       titel: 'VI ER HER HELE VINTEREN!',
       tekst: [
         { h: 'Vinteråbning af banen' },
@@ -5491,27 +5532,88 @@ var INFO_POPUP_CONFIG = {
   for (var i = 0; i < C.meddelelser.length; i++) { if (C.meddelelser[i] && C.meddelelser[i].aktiv) { valgt = C.meddelelser[i]; break; } }
   if (!valgt) return;
   var foerFokus = null, vist = false;
+  var rot = null;
   function luk(){
     if (!box.classList.contains('vis')) return;
+    if (rot) { rot.stop(); }
     box.classList.remove('vis'); box.setAttribute('aria-hidden','true');
     document.documentElement.style.overflow = ''; document.removeEventListener('keydown', taste, true);
     try { if (foerFokus && foerFokus.focus) foerFokus.focus({preventScroll:true}); } catch(e){}
   }
   function taste(e){
     if (e.key === 'Escape') { e.preventDefault(); luk(); return; }
+    if (rot && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { e.preventDefault(); rot.gaa(rot.nu() + (e.key === 'ArrowRight' ? 1 : -1), true); var ak = box.querySelector('.ip-prik[aria-current=true]'); if (ak && box.contains(document.activeElement) && /ip-prik/.test(document.activeElement.className)) ak.focus({preventScroll:true}); return; }
     if (e.key === 'Tab') {
-      var f = [document.getElementById('ip-x'), document.getElementById('ip-bane'), document.getElementById('ip-luk')].filter(function(el){ return el && (el.id !== 'ip-bane' || el.classList.contains('vis')); });
+      var f = [].slice.call(box.querySelectorAll('button, a.vis')).filter(function(el){ return el.getAttribute('tabindex') !== '-1' && !(el.id === 'ip-bane' && !el.classList.contains('vis')); });
       var i = f.indexOf(document.activeElement);
       e.preventDefault(); f[(i + (e.shiftKey ? f.length - 1 : 1)) % f.length].focus();
     }
+  }
+
+  var IKONER = {
+    ur: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.2V12l3.2 2"/>',
+    frost: '<path d="M12 3v18M4.6 7.5l14.8 9M19.4 7.5L4.6 16.5"/><path d="M9.6 4.6L12 6.8l2.4-2.2M9.6 19.4L12 17.2l2.4 2.2"/>',
+    kop: '<path d="M5 10h11v4a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 11h1.4a2.3 2.3 0 0 1 0 4.6H16"/><path d="M8.5 3.8c-.9 1 .9 1.7 0 2.8M12.5 3.8c-.9 1 .9 1.7 0 2.8"/>',
+    kontor: '<path d="M4.5 20.5V9l7.5-4.5L19.5 9v11.5"/><path d="M3.5 20.5h17"/><path d="M9.5 20.5v-5h5v5"/><path d="M9.5 11.5h5"/>',
+    pin: '<path d="M12 21s6.2-5.5 6.2-10.7a6.2 6.2 0 0 0-12.4 0C5.8 15.5 12 21 12 21z"/><circle cx="12" cy="10.3" r="2.3"/>'
+  };
+  function svgEl(inner, cls){ var w = document.createElement('span'); w.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"' + (cls ? ' class="' + cls + '"' : '') + '>' + inner + '</svg>'; return w.firstChild; }
+  function bygRotation(k, alle, fremhaev){
+    var R = C.ROTATION || {};
+    var iv = R.INTERVAL_MS > 0 ? R.INTERVAL_MS : 4000;
+    var fade = R.FADE_MS >= 0 ? R.FADE_MS : 300;
+    var liste = alle.filter(function(b){ return b && b.aktiv !== false && b.titel; });
+    if (!liste.length) return null;
+    box.style.setProperty('--ip-fade', fade + 'ms');
+    var reduce = false; try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch(e){}
+    var scene = document.createElement('div'); scene.className = 'ip-scene'; scene.id = 'ip-scene';
+    scene.setAttribute('role', 'group'); scene.setAttribute('aria-roledescription', 'karrusel'); scene.setAttribute('aria-label', 'Vigtige beskeder'); scene.setAttribute('aria-live', 'off');
+    var slides = liste.map(function(b, n){
+      var d = document.createElement('div'); d.className = 'ip-slide'; d.setAttribute('role', 'group'); d.setAttribute('aria-roledescription', 'besked'); d.setAttribute('aria-label', (n + 1) + ' af ' + liste.length);
+      var top = document.createElement('div'); top.className = 'ip-slide-top';
+      if (b.ikon && IKONER[b.ikon]) { var ik = document.createElement('span'); ik.className = 'ip-ikon'; ik.appendChild(svgEl(IKONER[b.ikon])); top.appendChild(ik); }
+      var h = document.createElement('h3'); h.className = 'ip-slide-titel'; h.textContent = b.titel; top.appendChild(h); d.appendChild(top);
+      var p = document.createElement('p'); fremhaev(p, String(b.tekst || '')); d.appendChild(p);
+      scene.appendChild(d); return d;
+    });
+    k.appendChild(scene);
+    var kon = document.createElement('div'); kon.className = 'ip-kontrol';
+    function nav(id, label, inner, fyld){ var bt = document.createElement('button'); bt.type = 'button'; bt.className = 'ip-nav'; bt.id = id; bt.setAttribute('aria-label', label); var sp = document.createElement('span'); sp.appendChild(svgEl(inner, fyld ? 'ip-fyld' : '')); bt.appendChild(sp); return bt; }
+    var fork = nav('ip-forrige', 'Forrige besked', '<path d="M14.5 6l-6 6 6 6"/>');
+    var naes = nav('ip-naeste', 'Næste besked', '<path d="M9.5 6l6 6-6 6"/>');
+    var PAUSE = '<path class="ip-fyld" d="M8 6h3v12H8zM13 6h3v12h-3z"/>', PLAY = '<path class="ip-fyld" d="M8.5 5.5v13l10-6.5z"/>';
+    var paus = nav('ip-pause', 'Sæt beskeder på pause', PAUSE, true); paus.setAttribute('aria-pressed', 'false');
+    var prikker = document.createElement('div'); prikker.className = 'ip-prikker';
+    var prik = liste.map(function(b, n){ var pk = document.createElement('button'); pk.type = 'button'; pk.className = 'ip-prik'; pk.setAttribute('aria-label', 'Vis besked ' + (n + 1) + ' af ' + liste.length + ': ' + b.titel); pk.addEventListener('click', function(){ gaa(n, true); }); prikker.appendChild(pk); return pk; });
+    kon.appendChild(fork); kon.appendChild(prikker); kon.appendChild(naes); kon.appendChild(paus); k.appendChild(kon);
+    var nu = 0, timer = null, bruger = !!R.STARTER_PAUSET || reduce, stoppet = false;
+    function vis_(n){
+      slides.forEach(function(sl, i){ var on = i === n; sl.classList.toggle('on', on); sl.setAttribute('aria-hidden', on ? 'false' : 'true'); });
+      prik.forEach(function(pk, i){ pk.setAttribute('aria-current', i === n ? 'true' : 'false'); pk.tabIndex = i === n ? 0 : -1; });
+    }
+    function gaa(n, manuel){ if (stoppet) return; nu = ((n % liste.length) + liste.length) % liste.length; vis_(nu); if (manuel) { scene.setAttribute('aria-live', 'polite'); genstart(); } }
+    function stopTimer(){ if (timer) { clearInterval(timer); timer = null; } }
+    function startTimer(){ stopTimer(); if (stoppet || bruger || document.hidden) return; timer = setInterval(function(){ gaa(nu + 1, false); }, iv); }
+    function genstart(){ startTimer(); }
+    function pausLabel(){ var on = bruger; paus.setAttribute('aria-pressed', String(on)); paus.setAttribute('aria-label', on ? 'Fortsæt beskeder' : 'Sæt beskeder på pause'); var sv = paus.querySelector('svg'); if (sv) sv.innerHTML = on ? PLAY : PAUSE; scene.setAttribute('aria-live', on ? 'polite' : 'off'); }
+    paus.addEventListener('click', function(){ bruger = !bruger; pausLabel(); if (bruger) stopTimer(); else startTimer(); });
+    fork.addEventListener('click', function(){ gaa(nu - 1, true); });
+    naes.addEventListener('click', function(){ gaa(nu + 1, true); });
+    function synlig(){ if (document.hidden) stopTimer(); else startTimer(); }
+    document.addEventListener('visibilitychange', synlig);
+    vis_(0); pausLabel(); startTimer();
+    return { gaa: gaa, nu: function(){ return nu; }, stop: function(){ stoppet = true; stopTimer(); document.removeEventListener('visibilitychange', synlig); } };
   }
   function vis(){
     if (vist) return; vist = true;
     document.getElementById('ip-maerke').textContent = C.mærke;
     document.getElementById('ip-titel').textContent = valgt.titel;
+    var tg = document.getElementById('ip-tag');
+    if (C.tagline) { tg.textContent = C.tagline; tg.hidden = false; } else { tg.hidden = true; }
     var k = document.getElementById('ip-krop'); k.textContent = '';
     function fremhaev(el, t){ t.split('**').forEach(function(del, n){ if (!del) return; if (n % 2) { var m = document.createElement('span'); m.className = 'ip-hl'; m.textContent = del; el.appendChild(m); } else { el.appendChild(document.createTextNode(del)); } }); }
-    valgt.tekst.forEach(function(t){
+    if (valgt.budskaber) { rot = bygRotation(k, valgt.budskaber, fremhaev); }
+    (valgt.tekst || []).forEach(function(t){
       if (t && typeof t === 'object') { var h = document.createElement('div'); h.className = 'ip-h'; h.textContent = t.h || ''; k.appendChild(h); return; }
       var p = document.createElement('p'); fremhaev(p, String(t)); k.appendChild(p);
     });

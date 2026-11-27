@@ -1,3 +1,25 @@
+UPLOADLISTE – LYG-BEGYNDER KOMPLET V5.5 (27. nov 2026: roterende budskaber i pop op'en)
+====================================================================
+DENNE MAPPE (LAES-MIG-IKKE-TIL-UPLOAD) SKAL IKKE UPLOADES.
+
+SKAL UPLOADES TIL GITHUB (repo johnfinmann-ctrl/LYG-Begynder, gren main, mappens rod):
+  index.html     md5 6128a790bf6a4d85f10e4aa45487b5a1   (2000726 byte)   <- DEN ENESTE FIL, DER SKAL UPLOADES
+
+Erstat den eksisterende index.html (V5.4). Upload ikke ZIP-filen og ikke mappen LAES-MIG-IKKE-TIL-UPLOAD.
+Ingen service worker eller cacheversion findes i appen, så der er intet at opdatere dér (se KONTROLRAPPORT.txt).
+
+UÆNDRET siden V5.2 (skal ikke uploades, md5 kontrolleret):
+  sponsor-strip.js 8a51c3c8d101de91de472861f3d0c661 · lykkehjul.html 0b6f4eb1b967356740816b408c1279d4 · golfstart-chat.html 5c893f54a71ecb95684e26ffc35c7b99
+  golfstart-widget.js bd7a223de8ffb04aa1ad690267311a0e · golfstart-chat.js 16a8c2d2282b345dc928b2a258a2d610  (Cloudflare Worker ikke ændret)
+
+EFTER UPLOAD (vent 1-2 min, luk appen helt og åbn igen):
+  [ ] Pop op viser "VI ER HER HELE VINTEREN!", "The place to Play", ét budskab ad gangen, der skifter hvert 4. sekund
+  [ ] Begge knapper er synlige hele tiden: "Se aktuel banestatus" og "Gå til appen"
+  [ ] Prikker, pile og pause virker; pop op'en lukker med X eller "Gå til appen"
+  [ ] Pop op'en vises ikke igen ved skift mellem siderne
+  [ ] Resten som i V5.4 (mentorer, FAQ, golfbibliotek, sponsorbjælke, lykkehjul)
+
+— TIDLIGERE VERSIONER —
 UPLOADLISTE – LYG-BEGYNDER KOMPLET V5.4 (27. nov 2026)
 ====================================================================
 V5.4 = V5.3 (vinterpop op, vinterinfo, mentorer, 4 FAQ-punkter) + Dit digitale golfbibliotek (fra den separate golfbibliotek-chat) sammenlagt i ÉN index.html.

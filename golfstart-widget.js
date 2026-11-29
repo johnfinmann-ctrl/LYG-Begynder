@@ -3,7 +3,7 @@
   if(document.getElementById('lyg-golfstart-launcher'))return;
   const script=document.currentScript;
   const base=script&&script.src?script.src:location.href;
-  const frameUrl=new URL('golfstart-chat.html',base).href;
+  const frameUrl=new URL('golfstart-chat.html?v=5.8',base).href;
   const css=document.createElement('style');
   css.textContent=`
 #lyg-golfstart-launcher{--lyg-nav:65px;position:fixed;right:16px;bottom:24px;z-index:550;font:600 14px system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -57,7 +57,7 @@
   document.head.appendChild(css);
   const root=document.createElement('div');root.id='lyg-golfstart-launcher';root.dataset.open='false';
   const panel=document.createElement('div');panel.id='lyg-golfstart-panel';panel.setAttribute('role','dialog');panel.setAttribute('aria-label','Spørg GolfStart AI');panel.dataset.open='false';
-  const iframe=document.createElement('iframe');iframe.title='Spørg GolfStart AI';iframe.loading='lazy';iframe.src=frameUrl;panel.appendChild(iframe);
+  const iframe=document.createElement('iframe');iframe.title='Spørg GolfStart AI';iframe.loading='lazy';iframe.allow='microphone';iframe.src=frameUrl;panel.appendChild(iframe);
   const button=document.createElement('button');button.id='lyg-golfstart-button';button.type='button';button.setAttribute('aria-controls','lyg-golfstart-panel');button.setAttribute('aria-expanded','false');button.setAttribute('aria-label','Spørg Golf AI – din personlige golfassistent');button.title='Spørg Golf AI – din personlige golfassistent';
   button.innerHTML='<span class="lyg-orb" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff3c4" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21V3M7 4.5l10 3.5-10 3.5"/><path d="M3.5 21h8"/><circle cx="17.5" cy="18" r="2.2"/></svg></span><span class="lyg-txt"><b>Spørg Golf AI</b><small>Din personlige golfassistent</small></span>';
   const backdrop=document.createElement('div');backdrop.id='lyg-golfstart-backdrop';
@@ -79,6 +79,7 @@
     panel.dataset.open=String(open);root.dataset.open=String(open);button.setAttribute('aria-expanded',String(open));
     lock(open);navHeight();fitKeyboard();
     if(open){try{iframe.contentWindow.postMessage('lyg-golfstart-focus',location.origin)}catch(e){}}
+    else{try{iframe.contentWindow.postMessage('lyg-golfstart-stop',location.origin)}catch(e){}} /* V5.8: stop mikrofon og oplæsning når chatten lukkes */
   }
   window.addEventListener('message',e=>{if(e.origin===location.origin&&e.source===iframe.contentWindow&&e.data==='lyg-golfstart-close'){toggle(false);button.focus()}});
   button.addEventListener('click',()=>toggle());

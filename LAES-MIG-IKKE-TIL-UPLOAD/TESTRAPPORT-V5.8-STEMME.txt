@@ -1,0 +1,25 @@
+TESTRAPPORT – GolfStart AI Voice Assistant V1.0 (V5.8, 29.11.2026)
+
+FUNKTION
+- Mikrofonknap (AI-kugle) ved tekstfeltet. Dansk talegenkendelse (da-DK, Web Speech API). Teksten lægges i feltet og sendes IKKE automatisk; den kan rettes før Send.
+- Oplæsning af svar (Speech Synthesis, dansk stemme). Til/Fra-knap (standard: Fra, valget huskes på enheden) og Stop-knap under oplæsning.
+- Status: Lytter / Behandler / Læser op. Ingen emojis.
+- GDPR: mikrofonen aktiveres kun efter aktivt valg. Første gang vises information om ekstern behandling og knapperne "Start mikrofon"/"Annuller" FØR mikrofonen startes. Ingen baggrundslytning. Ingen lyd gemmes hos os. Mikrofon og oplæsning stoppes, når chatten lukkes, siden skjules eller forlades. Advarslen mod personoplysninger er bevaret. Der er ingen nøgler, ingen nye tjenester og ingen nye omkostninger; Worker-kald, FAQ-fallback og forbrugsgrænser er uændrede.
+- Fallback: uden talegenkendelse skjules mikrofonknappen, og der informeres om telefonens egen diktering. Uden tale-syntese skjules oplæsningsknapperne.
+
+AUTOMATISEREDE TESTS (emuleret Chromium med simuleret tale-API – IKKE ægte mikrofon/stemmer)
+- Stemmesuite: 123 bestået, 0 fejlet (tale -> tekst -> ret -> send, status, oplæsning, Stop, afvist tilladelse, ingen mikrofon, netværksfejl, ingen tale hørt, manglende browserunderstøttelse, offline (FAQ-fallback svarer), gentagne spørgsmål, afbrudt oplæsning, luk under lytning/oplæsning, svar efter luk, dobbeltklik/race, lange sætninger, ingen dansk stemme).
+- Layout/knap-suite: 379 bestået, 0 fejlet (7 størrelser: iPhone 390/375/320, Android 412/360, iPad 820, PC 1280, liggende 667; ingen overlap med bundnavigation/sponsorbjælke, intet vandret scroll, én AI-knap).
+- Regression: reg 60/0, v54 191/0, vej 80/0, sponsor 21/0, popup-rotation 158/0, golfbibliotek 194/0.
+- Separat underagent har kvalitetssikret koden uafhængigt: 10 fund + 2 nye ved genkontrol (bl.a. oplæsning efter lukning, Send-knappens selektor, race mellem lyttesessioner, samtykke før mikrofon, tilgængelighed) – alle rettet og gentestet.
+
+IKKE TESTET PÅ FYSISKE ENHEDER (skal afprøves af mennesker)
+- iPhone Safari og installeret PWA; iPad Safari og installeret PWA; Android Chrome; PC og Mac (Chrome/Edge/Safari).
+- Ægte mikrofontilladelse, ægte da-DK-genkendelse og stemmer, tastaturets placering i forhold til chatten, lyd mellem oplæsning og mikrofon.
+
+TEKNISKE BEGRÆNSNINGER
+- Talegenkendelse sker i browserleverandørens tjeneste (typisk Google/Apple) og kræver internet; den kan ikke gøres lokal. Firefox har ingen Web Speech-genkendelse: mikrofonen skjules, tekst/diktering bruges.
+- iOS Safari/PWA: talegenkendelse i iframe/installeret app kan være ustabil eller kræve at Siri/diktering er slået til; oplæsning kræver en brugergestus (der "låses op" ved første tryk i chatten). Kan først bekræftes på enhed.
+- Oplæsning kræver en dansk stemme på enheden; findes ingen, læses svaret ikke op (der vises en besked).
+- Kendte kosmetiske forhold: på meget lave skærme (liggende telefon) er beskedfeltet lille; vbar-knapperne er 40 px høje (mikrofon og Send 48 px).
+- Chatvinduets overskrift hedder stadig "Spørg GolfStart AI" (kun knappen på forsiden hedder "Spørg Golf AI").

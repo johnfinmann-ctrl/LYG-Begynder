@@ -1,3 +1,15 @@
+=== V5.8 (29.11.2026) – GolfStart AI Voice Assistant V1.0 ===
+UPLOAD DISSE 5 FILER (rod af repo johnfinmann-ctrl/LYG-Begynder, gren main):
+   fb5f65a9fe70a3aa32ccd0ea24e0b62e  index.html (2000855 bytes)
+   ba03d986b69e03f2570d5cbce4ef4d26  golfstart-widget.js (9764 bytes)
+   550fd7ff55ab2bb41918ebe96f76997a  golfstart-chat.html (10559 bytes)
+   1900d814a4e607c3949f308149fc06a0  golfstart-chat.js (5838 bytes)
+   39b8135e23d8280fef178aa10d57bac1  golfstart-voice.js (8503 bytes)
+
+OBS: golfstart-voice.js er NY og SKAL med. Upload ikke ZIP-filen og ikke denne mappe.
+Cache: appen har ingen service worker eller cacheversion. I stedet er der tilføjet versionsparameter ?v=5.8 på widget-script, chat-iframe og chat-/voice-scripts, så browsere henter de nye filer automatisk (ingen manuel opdatering). Skal der senere indføres en egentlig service worker, er det en separat beslutning.
+Ingen ændring af Cloudflare Worker, vidensbase, forbrugsgrænser eller appens øvrige funktioner. index.html er kun ændret i script-tagget (?v=5.8).
+
 === V5.7 (29.11.2026) – UPLOAD TO FILER: index.html OG golfstart-widget.js ===
 1) golfstart-widget.js (NY: AI-knappen er opgraderet): md5 6a70c92e1c012971fa7e52d49cbaf68b, 9576 bytes
 2) index.html (uændret siden V5.6 – Ken Burns-rettelsen): md5 25318fdfd2dcd21dc866841f4fa53ad9, 2000849 bytes

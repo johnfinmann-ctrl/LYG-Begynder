@@ -151,3 +151,4 @@ Layout: pille med kugle + tekst; på skærme <=340 px kun kuglen (så den ikke d
 Pulsering stoppes ved reduceret bevægelse.
 Test (emuleret Chromium, ikke fysiske enheder): 8 størrelser (iPhone 390/375/320, Android 412/360, iPad 820, PC 1280, liggende 667) x 5 sider: ingen overlap med nav/sponsor, inden for skærm, ingen vandret scroll, chat åbner i appen, svar via FAQ-fallback ved Worker-fejl, ESC lukker, ingen JS-fejl: 379 bestået, 0 fejlet.
 Regression V5.7: reg54 60/0, v54 191/0, vej1 80/0, sponsor 21/0, popup-rotation 158/0, golfbibliotek 194/0.
+Se TESTRAPPORT-V5.8-STEMME.txt for V5.8 (stemmefunktion).

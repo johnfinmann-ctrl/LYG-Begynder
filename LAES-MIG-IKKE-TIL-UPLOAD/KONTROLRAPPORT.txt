@@ -137,3 +137,9 @@ TESTET (Chromium-emulering; iPhone 390, SE 320, Android 412, iPad 820, pc 1280, 
   - Regression: pop op/vinterinfo/mentorer/FAQ 191/191, Din vej 80/80, golfbibliotek 194/194, sponsorbjælke 21/21 + kører efter tryk, helapp 60/60.
   - Uafhængig kontrol af separat underagent mod kravlisten: ingen funktionelle fejl. Fundet og rettet: versionskommentaren i toppen af index.html stod på V5.3 (nu V5.5).
 IKKE TESTET  Rigtig iPhone/iPad/Android (Safari, safe-area, dvh). Kun Chromium.
+
+=== V5.6 – Visuel rettelse af forsiden (28.11.2026) ===
+Fjernet: <span>Lyngbygaard Golf</span> under logoet i 4 .hv-brand-blokke. CSS-reglen bevaret som hvilende kode.
+Rettet bivirkning: på øvrige sider er .hv-brand fast bredde 103,4 px, så logoet står uændret.
+Bevaret bevidst: bundgradient og budskabs-baggrund (understøtter budskaberne, ikke den fjernede tekst), logo-glød.
+Test (emuleret Chromium, ikke fysiske enheder): pixel-/geometrisammenligning V5.5 vs V5.6, 4 størrelser x 2 sider x 5 billeder: 295 bestået. Eneste afvigelse = prikkernes aktiv-tilstand i øjebliksbillede. Regression reg54 60/0, v54 191/0, vej1 80/0, sponsor 21/0.

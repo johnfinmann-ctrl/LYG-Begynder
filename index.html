@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- LYG-Begynder V5.5 · 27.11.2026 · V5.4 (vinterpop op, mentorer, FAQ, golfbibliotek) + roterende budskaber i pop op'en -->
+<!-- LYG-Begynder V5.6 · 28.11.2026 · V5.5 (roterende pop op) + hvid tekst "Lyngbygaard Golf" fjernet fra billedserien (logoet øverst til højre er bevaret) -->
 <html lang="da">
 <head>
 <meta charset="UTF-8">
@@ -1893,7 +1893,7 @@ body:not(.paa-forside) .hv-copy{left:5%;bottom:11%;max-width:56%}
 body:not(.paa-forside) .hv-small{font-size:clamp(12px,3.3vw,16px)}
 body:not(.paa-forside) .hv-big{font-size:clamp(28px,9vw,40px)}
 body:not(.paa-forside) .hv-copy a{margin-top:8px;padding:8px 11px;font-size:11px}
-body:not(.paa-forside) .hv-brand{width:auto;top:8px;right:8px;padding:5px 8px 3px}
+body:not(.paa-forside) .hv-brand{width:103.4px;top:8px;right:8px;padding:5px 8px 3px}/* V5.6: fast bredde (tidligere bestemt af den fjernede tekst), så logoet står uændret */
 body:not(.paa-forside) .hv-brand img{width:50px;height:38px}
 body:not(.paa-forside) .hv-brand span{font-size:10px}
 body:not(.paa-forside) .hv-dots{bottom:7px}
@@ -1965,6 +1965,7 @@ body:not(.paa-forside) .hv-dots{bottom:7px}
 .hv-dots i.hv-on{background:#ffe18a;width:18px;border-radius:6px}
 .hv-brand{position:absolute;z-index:4;right:14px;top:15px;width:92px;padding:8px 7px 5px;border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;pointer-events:none}
 .hv-brand img{display:block;width:58px;height:45px;object-fit:contain;filter:drop-shadow(0 1px 2px rgba(255,255,255,.7))}
+/* V5.6: teksten "Lyngbygaard Golf" under logoet er fjernet fra markup; reglen bevares som hvilende kode */
 .hv-brand span{font-size:11px;font-weight:800;line-height:1.1;color:#fff;text-shadow:0 1px 5px #082b18,0 1px 3px #082b18;white-space:nowrap}
 @media(max-width:430px){.hv-brand{width:77px;right:12px;top:12px}}
 /* ═══ DINE MENTORER ═══ */
@@ -2330,7 +2331,7 @@ var LYG_INTRO_CONFIG = {
 
 <!-- ═══ V3 FORSIDE: BILLEDSERIE + LYST VELKOMSTOMRÅDE (kun på forsiden) ═══ -->
 <div id="hs-top">
-  <div class="hv" id="hv" role="region" aria-roledescription="billedserie" aria-label="Golfmotiver fra Lyngbygaard Golf"><div class="hv-track" id="hv-track"><div class="hv-slide hv-intro hv-active" role="group" aria-label="Er du klar til golf?"><div class="hv-bg" data-bg="sunset"></div><div class="hv-ball"><div class="hv-ball-mark"><img alt="Lyngbygaard Golf logo" data-logo><strong>LYG.DK</strong></div></div><div class="hv-copy"><div class="hv-small">ER DU KLAR TIL</div><div class="hv-big">GOLF?</div><a role="button" tabindex="0" aria-label="Gå til begynderforløbet" onclick="skiftSide('forloeb')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();skiftSide('forloeb')}">SE BEGYNDERFORLØBET →</a></div></div><div class="hv-slide" role="group" aria-label="Dit første slag starter her"><div class="hv-bg" data-bg="p0"></div><div class="hv-title">Dit første slag starter her</div><div class="hv-brand" aria-label="Lyngbygaard Golf"><img alt="Lyngbygaard Golf" data-logo><span>Lyngbygaard Golf</span></div></div><div class="hv-slide" role="group" aria-label="Oplev golfens spænding"><div class="hv-bg" data-bg="p2"></div><div class="hv-title">Oplev golfens spænding</div><div class="hv-brand" aria-label="Lyngbygaard Golf"><img alt="Lyngbygaard Golf" data-logo><span>Lyngbygaard Golf</span></div></div><div class="hv-slide" role="group" aria-label="Lær spillet i dit eget tempo"><div class="hv-bg" data-bg="p1"></div><div class="hv-title">Lær spillet i dit eget tempo</div><div class="hv-brand" aria-label="Lyngbygaard Golf"><img alt="Lyngbygaard Golf" data-logo><span>Lyngbygaard Golf</span></div></div><div class="hv-slide" role="group" aria-label="Bliv en del af fællesskabet"><div class="hv-bg" data-bg="p3"></div><div class="hv-title">Bliv en del af fællesskabet</div><div class="hv-brand" aria-label="Lyngbygaard Golf"><img alt="Lyngbygaard Golf" data-logo><span>Lyngbygaard Golf</span></div></div></div><div class="hv-dots" id="hv-dots" aria-hidden="true"></div></div>
+  <div class="hv" id="hv" role="region" aria-roledescription="billedserie" aria-label="Golfmotiver fra Lyngbygaard Golf"><div class="hv-track" id="hv-track"><div class="hv-slide hv-intro hv-active" role="group" aria-label="Er du klar til golf?"><div class="hv-bg" data-bg="sunset"></div><div class="hv-ball"><div class="hv-ball-mark"><img alt="Lyngbygaard Golf logo" data-logo><strong>LYG.DK</strong></div></div><div class="hv-copy"><div class="hv-small">ER DU KLAR TIL</div><div class="hv-big">GOLF?</div><a role="button" tabindex="0" aria-label="Gå til begynderforløbet" onclick="skiftSide('forloeb')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();skiftSide('forloeb')}">SE BEGYNDERFORLØBET →</a></div></div><div class="hv-slide" role="group" aria-label="Dit første slag starter her"><div class="hv-bg" data-bg="p0"></div><div class="hv-title">Dit første slag starter her</div><div class="hv-brand" aria-label="Lyngbygaard Golf"><img alt="Lyngbygaard Golf" data-logo></div></div><div class="hv-slide" role="group" aria-label="Oplev golfens spænding"><div class="hv-bg" data-bg="p2"></div><div class="hv-title">Oplev golfens spænding</div><div class="hv-brand" aria-label="Lyngbygaard Golf"><img alt="Lyngbygaard Golf" data-logo></div></div><div class="hv-slide" role="group" aria-label="Lær spillet i dit eget tempo"><div class="hv-bg" data-bg="p1"></div><div class="hv-title">Lær spillet i dit eget tempo</div><div class="hv-brand" aria-label="Lyngbygaard Golf"><img alt="Lyngbygaard Golf" data-logo></div></div><div class="hv-slide" role="group" aria-label="Bliv en del af fællesskabet"><div class="hv-bg" data-bg="p3"></div><div class="hv-title">Bliv en del af fællesskabet</div><div class="hv-brand" aria-label="Lyngbygaard Golf"><img alt="Lyngbygaard Golf" data-logo></div></div></div><div class="hv-dots" id="hv-dots" aria-hidden="true"></div></div>
   <div class="hs-velk">
     <h1 class="hs-titel">Velkommen til banen</h1>
     <p class="hs-tekst">Vi hjælper dig hele vejen fra dit første slag til golfkortet.</p>

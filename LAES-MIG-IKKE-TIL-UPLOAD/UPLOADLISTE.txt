@@ -1,3 +1,10 @@
+=== V5.6 (28.11.2026) – UPLOAD KUN index.html ===
+Ændring: den hvide tekst "Lyngbygaard Golf" er fjernet fra Ken Burns-billedserien på forsiden (slide 2-5).
+Logoet øverst til højre, alle 5 billeder, rækkefølge, Ken Burns-effekt, individuelle budskaber og logoet på golfbolden er uændret.
+Indeholder også V5.5 (roterende pop op). Upload KUN index.html – ikke ZIP-filen og ikke denne mappe.
+index.html: md5 25318fdfd2dcd21dc866841f4fa53ad9, 2000849 bytes
+Ingen ændring af Cloudflare Worker. Ingen service worker/cacheversion findes i appen.
+
 UPLOADLISTE – LYG-BEGYNDER KOMPLET V5.5 (27. nov 2026: roterende budskaber i pop op'en)
 ====================================================================
 DENNE MAPPE (LAES-MIG-IKKE-TIL-UPLOAD) SKAL IKKE UPLOADES.

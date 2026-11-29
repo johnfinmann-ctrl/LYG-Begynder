@@ -142,4 +142,12 @@ IKKE TESTET  Rigtig iPhone/iPad/Android (Safari, safe-area, dvh). Kun Chromium.
 Fjernet: <span>Lyngbygaard Golf</span> under logoet i 4 .hv-brand-blokke. CSS-reglen bevaret som hvilende kode.
 Rettet bivirkning: på øvrige sider er .hv-brand fast bredde 103,4 px, så logoet står uændret.
 Bevaret bevidst: bundgradient og budskabs-baggrund (understøtter budskaberne, ikke den fjernede tekst), logo-glød.
-Test (emuleret Chromium, ikke fysiske enheder): pixel-/geometrisammenligning V5.5 vs V5.6, 4 størrelser x 2 sider x 5 billeder: 295 bestået. Eneste afvigelse = prikkernes aktiv-tilstand i øjebliksbillede. Regression reg54 60/0, v54 191/0, vej1 80/0, sponsor 21/0.
+Test (emuleret Chromium, ikke fysiske enheder): pixel-/geometrisammenligning V5.5 vs V5.6, 4 størrelser x 2 sider x 5 billeder: 295 bestået. Eneste afvigelse = prikkernes aktiv-tilstand i øjebliksbillede. 
+
+=== V5.7 – GolfStart AI: AI-kugle (29.11.2026) ===
+Kontrol: GolfStart AI var ikke fjernet eller skjult – golfstart-widget.js er indlæst (index.html linje med <script src="./golfstart-widget.js">), knappen vises på alle sider, og filerne på GitHub er identiske med de lokale (md5-sammenligning).
+Ændret: kun golfstart-widget.js (knappens CSS og markup). Én knap (#lyg-golfstart-button), ingen dubletter. Skjules mens chatten er åben.
+Layout: pille med kugle + tekst; på skærme <=340 px kun kuglen (så den ikke dækker budskaber; tekst i aria-label). Placering over sponsorbjælke/bundnavigation (uændret logik).
+Pulsering stoppes ved reduceret bevægelse.
+Test (emuleret Chromium, ikke fysiske enheder): 8 størrelser (iPhone 390/375/320, Android 412/360, iPad 820, PC 1280, liggende 667) x 5 sider: ingen overlap med nav/sponsor, inden for skærm, ingen vandret scroll, chat åbner i appen, svar via FAQ-fallback ved Worker-fejl, ESC lukker, ingen JS-fejl: 379 bestået, 0 fejlet.
+Regression V5.7: reg54 60/0, v54 191/0, vej1 80/0, sponsor 21/0, popup-rotation 158/0, golfbibliotek 194/0.

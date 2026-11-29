@@ -1,3 +1,12 @@
+=== V5.7 (29.11.2026) – UPLOAD TO FILER: index.html OG golfstart-widget.js ===
+1) golfstart-widget.js (NY: AI-knappen er opgraderet): md5 6a70c92e1c012971fa7e52d49cbaf68b, 9576 bytes
+2) index.html (uændret siden V5.6 – Ken Burns-rettelsen): md5 25318fdfd2dcd21dc866841f4fa53ad9, 2000849 bytes
+   Har du allerede uploadet V5.6's index.html, behøver du kun golfstart-widget.js.
+Upload ikke ZIP-filen og ikke denne mappe. Ingen ændring af Cloudflare Worker, golfstart-chat.js/.html, vidensbase eller forbrugsgrænser.
+Ændring: AI-knappen er nu en pulserende AI-kugle (mørkegrøn/gylden) med »Spørg Golf AI« + »Din personlige golfassistent«. Chatten åbner stadig i appen. Kun udseendet er ændret.
+Ken Burns: den hvide tekst »Lyngbygaard Golf« er fjernet (V5.6) – AI-ikonet er bevaret.
+Ingen service worker/cacheversion findes i appen.
+
 === V5.6 (28.11.2026) – UPLOAD KUN index.html ===
 Ændring: den hvide tekst "Lyngbygaard Golf" er fjernet fra Ken Burns-billedserien på forsiden (slide 2-5).
 Logoet øverst til højre, alle 5 billeder, rækkefølge, Ken Burns-effekt, individuelle budskaber og logoet på golfbolden er uændret.

@@ -1,0 +1,178 @@
+{
+ "formaal": "Forberedelse til GolfStart AI del 2. IKKE aktiveret, IKKE deployet. Samme format som kilder/app.json i ai-fase1 (kilde 1 = LYG-Begynder-appen). · V5.9: tilføjet scorekort-hjælp (app-v59-001…005; status: foreslået, afventer klubbens godkendelse)",
+ "kilde": "LYG-Begynder-appen V5.3",
+ "godkendt_af": "John Finmann (bestillingen 24. nov 2026)",
+ "chunks": [
+  {
+   "id": "app-v53-001",
+   "kilde": 1,
+   "titel": "Vinteråbning af banen",
+   "tekst": "På grund af risikoen for frost og rimfrost er banen i vinterhalvåret altid lukket frem til kl. 10.00. Er der fortsat frost eller rimfrost kl. 10.00, udskydes starterne i rækkefølge, indtil frosten er væk fra banen.",
+   "side": "velkommen",
+   "url": "https://lyg.dk/baner-faciliteter/#aktuel-banestatus",
+   "status": "verificeret",
+   "type": "info",
+   "emner": [
+    "vinter",
+    "lukket",
+    "kl. 10.00",
+    "frost",
+    "rimfrost",
+    "udskydelse",
+    "starttider"
+   ]
+  },
+  {
+   "id": "app-v53-002",
+   "kilde": 1,
+   "titel": "FAQ: Hvornår åbner banen om vinteren?",
+   "tekst": "Spørgsmål: Hvornår åbner banen om vinteren? Svar: På grund af risikoen for frost og rimfrost er banen i vinterhalvåret altid lukket frem til kl. 10.00. Er der fortsat frost eller rimfrost kl. 10.00, udskydes starterne i rækkefølge, indtil frosten er væk fra banen. Er du i tvivl, skal du altid kontrollere den aktuelle banestatus på LYG.dk.",
+   "side": "faq",
+   "url": "https://lyg.dk/baner-faciliteter/#aktuel-banestatus",
+   "status": "verificeret",
+   "type": "faq"
+  },
+  {
+   "id": "app-v53-003",
+   "kilde": 1,
+   "titel": "Aktuel banestatus – kun officielt link",
+   "tekst": "Appen og chatbotten kender ikke dagens banestatus. Chatbotten må aldrig sige, at banen er åben, lukket eller åbner på et bestemt tidspunkt i dag, og må ikke gætte. Henvis altid til den officielle banestatus på LYG.dk. Efter kl. 10.00 er banen ikke automatisk åben.",
+   "side": "velkommen",
+   "url": "https://lyg.dk/baner-faciliteter/#aktuel-banestatus",
+   "status": "verificeret",
+   "type": "regel-for-chatbot"
+  },
+  {
+   "id": "app-v53-004",
+   "kilde": 1,
+   "titel": "Brasseriet og kontoret om vinteren",
+   "tekst": "Brasseriet holder åbent i vinterperioden. Kig forbi til en kop kaffe, lidt godt at spise og hyggeligt samvær. Kontoret står også klar til at hjælpe.",
+   "side": "velkommen",
+   "url": "",
+   "status": "verificeret",
+   "type": "info"
+  },
+  {
+   "id": "app-v53-005",
+   "kilde": 1,
+   "titel": "FAQ: Hvor mange personer må køre i en golfbuggy?",
+   "tekst": "Spørgsmål: Hvor mange personer må køre i en golfbuggy? Svar: Der må maksimalt være to personer i en golfbuggy. Dette gælder også, hvis I er flere spillere i samme bold.",
+   "side": "faq",
+   "url": "",
+   "status": "verificeret",
+   "type": "faq"
+  },
+  {
+   "id": "app-v53-006",
+   "kilde": 1,
+   "titel": "FAQ: Hvilket tøj skal jeg have på, når jeg spiller golf?",
+   "tekst": "Spørgsmål: Hvilket tøj skal jeg have på, når jeg spiller golf? Svar: Du skal altid være iført fornuftigt tøj, der passer til vejret og til golfspillet. Det er ikke tilladt at spille eller træne med bar overkrop eller bar mave. Vælg praktisk og behageligt tøj, som giver god bevægelsesfrihed.",
+   "side": "faq",
+   "url": "",
+   "status": "verificeret",
+   "type": "faq"
+  },
+  {
+   "id": "app-v53-007",
+   "kilde": 1,
+   "titel": "FAQ: Hvem kan hjælpe mig som ny golfspiller? (mentorer)",
+   "tekst": "Spørgsmål: Hvem kan hjælpe mig som ny golfspiller? Svar: Lyngbygaards mentorer hjælper dig med at komme godt i gang med golf og blive en del af klubbens fællesskab. Du finder dine mentorer og deres tilgængelige kontaktoplysninger under Kontakt i BegynderAppen.",
+   "side": "faq",
+   "url": "",
+   "status": "verificeret",
+   "type": "faq"
+  },
+  {
+   "id": "app-v53-008",
+   "kilde": 1,
+   "titel": "Mentorer",
+   "tekst": "Mentorer hjælper nye golfspillere med at komme godt i gang med golf, finde sig til rette i klubben og blive en del af fællesskabet i Lyngbygaard. Anders Andersen er mentor (Begyndermix og banevejledning), telefon 4010 4820. To mentorer mere er endnu ikke oplyst – chatbotten må ikke opfinde navne eller oplysninger om dem.",
+   "side": "kontakt",
+   "url": "",
+   "status": "verificeret",
+   "type": "kontakt"
+  },
+  {
+   "id": "app-v59-001",
+   "kilde": 1,
+   "side": "score",
+   "url": "https://www.golfbox.dk/",
+   "status": "foreslået – afventer klubbens godkendelse",
+   "type": "vejledning",
+   "titel": "Registrér din score i GolfBox",
+   "tekst": "Sådan registrerer du din runde i GolfBox: 1) Åbn GolfBox Player og log ind. 2) Vælg Lyngbygaard Golf Klub. 3) Vælg antal huller (18 eller 9) og bane, og tryk Næste. 4) Registrér slag efter hvert hul ved at trykke på blyanten ud for hullet. 5) Tryk Færdig, og følg GolfBox' anvisninger for at afslutte og godkende scorekortet. I appen findes en billedguide under Oversigt → Registrér din score.",
+   "emner": [
+    "scorekort",
+    "registrer score",
+    "golfbox",
+    "runde",
+    "godkend"
+   ]
+  },
+  {
+   "id": "app-v59-002",
+   "kilde": 1,
+   "side": "score",
+   "url": "https://www.golfbox.dk/",
+   "status": "foreslået – afventer klubbens godkendelse",
+   "type": "vejledning",
+   "titel": "Øvelsesscorekort i appen",
+   "tekst": "Under Oversigt → Registrér din score → Øv dig findes et øvelsesscorekort med 9 huller (par 33). Brugeren vælger tildelte slag i alt og slag pr. hul, og appen beregner Stableford-point. Øvelsen gemmer ikke noget, sender intet til GolfBox og påvirker ikke handicap. Knappen Nulstil øvelsen rydder alt.",
+   "emner": [
+    "øvelse",
+    "øv dig",
+    "scorekort",
+    "nulstil"
+   ]
+  },
+  {
+   "id": "app-v59-003",
+   "kilde": 1,
+   "side": "score",
+   "url": "https://www.golfbox.dk/",
+   "status": "foreslået – afventer klubbens godkendelse",
+   "type": "vejledning",
+   "titel": "Stableford-beregning",
+   "tekst": "Stableford-point pr. hul = 2 + par − (slag − tildelte slag), aldrig under 0. Par giver 2 point, ét slag bedre end par (birdie) 3, ét slag dårligere (bogey) 1, to slag dårligere eller mere 0. Strøg giver 0 point. Begyndermålet i appen er mindst 18 Stableford-point på 9 huller.",
+   "emner": [
+    "stableford",
+    "point",
+    "beregning",
+    "18 point"
+   ]
+  },
+  {
+   "id": "app-v59-004",
+   "kilde": 1,
+   "side": "score",
+   "url": "https://www.golfbox.dk/",
+   "status": "foreslået – afventer klubbens godkendelse",
+   "type": "vejledning",
+   "titel": "Par, handicap, hulindex og tildelte slag",
+   "tekst": "Par er det forventede antal slag på et hul. Handicap fortæller, hvor mange slag du forventes at bruge ud over par; GolfBox omregner det til tildelte slag for bane og tee. Hulindex rangerer hullerne fra 1 (sværest) og afgør, hvor du får tildelt slag: På 9 huller giver hver 9. tildelte slag 1 slag pr. hul, og resten fordeles på hullerne med lavest index (eksempel: 16 tildelte slag giver 2 slag på index 1–7 og 1 slag på de øvrige).",
+   "emner": [
+    "par",
+    "handicap",
+    "hulindex",
+    "index",
+    "tildelte slag"
+   ]
+  },
+  {
+   "id": "app-v59-005",
+   "kilde": 1,
+   "side": "score",
+   "url": "https://www.golfbox.dk/",
+   "status": "foreslået – afventer klubbens godkendelse",
+   "type": "vejledning",
+   "titel": "Handicapregulerende runder og vinterbanen",
+   "tekst": "En handicapregulerende runde kan indgå i handicap, når den spilles efter golfreglerne og registreres i GolfBox; scorekortet skal typisk godkendes. Reglerne fastsættes af DGU. I vinterhalvåret kan vinterbanen vælges som bane i GolfBox; om en runde på vinterbanen tæller til handicap, afhænger af DGU's regler og klubbens banevurdering – henvis til klubben (info@lyg.dk, 87 44 10 70) ved tvivl. Giv ikke kategoriske svar.",
+   "emner": [
+    "handicapregulerende",
+    "vinterbane",
+    "tæller",
+    "dgu"
+   ]
+  }
+ ]
+}

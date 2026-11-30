@@ -1,0 +1,25 @@
+LYG-BEGYNDER V5.9 – 30. november 2026 – ændringsoversigt, test, mangler
+=====================================================================
+1. ÆNDRINGER
+ - Julehilsen (snekugle): 29.11–31.12.2026 efter dansk tid (Europe/Copenhagen), ~5,5 s med Spring over, kun sneen bevæger sig (105 snefnug), brugerens grønne logosymbol på golfbolden i originale farver og i guld på soklen, teksten »Lyngbygaard Golf« og klubhuset bevaret. Derefter kommer den eksisterende vinter-pop op. Slår sig selv fra 1.1.2027 (JULEHILSEN_CONFIG øverst; AKTIV:false slår den fra).
+ - Oversigt → »Registrér din score«: billedguide (3 skærmbilleder, 5 trin), øve-scorekort (9 huller) med automatisk Stableford, nulstil, forklaring af par, handicap, hulindeks, tildelte slag, Stableford, handicapregulerende runder og vinterbanen, direkte link til golfbox.dk. Øvelsen gemmer/sender intet og påvirker hverken GolfBox eller handicap.
+ - GolfStart AI: 5 nye FAQ-svar (fallback) om scorekort. Forslag til vidensbase V5.9 vedlagt (ikke deployet).
+ - Service worker + manifest + ikoner (fra dit logosymbol): netværk først, kun egne GET-filer, ingen personoplysninger.
+ - Uændret/allerede implementeret: vinter-pop op (V5.5), Ken Burns uden hvid tekst (V5.6), AI-knap og stemmeassistent (V5.7/V5.8).
+ - IKKE implementeret (som bedt): Lykkehjul/Fastholdelse 365.
+2. ANTAGELSER (du svarede ikke)
+ - AI-knappens tekst er uændret »Spørg Golf AI« / »Din personlige golfassistent« (live V5.8). Ønsker du »Spørg GolfStart AI« / »Din personlige begynderhjælper«, er det en tekstændring i golfstart-widget.js.
+ - Der er oprettet en minimal service worker (appen havde ingen).
+3. TESTRESULTAT (alt automatiseret i emuleret Chromium – INGEN fysiske enheder testet)
+ reg54 63/0 · v54 191/0 · vej1 80/0 · spons1 0 fejl · rot56 158/0 · gb55 194/0 · voice58 123/0 · ai2 379/0 · snekugle 57/0 · scorekort 72/0 · AI-FAQ 11/0 · service worker 8/0.
+ Uafhængig QA-agent: se QA-RAPPORT-V5.9-UAFHAENGIG.md. Fundne fejl rettet: F1 (score-siden viste gammelt hero-blok → 'score' tilføjet til HERO_CONFIG), F2 (?v= på chat-filer hævet til 5.9).
+ Under test: rot56 viste 1 iPad-fejl ved parallel kørsel; ved kørsel alene 158/0 (belastningsstøj).
+4. MANGLER / BEGRÆNSNINGER
+ - Ikke testet på fysisk iPhone Safari/PWA, iPad, Android Chrome, rigtig mikrofon/stemmer, rigtig AI-Worker, live GolfBox.
+ - Intet direkte link til scorekortet efter login fundet (ingen offentlig deep link) – kun golfbox.dk.
+ - Hulindeks/par til øvelsesscorekortet er aflæst fra dine skærmbilleder: banenavnet siger 12 huller, skærmbilledet viser 9 rækker. Klubben bør bekræfte baneoplysninger. Forklaringer er hedgede og henviser til DGU/klubben.
+ - Offline virker først fra andet besøg (ingen precache). Første besøg cacher intet.
+ - Eksisterende tekst på Hold-siden »Program kommer i november 2026« er uændret (ikke rørt – dit valg).
+ - Mange eksisterende eksterne links mangler rel=noopener (kosmetisk, uændret).
+ - Vidensbase V5.9 skal du selv lægge i Worker; fallback-FAQ virker uden.
+ - Gratis drift: ingen nye eksterne kald, nøgler eller betalte tjenester.

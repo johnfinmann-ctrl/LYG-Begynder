@@ -3,7 +3,7 @@
   if(document.getElementById('lyg-golfstart-launcher'))return;
   const script=document.currentScript;
   const base=script&&script.src?script.src:location.href;
-  const frameUrl=new URL('golfstart-chat.html?v=5.8',base).href;
+  const frameUrl=new URL('golfstart-chat.html?v=5.9',base).href;
   const css=document.createElement('style');
   css.textContent=`
 #lyg-golfstart-launcher{--lyg-nav:65px;position:fixed;right:16px;bottom:24px;z-index:550;font:600 14px system-ui,-apple-system,"Segoe UI",sans-serif}

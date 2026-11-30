@@ -1,3 +1,24 @@
+=== V5.9 (30.11.2026) – SAMLET OPDATERING: Julehilsen, scorekort/GolfBox-guide, service worker ===
+UPLOAD DISSE 14 FILER til repo johnfinmann-ctrl/LYG-Begynder, gren main, rodmappen (erstat/tilføj):
+   30e7be4a2fad84eacbf6120d8dc72c54  index.html (2024960 byte)
+   7b325ed04365e06f63283ab04f4a517b  golfstart-chat.js (8436 byte)
+   f30d160d9e16b3f784d33b67c7d2479e  golfstart-widget.js (9764 byte, kun ?v=5.9)
+   accc03e8709e6b78ac1eab1c2c8f0a3f  golfstart-chat.html (10559 byte, kun ?v=5.9)
+   a3af894a8d9e8d92220feeea0a3a1d8a  sw.js                 (NY – service worker)
+   0926de4638248bcbe3a110bf2c23d231  manifest.webmanifest  (NY)
+   e8f950eae3eaf6118455b63aafa2167c  julehilsen-snekugle.jpg (NY)
+   3dca8531cfbb958a0c66f38469133f81  golfbox-guide-1.jpg   (NY)
+   7545aed741c9ef840d4a0c50c066b992  golfbox-guide-2.jpg   (NY)
+   eda469a9bc7ab6dc9026fd15d7cc7356  golfbox-guide-3.jpg   (NY)
+   d0269227f8956dc8842728e504143e21  icon-192.png          (NY)
+   906d78dd9af1e5a11e3aafa804153c2f  icon-512.png          (NY)
+   e24c3bce955b4f542e446c0f8388bd83  icon-512-maskable.png (NY)
+   abdf624bb0a2c4e2a84663378d19e721  apple-touch-icon.png  (NY)
+UÆNDRET (behøver ikke uploades): golfstart-voice.js 39b8135e23d8280fef178aa10d57bac1, sponsor-strip.js, lykkehjul.html, lyg-begynder-velkomst.mp4.
+(Tæl: de 14 filer ovenfor er de eneste der er nye/ændrede.) Upload ikke ZIP-filen og ikke mappen LAES-MIG-IKKE-TIL-UPLOAD.
+Opdateret service worker og cacheversion: sw.js med cache »lyg-begynder-5.9« (netværk først; gamle caches slettes automatisk ved aktivering). ?v=5.9 på widget, chat-iframe, chat.js, voice.js og snekugle-billede.
+GolfStart AI-vidensbase: LAES-MIG-IKKE-TIL-UPLOAD/GOLFSTART-AI-VIDENSBASE-V5.9.json er et FORSLAG (afventer klubbens godkendelse) – lægges ind i Cloudflare Worker af John selv. Worker er ikke ændret af mig.
+
 === V5.8 (29.11.2026) – GolfStart AI Voice Assistant V1.0 ===
 UPLOAD DISSE 5 FILER (rod af repo johnfinmann-ctrl/LYG-Begynder, gren main):
    fb5f65a9fe70a3aa32ccd0ea24e0b62e  index.html (2000855 bytes)

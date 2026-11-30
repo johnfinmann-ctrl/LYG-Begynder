@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- V5.9 (30.11.2026): julehilsen (snekugle) + øvelsesscorekort m.m. · tidligere: LYG-Begynder V5.6 · 28.11.2026 · V5.5 (roterende pop op) + hvid tekst "Lyngbygaard Golf" fjernet fra billedserien (logoet øverst til højre er bevaret) -->
+<!-- V5.10 (30.11.2026): sæsonstyret sne på introbilledet · tidligere V5.9 (30.11.2026): julehilsen (snekugle) + øvelsesscorekort m.m. · tidligere: LYG-Begynder V5.6 · 28.11.2026 · V5.5 (roterende pop op) + hvid tekst "Lyngbygaard Golf" fjernet fra billedserien (logoet øverst til højre er bevaret) -->
 <html lang="da">
 <head>
 <meta charset="UTF-8">
@@ -2112,6 +2112,8 @@ a.info-kort.vinter-info:focus-visible{outline:3px solid #c9a84c;outline-offset:2
 #lyg-intro .i-bold{position:absolute;left:0;top:50%;width:var(--b);height:var(--b);margin-top:calc(var(--b) / -2);
   transform:translate3d(var(--m),0,0) rotate(0deg);opacity:0;will-change:transform,opacity}
 #lyg-intro .i-bold img{display:block;width:100%;height:100%;border-radius:50%;box-shadow:0 18px 30px rgba(0,0,0,.40),0 4px 9px rgba(0,0,0,.25)}
+#lyg-intro .i-sne{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity 1.4s ease}
+#lyg-intro .i-sne.vis{opacity:1}
 #lyg-intro .i-spring{position:absolute;right:max(14px,env(safe-area-inset-right,0px));top:calc(12px + env(safe-area-inset-top,0px));
   min-width:44px;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid rgba(255,255,255,.6);
   background:rgba(0,0,0,.28);color:#fff;font:600 14px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;z-index:3;cursor:pointer;touch-action:manipulation}
@@ -2220,6 +2222,45 @@ var LYG_INTRO_CONFIG = {
     var im=new Image();im.onload=im.onerror=start;im.src=C.FOTO;b.src=C.BOLD;setTimeout(start,1200);
     setTimeout(slut,C.NOEDSTOP_MS);
   }catch(e){slut()}
+})();
+</script>
+
+<script>
+/* ─── SÆSONSTYRET SNEEFFEKT PÅ INTROBILLEDET (V5.10) ───
+   Et separat canvas-lag ovenpå introbilledet; foto, logo og introanimation er uændrede.
+   SNE_PAA: true/false = slå effekten til/fra · FRA/TIL: første og sidste dag (inklusive), dansk tid (Europe/Copenhagen)
+   Uden for perioden oprettes laget slet ikke (fra 1. marts 2027 ingen sne – automatisk). SNEFNUG: antal flager (skaleres efter skærmstørrelse). */
+var SNE_INTRO_CONFIG = { SNE_PAA: true, FRA: '2026-11-29', TIL: '2027-02-28', SNEFNUG: 90 };
+(function(){
+  var C=SNE_INTRO_CONFIG, el=document.getElementById('lyg-intro');
+  if(!C||!C.SNE_PAA||!el)return;
+  try{
+    var d=new Intl.DateTimeFormat('da-DK',{timeZone:'Europe/Copenhagen',year:'numeric',month:'2-digit',day:'2-digit'}),p={};
+    d.formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});
+    var k=p.year+'-'+p.month+'-'+p.day;
+    if(!(k>=C.FRA&&k<=C.TIL))return;
+    if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  }catch(e){return}
+  var cv=document.createElement('canvas');cv.className='i-sne';cv.setAttribute('aria-hidden','true');
+  var tekst=el.querySelector('.i-tekst');el.insertBefore(cv,tekst||null);
+  var x=cv.getContext('2d'),W=0,H=0,dpr=1,flager=[],raf=0,sidste=0,kor=false;
+  function maal(){dpr=Math.min(window.devicePixelRatio||1,2);W=el.clientWidth||innerWidth;H=el.clientHeight||innerHeight;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);x.setTransform(dpr,0,0,dpr,0,0);
+    var n=Math.round(C.SNEFNUG*Math.min(1.5,Math.max(.6,W*H/(390*844))));flager=[];for(var i=0;i<n;i++)flager.push(ny(true))}
+  function ny(overalt){var z=Math.random();return{x:Math.random()*W,y:overalt?Math.random()*H:-8,r:1+z*2.6,v:16+z*34,a:.35+z*.55,f:Math.random()*6.28,w:.4+Math.random()*.8,s:6+Math.random()*12}}
+  function tegn(t){
+    if(!kor)return;
+    var dt=sidste?Math.min((t-sidste)/1000,.05):0;sidste=t;
+    x.clearRect(0,0,W,H);
+    for(var i=0;i<flager.length;i++){var f=flager[i];f.y+=f.v*dt;f.f+=f.w*dt;var px=f.x+Math.sin(f.f)*f.s;
+      if(f.y>H+8){flager[i]=ny(false);continue}
+      x.globalAlpha=f.a;x.fillStyle='#fff';x.beginPath();x.arc(px,f.y,f.r,0,6.2832);x.fill()}
+    x.globalAlpha=1;raf=requestAnimationFrame(tegn)}
+  function start(){if(kor)return;kor=true;maal();cv.classList.add('vis');sidste=0;raf=requestAnimationFrame(tegn)}
+  function stop(){kor=false;cancelAnimationFrame(raf)}
+  function tjek(){var c=el.classList;if(c.contains('lyg-ude')){stop();mo.disconnect();return}if(c.contains('lyg-go')&&!c.contains('lyg-spring'))start();else if(c.contains('lyg-spring'))stop()}
+  var mo=new MutationObserver(tjek);mo.observe(el,{attributes:true,attributeFilter:['class']});
+  window.addEventListener('resize',function(){if(kor)maal()});
+  tjek();
 })();
 </script>
 

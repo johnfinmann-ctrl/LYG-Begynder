@@ -1,3 +1,12 @@
+=== V5.10 (30.11.2026) – SÆSONSTYRET SNEEFFEKT PÅ INTROBILLEDET ===
+HAR DU ALLEREDE UPLOADET V5.9: upload KUN disse 2 filer (rod af repo johnfinmann-ctrl/LYG-Begynder, gren main):
+   16cb59c001af4cd500ed2e71aa1c0645  index.html (2027994 byte)
+   281db2dd2212a859ef7a86568e6022ae  sw.js (2188 byte, cache »lyg-begynder-5.10«)
+HAR DU IKKE UPLOADET V5.9: upload alle 14 filer fra V5.9-afsnittet nedenfor, men med index.html og sw.js fra dette afsnit.
+Opdateret service worker og cacheversion: sw.js med cachen lyg-begynder-5.10; gamle caches slettes automatisk ved aktivering.
+Ændring: separat animeret snelag (canvas) oven på introbilledet; foto, logo/bold og introanimation er uændrede. Aktiv 29.11.2026–28.02.2027 (inkl.) efter dansk tid (Europe/Copenhagen); fra 1.3.2027 oprettes laget slet ikke. Indstilling: SNE_INTRO_CONFIG øverst ved introscriptet (SNE_PAA:false slår fra). Julehilsen-snekuglen slutter stadig 31.12.2026 og er uændret. Ingen manuel opdatering nødvendig, ingen driftsomkostninger.
+Upload ikke ZIP-filen og ikke mappen LAES-MIG-IKKE-TIL-UPLOAD.
+
 === V5.9 (30.11.2026) – SAMLET OPDATERING: Julehilsen, scorekort/GolfBox-guide, service worker ===
 UPLOAD DISSE 14 FILER til repo johnfinmann-ctrl/LYG-Begynder, gren main, rodmappen (erstat/tilføj):
    30e7be4a2fad84eacbf6120d8dc72c54  index.html (2024960 byte)

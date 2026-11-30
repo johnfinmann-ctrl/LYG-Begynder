@@ -23,3 +23,8 @@ LYG-BEGYNDER V5.9 – 30. november 2026 – ændringsoversigt, test, mangler
  - Mange eksisterende eksterne links mangler rel=noopener (kosmetisk, uændret).
  - Vidensbase V5.9 skal du selv lægge i Worker; fallback-FAQ virker uden.
  - Gratis drift: ingen nye eksterne kald, nøgler eller betalte tjenester.
+
+=== TILLÆG V5.10 (sneeffekt på introbillede) ===
+Test (automatiseret, emuleret Chromium): sne510 25/0 – datogrænser 28.11 nej, 29.11 ja, 28.2.2027 23:30 dansk tid ja, 1.3.2027 00:30 nej, UTC-grænsetilfælde, sneen bevæger sig, lag over foto/under tekst og bold, pointer-events none, intro slutter som før, Spring over virker, reduceret bevægelse = ingen sne, 5 skærmstørrelser uden vandret scroll, SNE_PAA:false slår fra. Regression efter ændringen: reg54 63/0, v54 191/0, vej1 80/0, voice 123/0, ai2 379/0, snekugle 57/0, scorekort 72/0, AI-FAQ 11/0, service worker 8/0.
+Ikke testet: fysiske enheder (iPhone/Android – ydelse af canvas-sne ikke målt). Ny uafhængig QA-agent kørte ikke for dette lille tillæg; V5.9-QA gælder for resten.
+Bemærk: den almindelige vinter-pop op har egen datostyring (uændret, rørt ikke); jeg har ikke ændret dens slutdato.

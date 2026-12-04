@@ -1,3 +1,32 @@
+=== V5.12 (04.12.2026) – INTERAKTIV BANEGUIDE FOR 9-HULSBANEN (Oversigt → Baneguide) ===
+HAR DU ALLEREDE UPLOADET V5.11: upload disse 21 filer (rod af repo johnfinmann-ctrl/LYG-Begynder, gren main):
+   447a20bfc1faecbd792408e00bf0fddc  index.html (2048935 byte)
+   865eac31aabfbb95cbd2d025883297b3  sw.js (2410 byte, cache »lyg-begynder-5.12«)
+   a144ac74c1d50455f62232604e3bf241  9-hulsbanen-Baneguide.pdf (5393026 byte – NY, se note om PDF)
+   7d13ffc4602170b09ab23fcd326601b3  baneguide-hul1-bane.jpg
+   ea8663500a81205cd29d6d1ab6391aab  baneguide-hul1-green.jpg
+   c4fe7dbf3a60b3643b4d530486658c34  baneguide-hul2-bane.jpg
+   96c9669ab72f756f32c678922e08b718  baneguide-hul2-green.jpg
+   3ba1596e73877f8b378424aa950948f8  baneguide-hul3-bane.jpg
+   fe911520b6255da51f992c167a4eca4d  baneguide-hul3-green.jpg
+   22068669bad59b7e9c6f8ac928912732  baneguide-hul4-bane.jpg
+   d02f0f057af0efb9c9b31758780f7c5f  baneguide-hul4-green.jpg
+   82779752225644af13947d34ed6d5e4a  baneguide-hul5-bane.jpg
+   cbbb6dc5d7d831ddb7451ace9f7fa2d7  baneguide-hul5-green.jpg
+   cdbc437cbf7b90c6903e87fe02180678  baneguide-hul6-bane.jpg
+   3575b9cf762447e980468f70951c32c1  baneguide-hul6-green.jpg
+   ff7a9964dfd1517984cbe6caa328a353  baneguide-hul7-bane.jpg
+   1a9a0317168a5307058fe432083e893a  baneguide-hul7-green.jpg
+   f2ab2b64d54e7d1b9925a94bb3930850  baneguide-hul8-bane.jpg
+   1edb93a2e691477580b2cfb2dd33e83c  baneguide-hul8-green.jpg
+   dd191353cc2c69f709c52ddc41f707da  baneguide-hul9-bane.jpg
+   99409e1858e04ca97fbc6faa9ad22dc0  baneguide-hul9-green.jpg
+
+Upload ikke ZIP-filen og ikke mappen LAES-MIG-IKKE-TIL-UPLOAD. HAR DU IKKE UPLOADET V5.11: brug i stedet alle filer i ZIP'en undtagen mappen LAES-MIG-IKKE-TIL-UPLOAD og ældre hjælpe-/testfiler du ikke selv har i repoet.
+NOTE OM PDF: din originale PDF er 41 MB og kan ikke uploades via GitHubs browser-upload (maks. 25 MB pr. fil). Filen 9-hulsbanen-Baneguide.pdf i pakken er en optimeret kopi (5,4 MB; billederne er genkomprimeret som JPEG i høj kvalitet; tekst og layout er uændret). Vil du bruge originalen, skal den lægges i repoet via git/GitHub Desktop under samme filnavn.
+Opdateret service worker og cacheversion: sw.js med cachen lyg-begynder-5.12 (netværk først, gamle caches slettes automatisk). Baneguiden har sin egen lokale cache lyg-baneguide-1, som bevares ved versionsskift; billeder har ?v=5.12.
+Funktion: Oversigt → Baneguide. Indstillinger står i BANEGUIDE_CONFIG øverst ved scriptet (par, handicapindeks, afstande, TEE_NAVNE, PRO_NAVN og huller[].pro = proens anbefaling pr. hul; tom tekst = skjult, udfyldt tekst vises automatisk).
+
 === V5.11 (30.11.2026) – VINTERBILLEDE PÅ INTROEN ===
 HAR DU ALLEREDE UPLOADET V5.9/V5.10: upload disse 3 filer (rod af repo johnfinmann-ctrl/LYG-Begynder, gren main):
    1ab1a7831a8e7b0a1965c328a979b644  index.html (2029178 byte)

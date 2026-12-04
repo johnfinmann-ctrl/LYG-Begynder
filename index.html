@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- V5.11 (30.11.2026): vinterbillede på intro (29.11.2026–28.2.2027, dansk tid) · tidligere V5.10 (30.11.2026): sæsonstyret sne på introbilledet · tidligere V5.9 (30.11.2026): julehilsen (snekugle) + øvelsesscorekort m.m. · tidligere: LYG-Begynder V5.6 · 28.11.2026 · V5.5 (roterende pop op) + hvid tekst "Lyngbygaard Golf" fjernet fra billedserien (logoet øverst til højre er bevaret) -->
+<!-- V5.12 (04.12.2026): interaktiv baneguide for 9-hulsbanen under Oversigt · tidligere V5.11 (30.11.2026): vinterbillede på intro (29.11.2026–28.2.2027, dansk tid) · tidligere V5.10 (30.11.2026): sæsonstyret sne på introbilledet · tidligere V5.9 (30.11.2026): julehilsen (snekugle) + øvelsesscorekort m.m. · tidligere: LYG-Begynder V5.6 · 28.11.2026 · V5.5 (roterende pop op) + hvid tekst "Lyngbygaard Golf" fjernet fra billedserien (logoet øverst til højre er bevaret) -->
 <html lang="da">
 <head>
 <meta charset="UTF-8">
@@ -2527,6 +2527,12 @@ var SNE_INTRO_CONFIG = { SNE_PAA: true, FRA: '2026-11-29', TIL: '2027-02-28', SN
         <span class="menu-ark-ikon menu-ark-ikon-score"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/></svg></span>
         <span>Registrér din score</span>
       </button>
+      <button class="menu-ark-item" data-side="baneguide" onclick="vaelgFraArk('baneguide')">
+        <span class="menu-ark-bg" style="background:linear-gradient(160deg,#2c5c2f 0%,#1a3d1a 60%,#c9a84c 170%)"></span>
+        <span class="menu-ark-bg-overlay"></span>
+        <span class="menu-ark-ikon menu-ark-ikon-baneguide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21V3l9 3.8-9 3.7"/><ellipse cx="9" cy="21" rx="5" ry="1.6"/></svg></span>
+        <span>Baneguide</span>
+      </button>
       <button class="menu-ark-item" data-side="lykkehjul" onclick="aabnLykkehjul()">
         <span class="menu-ark-bg" style="background:conic-gradient(#c9a84c 0deg 60deg,#1a3d1a 60deg 120deg,#eadcb7 120deg 180deg,#1a3d1a 180deg 240deg,#c9a84c 240deg 300deg,#1a3d1a 300deg)"></span>
         <span class="menu-ark-bg-overlay"></span>
@@ -4108,6 +4114,179 @@ var GOLFBIBLIOTEK_CONFIG = {
   </div>
 </div>
 
+<style id="baneguide-css">
+/* ═══ V5.12 BANEGUIDE – 9-hulsbanen (Oversigt → Baneguide) ═══ */
+#side-baneguide .bg-vaelg{display:flex;gap:6px;overflow-x:auto;margin:4px -2px 12px;padding:4px 2px 6px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+#side-baneguide .bg-vaelg::-webkit-scrollbar{display:none}
+#side-baneguide .bg-vaelg button{flex:0 0 46px;height:46px;border-radius:50%;border:1.5px solid #c9a84c;background:#fbf6ea;color:#1a3d1a;font:700 17px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;scroll-snap-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#side-baneguide .bg-vaelg button[aria-current=true]{background:#1a3d1a;color:#f3e2b0;border-color:#c9a84c;box-shadow:0 0 0 2px #c9a84c inset}
+#side-baneguide .bg-nav{display:flex;gap:10px;margin:0 0 12px}
+#side-baneguide .bg-nav button{flex:1;min-height:50px;border-radius:14px;border:1.5px solid #c9a84c;background:#fbf6ea;color:#1a3d1a;font:700 15px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer}
+#side-baneguide .bg-nav button:active{background:#f3e8c8}
+#side-baneguide .bg-nav button[aria-disabled=true]{opacity:.38;cursor:default}
+#side-baneguide button:focus-visible,#side-baneguide a:focus-visible,#bg-zoom button:focus-visible{outline:3px solid #7a5f1c;outline-offset:2px}
+#bg-zoom button:focus-visible{outline-color:#f3e2b0}
+#side-baneguide .bg-kort{background:#fbf6ea;border:1.5px solid #e3d5a8;border-radius:16px;padding:14px 14px 16px;margin:0 0 12px}
+#side-baneguide .bg-top{display:flex;align-items:center;gap:14px;margin:0 0 12px}
+#side-baneguide .bg-hul{font:700 44px/1 Georgia,"Times New Roman",serif;color:#1a3d1a;min-width:54px;text-align:center}
+#side-baneguide .bg-hul small{display:block;font:600 11px/1.2 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#7a5f1c;margin-bottom:2px}
+#side-baneguide .bg-tal{display:flex;gap:10px;flex:1}
+#side-baneguide .bg-tal div{flex:1;background:#fff;border:1.5px solid #e3d5a8;border-radius:12px;padding:8px 6px;text-align:center}
+#side-baneguide .bg-tal b{display:block;font-size:24px;line-height:1.1;color:#1a3d1a}
+#side-baneguide .bg-tal span{font-size:12px;color:#5b6b58}
+#side-baneguide table.bg-tee{width:100%;border-collapse:collapse;margin:0 0 6px}
+#side-baneguide .bg-tee th,#side-baneguide .bg-tee td{padding:7px 4px;border-top:1px solid #e3d5a8;font-size:15px;color:#1a3d1a;text-align:left}
+#side-baneguide .bg-tee tr:first-child th,#side-baneguide .bg-tee tr:first-child td{border-top:0}
+#side-baneguide .bg-tee td{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+#side-baneguide .bg-tn{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:28px;padding:0 6px;border-radius:14px;background:#fff;border:1.5px solid #1a3d1a;font-weight:700;font-size:14px;margin-right:8px}
+#side-baneguide .bg-note{margin:0 0 4px;font-size:12.5px;line-height:1.45;color:#5b6b58}
+#side-baneguide .bg-fig{position:relative;margin:12px 0 0;background:#fff;border:1px solid #e3d5a8;border-radius:12px;overflow:hidden;touch-action:pan-y}
+#side-baneguide .bg-fig img{display:block;width:100%;height:auto;background:#fff}
+#side-baneguide .bg-fig.bane img{max-width:430px;margin:0 auto}
+#side-baneguide .bg-zbtn{position:absolute;right:8px;bottom:8px;min-height:44px;padding:0 14px;border-radius:22px;border:1.5px solid #c9a84c;background:rgba(26,61,26,.92);color:#f3e2b0;font:700 14px system-ui,sans-serif;cursor:pointer}
+#side-baneguide h3.bg-h{margin:16px 0 0;font-size:16px;color:#1a3d1a}
+#side-baneguide .bg-pro{margin:14px 0 0;padding:12px 14px;border-left:4px solid #c9a84c;background:#fff;border-radius:0 12px 12px 0}
+#side-baneguide .bg-pro h3{margin:0 0 4px;font-size:15px;color:#1a3d1a}
+#side-baneguide .bg-pro p{margin:0;font-size:14.5px;line-height:1.5;color:#2f3b2d}
+#side-baneguide .bg-pdf{display:flex;align-items:center;justify-content:center;min-height:50px;margin:0 0 10px;border-radius:14px;background:linear-gradient(135deg,#1a3d1a,#2c5c2f);color:#f3e2b0;font:700 15px system-ui,sans-serif;text-decoration:none;border:1.5px solid #c9a84c}
+#side-baneguide .bg-offl{margin:0 0 6px;text-align:center;font-size:12.5px;color:#5b6b58}
+#bg-zoom{position:fixed;inset:0;z-index:100050;background:#0f1f10;display:none;flex-direction:column}
+#bg-zoom.vis{display:flex}
+#bg-zoom .z-stage{position:relative;flex:1;overflow:hidden;touch-action:none;cursor:grab;background:#fff}
+#bg-zoom .z-stage img{position:absolute;left:50%;top:50%;max-width:100%;max-height:100%;transform-origin:0 0;user-select:none;-webkit-user-drag:none;will-change:transform}
+#bg-zoom .z-bar{display:flex;gap:8px;align-items:center;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:#1a3d1a}
+#bg-zoom .z-bar button{min-width:48px;min-height:48px;border-radius:12px;border:1.5px solid #c9a84c;background:#fbf6ea;color:#1a3d1a;font:700 20px system-ui,sans-serif;cursor:pointer}
+#bg-zoom .z-bar .z-luk{margin-left:auto;font-size:15px;padding:0 18px;background:#c9a84c}
+#bg-zoom .z-tit{flex:1;color:#f3e2b0;font:600 14px system-ui,sans-serif;padding:0 6px}
+@media (prefers-reduced-motion:reduce){#side-baneguide *{scroll-behavior:auto!important}}
+</style>
+<div id="side-baneguide" class="side">
+  <div class="sek">
+    <div class="sek-tag">Lyngbygaard Golf</div>
+    <div class="sek-titel">Baneguide · 9 huller</div>
+    <p class="sek-tekst" style="margin-bottom:10px">Vælg hul, eller stryg til siden.</p>
+    <div class="bg-vaelg" id="bg-vaelg" role="group" aria-label="Vælg hul"></div>
+    <div class="bg-nav"><button type="button" id="bg-forr" aria-label="Forrige hul">‹ Forrige hul</button><button type="button" id="bg-naes" aria-label="Næste hul">Næste hul ›</button></div>
+    <article class="bg-kort" id="bg-kort" aria-live="polite">
+      <div class="bg-top">
+        <div class="bg-hul"><small>Hul</small><span id="bg-nr">1</span></div>
+        <div class="bg-tal"><div><b id="bg-par">–</b><span>Par</span></div><div><b id="bg-hcp">–</b><span>Handicapindeks</span></div></div>
+      </div>
+      <table class="bg-tee" id="bg-tee" aria-label="Afstande fra teestederne"><tbody></tbody></table>
+      <p class="bg-note" id="bg-note">Afstande i meter. Teenumrene svarer til markeringerne på banetegningen.</p>
+      <div class="bg-fig bane" id="bg-fig-bane"><img id="bg-bane" alt="" width="984" height="1938" decoding="async"><button type="button" class="bg-zbtn" id="bg-z1" aria-label="Zoom ind på banetegningen">Zoom</button></div>
+      <h3 class="bg-h">Green</h3>
+      <div class="bg-fig" id="bg-fig-green"><img id="bg-green" alt="" width="984" height="984" decoding="async" loading="lazy"><button type="button" class="bg-zbtn" id="bg-z2" aria-label="Zoom ind på greenen">Zoom</button></div>
+      <div class="bg-pro" id="bg-pro" hidden><h3 id="bg-pro-h">Proens anbefaling</h3><p id="bg-pro-t"></p></div>
+    </article>
+    <div class="bg-nav"><button type="button" id="bg-forr2" aria-label="Forrige hul">‹ Forrige hul</button><button type="button" id="bg-naes2" aria-label="Næste hul">Næste hul ›</button></div>
+    <a class="bg-pdf" id="bg-pdf" href="9-hulsbanen-Baneguide.pdf" target="_blank" rel="noopener noreferrer">Åbn original PDF</a>
+    <p class="bg-offl" id="bg-offl"></p>
+  </div>
+</div>
+<div id="bg-zoom" role="dialog" aria-modal="true" aria-label="Zoom på banetegning" hidden>
+  <div class="z-stage" id="z-stage"><img id="z-img" alt=""></div>
+  <div class="z-bar"><button type="button" id="z-minus" aria-label="Zoom ud">−</button><button type="button" id="z-plus" aria-label="Zoom ind">+</button><button type="button" id="z-reset" aria-label="Nulstil zoom" style="font-size:14px">Nulstil</button><span class="z-tit" id="z-tit"></span><button type="button" class="z-luk" id="z-luk">Luk</button></div>
+</div>
+<script>
+/* ═══ V5.12 BANEGUIDE – indstillinger øverst (alt, der skal kunne rettes, står her) ═══
+   huller[].afstande: [tee, meter] fra PDF'en »9-hulsbanen-Baneguide« · huller[].pro: proens anbefaling til hullet ('' = skjult; skriv teksten her, så vises boksen automatisk)
+   PRO_NAVN: proens navn, vises i overskriften (fx 'Proens anbefaling – Morten') · TEE_NAVNE: valgfri navne på tee-numre (fx {'19':'Orange'}) – tomt = kun nummer, som i PDF'en
+   OFFLINE_CACHE: navn på den lokale cache; billederne hentes ved første besøg på siden og bruges derefter uden forbindelse. Intet personligt gemmes – kun sidst viste hul (tal 1–9) i telefonens lokale lager. */
+var BANEGUIDE_CONFIG = {
+  PDF: '9-hulsbanen-Baneguide.pdf', VERSION: '5.12', OFFLINE_CACHE: 'lyg-baneguide-1', LS_NOEGLE: 'lyg-baneguide-hul',
+  PRO_NAVN: '', TEE_NAVNE: {},
+  huller: [
+    { hul: 1, par: 4, hcp: 5, afstande: [['19',272],['21',310],['22',310],['24',351],['26',351]], pro: '' },
+    { hul: 2, par: 4, hcp: 2, afstande: [['19',312],['21',368],['22',368],['24',393],['26',393]], pro: '' },
+    { hul: 3, par: 3, hcp: 8, afstande: [['19',78],['21',102],['22',102],['24',129],['26',129]], pro: '' },
+    { hul: 4, par: 4, hcp: 4, afstande: [['19',259],['21',309],['22',346],['24',379],['26',411]], pro: '' },
+    { hul: 5, par: 3, hcp: 7, afstande: [['19',77],['21',88],['22',101],['24',114],['26',114]], pro: '' },
+    { hul: 6, par: 4, hcp: 1, afstande: [['19',329],['21',358],['22',358],['24',386],['26',386]], pro: '' },
+    { hul: 7, par: 3, hcp: 9, afstande: [['19',68],['21',78],['22',78],['24',88],['26',88]], pro: '' },
+    { hul: 8, par: 4, hcp: 6, afstande: [['19',239],['21',239],['22',266],['24',266],['26',323]], pro: '' },
+    { hul: 9, par: 4, hcp: 3, afstande: [['19',302],['21',352],['22',352],['24',382],['26',394]], pro: '' }
+  ]
+};
+(function(){
+  var C=BANEGUIDE_CONFIG, side=document.getElementById('side-baneguide'); if(!side)return;
+  var $=function(id){return document.getElementById(id)}, nu=1, klar=false;
+  function bane(n){return './baneguide-hul'+n+'-bane.jpg?v='+C.VERSION}
+  function green(n){return './baneguide-hul'+n+'-green.jpg?v='+C.VERSION}
+  function laes(){try{var r=localStorage.getItem(C.LS_NOEGLE),v=/^[0-9]{1,2}$/.test(r||'')?parseInt(r,10):0;return v>=1&&v<=C.huller.length?v:1}catch(e){return 1}}
+  function gem(n){try{localStorage.setItem(C.LS_NOEGLE,String(n))}catch(e){}}
+  function bygVaelger(){var b=$('bg-vaelg');b.innerHTML='';C.huller.forEach(function(h){var k=document.createElement('button');k.type='button';k.textContent=h.hul;k.setAttribute('aria-label','Hul '+h.hul);k.dataset.hul=h.hul;k.onclick=function(){vis(h.hul,true)};b.appendChild(k)})}
+  function vis(n,scroll){
+    n=Math.max(1,Math.min(C.huller.length,n));nu=n;gem(n);var h=C.huller[n-1];
+    $('bg-nr').textContent=h.hul;$('bg-par').textContent=h.par;$('bg-hcp').textContent=h.hcp;
+    var tb=$('bg-tee').tBodies[0];tb.innerHTML='';
+    h.afstande.forEach(function(a){var tr=document.createElement('tr'),th=document.createElement('th'),td=document.createElement('td'),sp=document.createElement('span');sp.className='bg-tn';sp.textContent=a[0];th.appendChild(sp);var nm=C.TEE_NAVNE&&C.TEE_NAVNE[a[0]];th.appendChild(document.createTextNode(nm?nm:'Tee '+a[0]));th.scope='row';td.textContent=a[1]+' m';tr.appendChild(th);tr.appendChild(td);tb.appendChild(tr)});
+    var b=$('bg-bane'),g=$('bg-green');
+    b.alt='Banetegning af hul '+n+', par '+h.par+'. Teesteder '+h.afstande.map(function(a){return a[0]}).join(', ')+'.';b.src=bane(n);
+    g.alt='Greenillustration for hul '+n;g.src=green(n);
+    var pro=$('bg-pro');if(h.pro&&String(h.pro).trim()){$('bg-pro-t').textContent=h.pro;$('bg-pro-h').textContent=C.PRO_NAVN?('Proens anbefaling – '+C.PRO_NAVN):'Proens anbefaling';pro.hidden=false}else pro.hidden=true;
+    [].forEach.call($('bg-vaelg').children,function(k){var a=(+k.dataset.hul===n);if(a)k.setAttribute('aria-current','true');else k.removeAttribute('aria-current');if(a&&scroll!==false&&k.scrollIntoView){try{k.scrollIntoView({inline:'center',block:'nearest'})}catch(e){}}});
+    ['bg-forr','bg-forr2'].forEach(function(i){$(i).setAttribute('aria-disabled',n<=1?'true':'false')});
+    ['bg-naes','bg-naes2'].forEach(function(i){$(i).setAttribute('aria-disabled',n>=C.huller.length?'true':'false')});
+    var nabo=[n-1,n+1];nabo.forEach(function(m){if(m>=1&&m<=C.huller.length){var i=new Image();i.src=bane(m)}});
+  }
+  function gaa(d){var m=nu+d;if(m<1||m>C.huller.length)return;vis(m,true);try{var v=$('bg-vaelg').getBoundingClientRect().top+window.pageYOffset-72;window.scrollTo(0,Math.max(0,v))}catch(e){window.scrollTo(0,0)}}
+  ['bg-forr','bg-forr2'].forEach(function(i){$(i).onclick=function(){gaa(-1)}});
+  ['bg-naes','bg-naes2'].forEach(function(i){$(i).onclick=function(){gaa(1)}});
+  /* swipe (kun vandret, tydelig bevægelse) */
+  (function(){var sx=0,sy=0,st=0,aktiv=false;
+    side.addEventListener('touchstart',function(e){if(e.touches.length!==1){aktiv=false;return}var t=e.touches[0];sx=t.clientX;sy=t.clientY;st=Date.now();aktiv=!e.target.closest('#bg-vaelg')},{passive:true});
+    side.addEventListener('touchend',function(e){if(!aktiv)return;aktiv=false;var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.8&&Date.now()-st<700){gaa(dx<0?1:-1)}},{passive:true});
+    side.addEventListener('keydown',function(e){if(e.target.closest&&e.target.closest('#bg-zoom'))return;if(e.key==='ArrowRight'){gaa(1)}else if(e.key==='ArrowLeft'){gaa(-1)}});
+  })();
+  /* zoom */
+  var zm=$('bg-zoom');try{document.body.appendChild(zm)}catch(e){}var zs=$('z-stage'),zi=$('z-img'),Z={s:1,x:0,y:0,fx:null},ptr={},pinch=0,sidste=0,tilbage=null;
+  function fit(){var W=zs.clientWidth,H=zs.clientHeight,iw=zi.naturalWidth||984,ih=zi.naturalHeight||984,k=Math.min(W/iw,H/ih);Z.fw=iw*k;Z.fh=ih*k}
+  function pos(){var W=zs.clientWidth,H=zs.clientHeight,w=Z.fw*Z.s,h=Z.fh*Z.s;var mx=Math.max(0,(w-W)/2),my=Math.max(0,(h-H)/2);Z.x=Math.max(-mx,Math.min(mx,Z.x));Z.y=Math.max(-my,Math.min(my,Z.y));
+    zi.style.width=Z.fw+'px';zi.style.height=Z.fh+'px';zi.style.maxWidth='none';zi.style.maxHeight='none';zi.style.transformOrigin='50% 50%';zi.style.transform='translate('+(Z.x-Z.fw/2)+'px,'+(Z.y-Z.fh/2)+'px) scale('+Z.s+')'}
+  function sæt(s,cx,cy){s=Math.max(1,Math.min(5,s));var f=s/Z.s,W=zs.clientWidth,H=zs.clientHeight;var px=(cx==null?W/2:cx)-W/2,py=(cy==null?H/2:cy)-H/2;Z.x=px-(px-Z.x)*f;Z.y=py-(py-Z.y)*f;Z.s=s;pos()}
+  function aabn(src,alt,tit,fra){zi.onload=function(){fit();Z.s=1;Z.x=0;Z.y=0;pos()};zi.src=src;zi.alt=alt;$('z-tit').textContent=tit;tilbage=fra||document.activeElement;zm.hidden=false;zm.classList.add('vis');document.documentElement.style.overflow='hidden';$('z-luk').focus();if(zi.complete&&zi.naturalWidth){fit();Z.s=1;Z.x=0;Z.y=0;pos()}}
+  function luk(){zm.classList.remove('vis');zm.hidden=true;document.documentElement.style.overflow='';ptr={};pinch=0;try{if(tilbage&&tilbage.focus)tilbage.focus()}catch(e){}}
+  $('bg-z1').onclick=function(e){aabn($('bg-bane').src,$('bg-bane').alt,'Hul '+nu+' · bane',e.currentTarget)};
+  $('bg-z2').onclick=function(e){aabn($('bg-green').src,$('bg-green').alt,'Hul '+nu+' · green',e.currentTarget)};
+  $('bg-bane').onclick=function(){$('bg-z1').click()};$('bg-green').onclick=function(){$('bg-z2').click()};
+  $('z-luk').onclick=luk;$('z-plus').onclick=function(){sæt(Z.s*1.6)};$('z-minus').onclick=function(){sæt(Z.s/1.6)};$('z-reset').onclick=function(){Z.s=1;Z.x=0;Z.y=0;pos()};
+  zm.addEventListener('keydown',function(e){if(e.key==='Escape'){e.preventDefault();luk()}else if(e.key==='+'||e.key==='='){sæt(Z.s*1.4)}else if(e.key==='-'){sæt(Z.s/1.4)}else if(e.key==='Tab'){var f=[].slice.call(zm.querySelectorAll('button')),i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}});
+  window.addEventListener('resize',function(){if(zm.classList.contains('vis')){fit();pos()}});
+  function rel(e){var r=zs.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]}
+  zs.addEventListener('pointerdown',function(e){try{zs.setPointerCapture(e.pointerId)}catch(_){}ptr[e.pointerId]=rel(e);var ids=Object.keys(ptr);if(ids.length===2){var a=ptr[ids[0]],b=ptr[ids[1]];pinch=Math.hypot(a[0]-b[0],a[1]-b[1])}
+    var t=Date.now();if(ids.length===1&&t-sidste<320){sæt(Z.s>1.2?1:2.5,ptr[e.pointerId][0],ptr[e.pointerId][1]);if(Z.s===1){Z.x=0;Z.y=0;pos()}}sidste=t});
+  zs.addEventListener('pointermove',function(e){if(!ptr[e.pointerId])return;var p=rel(e),old=ptr[e.pointerId],ids=Object.keys(ptr);
+    if(ids.length===2&&pinch){ptr[e.pointerId]=p;var a=ptr[ids[0]],b=ptr[ids[1]],d=Math.hypot(a[0]-b[0],a[1]-b[1]);sæt(Z.s*d/pinch,(a[0]+b[0])/2,(a[1]+b[1])/2);pinch=d}
+    else if(ids.length===1){Z.x+=p[0]-old[0];Z.y+=p[1]-old[1];ptr[e.pointerId]=p;pos()}});
+  function op(e){delete ptr[e.pointerId];pinch=0}
+  zs.addEventListener('pointerup',op);zs.addEventListener('pointercancel',op);zs.addEventListener('lostpointercapture',op);
+  zs.addEventListener('wheel',function(e){e.preventDefault();var p=rel(e);sæt(Z.s*(e.deltaY<0?1.15:1/1.15),p[0],p[1])},{passive:false});
+  /* offline: hent alle 18 billeder til en lokal cache (kun egen adresse, kun efter at siden er åbnet, ikke ved dataspar) */
+  function offline(){
+    var el=$('bg-offl');
+    try{if(!('caches' in window)||!window.isSecureContext){el.textContent='';return}
+      if(navigator.connection&&navigator.connection.saveData){el.textContent='';return}
+      var liste=[];C.huller.forEach(function(h){liste.push(bane(h.hul),green(h.hul))});
+      caches.open(C.OFFLINE_CACHE).then(function(c){
+        return c.keys().then(function(ks){var har={};ks.forEach(function(k){har[new URL(k.url).pathname+new URL(k.url).search]=1});
+          var mangler=liste.filter(function(u){var a=new URL(u,location.href);return !har[a.pathname+a.search]});
+          if(!mangler.length){el.textContent='Baneguiden er gemt og kan bruges uden forbindelse.';return}
+          el.textContent='Gemmer baneguiden til brug uden forbindelse…';
+          var i=0;function slut(){c.keys().then(function(k){var n=0;k.forEach(function(q){var a=new URL(q.url);liste.forEach(function(u){var b=new URL(u,location.href);if(a.pathname===b.pathname&&a.search===b.search)n++})});el.textContent=(n>=liste.length)?'Baneguiden er gemt og kan bruges uden forbindelse.':'Baneguiden kunne ikke gemmes helt til brug uden forbindelse (åbn den igen med forbindelse).'}).catch(function(){el.textContent=''})}
+          function naeste(){if(i>=mangler.length){return slut()}
+            var u=mangler[i++];return fetch(u).then(function(r){if(r&&r.ok)return c.put(u,r)}).catch(function(){}).then(naeste)}
+          return naeste()})
+      }).catch(function(){el.textContent=''})
+    }catch(e){el.textContent=''}
+  }
+  function start(){if(klar)return;klar=true;bygVaelger();vis(laes(),false);setTimeout(offline,1500)}
+  new MutationObserver(function(){if(side.classList.contains('vis')){start()}}).observe(side,{attributes:true,attributeFilter:['class']});
+  if(side.classList.contains('vis'))start();
+  $('bg-pdf').href=C.PDF;
+})();
+</script>
+
 <style id="score-css">
 /* ═══ V5.9 REGISTRÉR DIN SCORE – billedguide, øvelsesscorekort og forklaringer ═══ */
 #side-score .sc-gb{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;margin:6px 0 14px;border-radius:14px;background:linear-gradient(155deg,#245a2b,#17381b);color:#f3e2b0;font-weight:700;font-size:16px;text-decoration:none;border:1.5px solid #c9a84c}
@@ -5605,7 +5784,7 @@ var MEDLEMSKAB_CONFIG = {
 /* BILLEDSERIE – hvilke sider viser den? Én fælles komponent (#hv) ligger øverst og flyttes aldrig, så animationen kører
    uafbrudt, når man skifter side. Fjern et side-id fra listen for at skjule billederne dér (så vises det hidtidige banner).
    Oversigt åbner som et ark over den aktuelle side; siderne under Oversigt-fanen (kontakt … forbedringer) er med. */
-var HERO_CONFIG = { sider: ['velkommen','forloeb','hold','tilmeld','kontakt','links','faq','naeste','ekstra','medlemskab','forslag','forbedringer','score'] };
+var HERO_CONFIG = { sider: ['velkommen','forloeb','hold','tilmeld','kontakt','links','faq','naeste','ekstra','medlemskab','forslag','forbedringer','score','baneguide'] };
 (function(){var g=window.skiftSide;if(typeof g!=='function')return;window.skiftSide=function(id){document.body.classList.toggle('paa-forside',id==='velkommen');document.body.classList.toggle('hero-paa',HERO_CONFIG.sider.indexOf(id)!==-1);return g.apply(this,arguments)};})();
 </script>
 <script>

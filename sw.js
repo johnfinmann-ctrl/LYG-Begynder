@@ -2,7 +2,7 @@
    Strategi: NETVÆRK FØRST (brugerne får altid den nyeste version, når de har forbindelse); cachen bruges kun, når netværket svigter.
    Cacheversion: ændr VERSION ved hver levering (sker automatisk i leveringen). Gamle caches slettes ved aktivering (undtagen den lokale baneguide-cache »lyg-baneguide-…«, som appen selv fylder med baneguidens billeder).
    Cacher kun filer fra appens egen adresse. Ingen POST, ingen eksterne kald (GolfStart AI-Worker, GolfBox m.m. røres ikke), ingen video/lyd, ingen personoplysninger. */
-const VERSION = 'lyg-begynder-5.12';
+const VERSION = 'lyg-begynder-5.13';
 const MAX_BYTES = 6 * 1024 * 1024;
 self.addEventListener('install', function(){ self.skipWaiting(); });
 self.addEventListener('activate', function(e){

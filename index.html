@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- V5.12 (04.12.2026): interaktiv baneguide for 9-hulsbanen under Oversigt · tidligere V5.11 (30.11.2026): vinterbillede på intro (29.11.2026–28.2.2027, dansk tid) · tidligere V5.10 (30.11.2026): sæsonstyret sne på introbilledet · tidligere V5.9 (30.11.2026): julehilsen (snekugle) + øvelsesscorekort m.m. · tidligere: LYG-Begynder V5.6 · 28.11.2026 · V5.5 (roterende pop op) + hvid tekst "Lyngbygaard Golf" fjernet fra billedserien (logoet øverst til højre er bevaret) -->
+<!-- V5.13 (10.12.2026): floating app-installation (Oversigt → Installér appen) · tidligere V5.12 (04.12.2026): interaktiv baneguide for 9-hulsbanen under Oversigt · tidligere V5.11 (30.11.2026): vinterbillede på intro (29.11.2026–28.2.2027, dansk tid) · tidligere V5.10 (30.11.2026): sæsonstyret sne på introbilledet · tidligere V5.9 (30.11.2026): julehilsen (snekugle) + øvelsesscorekort m.m. · tidligere: LYG-Begynder V5.6 · 28.11.2026 · V5.5 (roterende pop op) + hvid tekst "Lyngbygaard Golf" fjernet fra billedserien (logoet øverst til højre er bevaret) -->
 <html lang="da">
 <head>
 <meta charset="UTF-8">
@@ -2533,6 +2533,12 @@ var SNE_INTRO_CONFIG = { SNE_PAA: true, FRA: '2026-11-29', TIL: '2027-02-28', SN
         <span class="menu-ark-ikon menu-ark-ikon-baneguide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21V3l9 3.8-9 3.7"/><ellipse cx="9" cy="21" rx="5" ry="1.6"/></svg></span>
         <span>Baneguide</span>
       </button>
+      <button class="menu-ark-item" data-side="installer" onclick="vaelgFraArk('installer')">
+        <span class="menu-ark-bg" style="background:linear-gradient(160deg,#1a3d1a 0%,#2c5c2f 55%,#c9a84c 190%)"></span>
+        <span class="menu-ark-bg-overlay"></span>
+        <span class="menu-ark-ikon menu-ark-ikon-installer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M12 7.5v6m0 0l-2.6-2.6M12 13.5l2.6-2.6"/><path d="M10.6 18.3h2.8"/></svg></span>
+        <span>Installér appen</span>
+      </button>
       <button class="menu-ark-item" data-side="lykkehjul" onclick="aabnLykkehjul()">
         <span class="menu-ark-bg" style="background:conic-gradient(#c9a84c 0deg 60deg,#1a3d1a 60deg 120deg,#eadcb7 120deg 180deg,#1a3d1a 180deg 240deg,#c9a84c 240deg 300deg,#1a3d1a 300deg)"></span>
         <span class="menu-ark-bg-overlay"></span>
@@ -4113,6 +4119,163 @@ var GOLFBIBLIOTEK_CONFIG = {
     <p class="mk-fod">Priser og vilkår er hentet fra lyg.dk (29. okt. 2026) og kan ændre sig. Kontrollér altid aktuelle priser og betingelser på lyg.dk.</p>
   </div>
 </div>
+
+<style id="installer-css">
+/* ═══ V5.13 FLOATING APP-INSTALLATION (Oversigt → Installér appen) ═══ */
+#side-installer .in-kort{background:#fbf6ea;border:1.5px solid #e3d5a8;border-radius:22px;padding:26px 18px 22px;margin:4px 0 14px;text-align:center;box-shadow:0 10px 30px rgba(26,61,26,.10)}
+#side-installer .in-scene{position:relative;width:176px;height:200px;margin:0 auto 6px}
+#side-installer .in-ikon{position:absolute;left:0;top:0;width:176px;height:176px;border-radius:26%;overflow:hidden;box-shadow:0 14px 28px rgba(20,50,20,.28),0 0 0 1px rgba(255,255,255,.5) inset;animation:inFly 7s ease-in-out infinite alternate;will-change:transform}
+#side-installer .in-ikon img{display:block;width:100%;height:100%;object-fit:cover}
+#side-installer .in-skygge{position:absolute;left:18px;right:18px;bottom:0;height:20px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(20,40,20,.34) 0%,rgba(20,40,20,.14) 55%,rgba(20,40,20,0) 75%);filter:blur(3px);animation:inSkygge 7s ease-in-out infinite alternate}
+@keyframes inFly{from{transform:translateY(0)}to{transform:translateY(-12px)}}
+@keyframes inSkygge{from{transform:scaleX(1);opacity:.95}to{transform:scaleX(.84);opacity:.6}}
+@media (prefers-reduced-motion:reduce){#side-installer .in-ikon,#side-installer .in-skygge{animation:none!important}}
+#side-installer .in-logo{display:flex;align-items:center;justify-content:center;gap:10px;margin:8px 0 6px}
+#side-installer .in-logo img{height:34px;width:auto}
+#side-installer .in-logo span{font:600 13px system-ui,sans-serif;letter-spacing:.2em;color:#14452c;text-transform:uppercase}
+#side-installer .in-titel{margin:0;font:700 31px/1.15 Georgia,"Times New Roman",serif;color:#14452c}
+#side-installer .in-sub{margin:4px 0 16px;font-size:17px;color:#5b6b58}
+#side-installer .in-knap{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;border-radius:18px;border:1.5px solid #c9a84c;background:#14452c;color:#fff;font:700 18px system-ui,sans-serif;cursor:pointer}
+#side-installer .in-knap:active{background:#0f3a24}
+#side-installer .in-knap[disabled]{opacity:.7;cursor:default}
+#side-installer .in-status{margin:10px 0 0;font-size:14px;line-height:1.45;color:#2f3b2d;min-height:1.2em}
+#side-installer .in-installeret{display:none;padding:14px 12px;border-radius:14px;background:#fff;border:1.5px solid #e3d5a8;color:#14452c;font-weight:600;font-size:16px;line-height:1.4}
+#side-installer.er-inst .in-installeret{display:block}
+#side-installer.er-inst .in-knap,#side-installer.er-inst .in-guide{display:none}
+#side-installer details{background:#fbf6ea;border:1.5px solid #e3d5a8;border-radius:14px;margin:0 0 10px;padding:0 14px}
+#side-installer summary{min-height:52px;display:flex;align-items:center;font:700 16px system-ui,sans-serif;color:#1a3d1a;cursor:pointer;list-style:none}
+#side-installer summary::-webkit-details-marker{display:none}
+#side-installer summary::after{content:"+";margin-left:auto;font-size:22px;color:#7a5f1c}
+#side-installer details[open] summary::after{content:"–"}
+#side-installer ol{margin:0 0 14px;padding-left:22px;font-size:15px;line-height:1.55;color:#2f3b2d}
+#side-installer ol li{margin:0 0 6px}
+#side-installer .in-h{margin:18px 0 8px;font-size:17px;color:#1a3d1a}
+#side-installer .in-fordele{margin:0 0 10px;padding:0;list-style:none}
+#side-installer .in-fordele li{position:relative;padding:0 0 8px 28px;font-size:15px;line-height:1.5;color:#2f3b2d}
+#side-installer .in-fordele li::before{content:"";position:absolute;left:4px;top:5px;width:12px;height:7px;border-left:2.5px solid #7a5f1c;border-bottom:2.5px solid #7a5f1c;transform:rotate(-45deg)}
+#side-installer .in-note{margin:0 0 10px;font-size:13px;line-height:1.5;color:#5b6b58}
+#side-installer .in-push{display:none;min-height:52px;width:100%;border-radius:16px;border:1.5px solid #c9a84c;background:#fbf6ea;color:#14452c;font:700 16px system-ui,sans-serif;cursor:pointer;margin:0 0 8px}
+#side-installer button:focus-visible,#side-installer summary:focus-visible,#in-velkomst button:focus-visible{outline:3px solid #7a5f1c;outline-offset:2px}
+#in-velkomst{position:fixed;inset:0;z-index:100040;display:none;align-items:flex-end;justify-content:center;background:rgba(15,31,16,.55);padding:16px}
+#in-velkomst.vis{display:flex}
+#in-velkomst .iv-kort{width:100%;max-width:440px;background:#fbf6ea;border:1.5px solid #c9a84c;border-radius:22px;padding:22px 20px calc(20px + env(safe-area-inset-bottom,0px));text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+#in-velkomst .iv-ikon{width:84px;height:84px;border-radius:26%;overflow:hidden;margin:0 auto 12px;box-shadow:0 8px 18px rgba(20,50,20,.3)}
+#in-velkomst .iv-ikon img{display:block;width:100%;height:100%;object-fit:cover}
+#in-velkomst h2{margin:0 0 8px;font:700 24px/1.2 Georgia,serif;color:#14452c}
+#in-velkomst p{margin:0 0 16px;font-size:15.5px;line-height:1.55;color:#2f3b2d}
+#in-velkomst button{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;border-radius:16px;border:1.5px solid #c9a84c;background:#14452c;color:#fff;font:700 17px system-ui,sans-serif;cursor:pointer}
+#in-velkomst button.iv-sek{background:#fbf6ea;color:#14452c;margin-top:8px}
+#in-velkomst button[hidden]{display:none}
+</style>
+<div id="side-installer" class="side">
+  <div class="sek">
+    <div class="sek-tag">Lyngbygaard Golf</div>
+    <div class="sek-titel">Installér appen</div>
+    <div class="in-kort">
+      <div class="in-scene" aria-hidden="true"><div class="in-ikon"><img id="in-ikon" src="installer-ikon.jpg?v=5.13" alt="" width="520" height="520" decoding="async"></div><div class="in-skygge"></div></div>
+      <div class="in-logo"><img src="installer-logo.png?v=5.13" alt="" width="117" height="102"><span>Lyngbygaard Golf</span></div>
+      <h2 class="in-titel" id="in-titel">GolfStart 2027</h2>
+      <p class="in-sub" id="in-sub">Din vej ind i golfens verden</p>
+      <button type="button" class="in-knap" id="in-knap">Installér appen</button>
+      <p class="in-status" id="in-status" role="status" aria-live="polite"></p>
+      <div class="in-installeret" id="in-installeret">Appen er installeret. Åbn den fra din hjemmeskærm – så er alt fra Lyngbygaard Golf kun et tryk væk.</div>
+    </div>
+    <div class="in-guide" id="in-guide">
+      <h3 class="in-h">Sådan installerer du</h3>
+      <details id="in-iphone"><summary>iPhone</summary><ol><li>Åbn denne side i <strong>Safari</strong>.</li><li>Tryk på dele-ikonet <strong>⬆</strong> nederst på skærmen.</li><li>Vælg <strong>»Føj til hjemmeskærm«</strong> (scroll evt. ned i listen).</li><li>Tryk <strong>Tilføj</strong>. Ikonet ligger nu på din hjemmeskærm.</li></ol></details>
+      <details id="in-ipad"><summary>iPad</summary><ol><li>Åbn denne side i <strong>Safari</strong>.</li><li>Tryk på dele-ikonet <strong>⬆</strong> øverst til højre i Safari.</li><li>Vælg <strong>»Føj til hjemmeskærm«</strong>.</li><li>Tryk <strong>Tilføj</strong>.</li></ol></details>
+      <details id="in-android"><summary>Android</summary><ol><li>Åbn denne side i <strong>Chrome</strong>.</li><li>Tryk på menuen <strong>⋮</strong> øverst til højre.</li><li>Vælg <strong>»Installér app«</strong> (eller »Føj til startskærm«).</li><li>Bekræft med <strong>Installér</strong>.</li></ol></details>
+      <p class="in-note">Menuernes navne kan variere en smule mellem telefonmodeller og versioner.</p>
+    </div>
+    <h3 class="in-h">Personlige notifikationer</h3>
+    <ul class="in-fordele" id="in-fordele"></ul>
+    <button type="button" class="in-push" id="in-push">Slå notifikationer til</button>
+    <p class="in-note" id="in-push-note"></p>
+  </div>
+</div>
+<div id="in-velkomst" role="dialog" aria-modal="true" aria-labelledby="iv-h" hidden>
+  <div class="iv-kort">
+    <div class="iv-ikon"><img src="installer-ikon.jpg?v=5.13" alt="" width="84" height="84"></div>
+    <h2 id="iv-h">Velkommen til GolfStart 2027</h2>
+    <p id="iv-t">Dejligt at have dig med hos Lyngbygaard Golf. Appen ligger nu på din hjemmeskærm – åbn den, når du vil se dit forløb, dit hold og næste aktivitet.</p>
+    <button type="button" id="iv-ok">Kom i gang</button>
+    <button type="button" class="iv-sek" id="iv-push" hidden>Hør om notifikationer</button>
+  </div>
+</div>
+<script>
+/* ═══ V5.13 FLOATING APP-INSTALLATION – indstillinger øverst ═══
+   PUSH_AKTIV: false = tilladelsesdialogen til notifikationer vises ALDRIG (der findes endnu ingen afsender/server til push). Sættes først til true, når klubben har godkendt og opsat en push-afsender (Cloudflare Worker m.m.).
+   Når PUSH_AKTIV er true, spørges der kun efter tilladelse, når brugeren selv trykker »Slå notifikationer til« (på iPhone/iPad kun i den installerede app).
+   PUSH_TILMELD: valgfri funktion (subscription) => ... som kaldes efter tilladelse – tilsluttes senere backend. Intet gemmes i appen: kun et enkelt flag for at velkomsten er vist. */
+var INSTALL_CONFIG = {
+  TITEL: 'GolfStart 2027', UNDERTITEL: 'Din vej ind i golfens verden', KNAP: 'Installér appen',
+  VELKOMST_FLAG: 'lyg-installeret-velkomst',
+  VELKOMST_TITEL: 'Velkommen til GolfStart 2027',
+  VELKOMST_TEKST: 'Dejligt at have dig med hos Lyngbygaard Golf. Appen ligger nu på din hjemmeskærm – åbn den, når du vil se dit forløb, dit hold og næste aktivitet.',
+  PUSH_AKTIV: false, PUSH_TILMELD: null,
+  PUSH_FORDELE: [
+    'Påmindelser om dit hold og din næste aktivitet',
+    'Vigtige beskeder fra klubben, fx ændringer, aflysninger og banestatus',
+    'Nyt til begyndere – kun det, der er relevant for dig',
+    'Du bestemmer selv: du bliver først spurgt, når du er klar, og kan altid slå det fra i telefonens indstillinger'
+  ],
+  PUSH_NOTE_INAKTIV: 'Notifikationer er ikke slået til i appen endnu. Når klubben tænder for dem, bliver du først spurgt, når du selv er klar.'
+};
+(function(){
+  var C=INSTALL_CONFIG, side=document.getElementById('side-installer'); if(!side)return;
+  var $=function(id){return document.getElementById(id)}, udsat=null, installeret=false, accepteret=false;
+  var ua=navigator.userAgent||'', touchMac=(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  var erIpad=/ipad/i.test(ua)||touchMac, erIphone=/iphone|ipod/i.test(ua), erAndroid=/android/i.test(ua);
+  function standalone(){try{return !!(window.navigator.standalone||(window.matchMedia&&(matchMedia('(display-mode: standalone)').matches)))}catch(e){return false}}
+  $('in-titel').textContent=C.TITEL;$('in-sub').textContent=C.UNDERTITEL;$('in-knap').textContent=C.KNAP;
+  var fl=$('in-fordele');C.PUSH_FORDELE.forEach(function(t){var li=document.createElement('li');li.textContent=t;fl.appendChild(li)});
+  function tile(){return document.querySelector('#menu-ark-grid .menu-ark-item[data-side="installer"]')}
+  function visInstalleret(){installeret=true;side.classList.add('er-inst');var t=tile();if(t)t.hidden=true;try{t&&t.style.setProperty('display','none','important')}catch(e){}}
+  function aabnGuide(){var id=erIpad?'in-ipad':(erIphone?'in-iphone':'in-android');[].forEach.call(side.querySelectorAll('details'),function(d){d.open=(d.id===id)});var d=$(id);try{d.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'})}catch(e){}}
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();udsat=e});
+  window.addEventListener('appinstalled',function(){udsat=null;visInstalleret();$('in-status').textContent=''});
+  $('in-knap').onclick=function(){
+    var st=$('in-status');
+    if(accepteret){st.textContent='Du har allerede sagt ja – appen installeres. Find den på din hjemmeskærm om et øjeblik.';return}
+    if(udsat){var p=udsat;udsat=null;try{p.prompt();Promise.resolve(p.userChoice).then(function(r){if(r&&r.outcome==='accepted'){accepteret=true;st.textContent='Tak! Appen installeres…'}else{st.textContent='Ingen problem – du kan installere senere. Vejledningen herunder virker også.'}}).catch(function(){})}catch(e){st.textContent='';aabnGuide()}}
+    else{st.textContent=(erIphone||erIpad)?'Følg trinene herunder – det tager under et minut.':(erAndroid?'Din browser viser ikke installationsvinduet automatisk. Følg vejledningen herunder.':'På computer: brug installér-ikonet i adresselinjen i Chrome eller Edge – eller åbn appen på din telefon og følg vejledningen herunder.');aabnGuide()}
+  };
+  /* notifikationer: kun efter brugerens eget valg og kun hvis aktiveret i konfigurationen */
+  function pushMulig(){return !!(C.PUSH_AKTIV&&'Notification' in window&&(!(erIphone||erIpad)||standalone()))}
+  function pushUI(){var b=$('in-push'),n=$('in-push-note');
+    if(!pushMulig()){b.style.display='none';n.textContent=C.PUSH_AKTIV?((erIphone||erIpad)?'På iPhone og iPad kan notifikationer først slås til, når appen er installeret på hjemmeskærmen.':''):C.PUSH_NOTE_INAKTIV;return}
+    var perm=Notification.permission;
+    if(perm==='granted'){b.style.display='none';n.textContent='Notifikationer er slået til på denne enhed.'}
+    else if(perm==='denied'){b.style.display='none';n.textContent='Notifikationer er blokeret i telefonens indstillinger. Du kan slå dem til igen dér.'}
+    else{b.style.display='flex';n.textContent='Du bliver først spurgt, når du trykker på knappen.'}}
+  $('in-push').onclick=function(){
+    if(!pushMulig())return;
+    try{var r=Notification.requestPermission(function(){});Promise.resolve(r).then(function(p){pushUI();if(p==='granted'&&typeof C.PUSH_TILMELD==='function'){try{C.PUSH_TILMELD()}catch(e){}}}).catch(function(){pushUI()})}catch(e){pushUI()}};
+  /* velkomst – kun i den installerede app, kun én gang, og først når andre vinduer er lukket */
+  var vk=$('in-velkomst');try{document.body.appendChild(vk)}catch(e){}
+  function flag(){try{return localStorage.getItem(C.VELKOMST_FLAG)==='1'}catch(e){return true}}
+  function sæt(){try{localStorage.setItem(C.VELKOMST_FLAG,'1')}catch(e){}}
+  var tilbage=null;
+  function lukV(){vk.classList.remove('vis');vk.hidden=true;document.documentElement.style.overflow='';document.removeEventListener('keydown',nøgle,true);try{if(tilbage&&tilbage.focus)tilbage.focus()}catch(e){}}
+  function nøgle(e){if(!vk.classList.contains('vis'))return;if(e.key==='Escape'){e.preventDefault();lukV()}else if(e.key==='Tab'){var f=[].filter.call(vk.querySelectorAll('button'),function(b){return !b.hidden&&getComputedStyle(b).display!=='none'}),i=f.indexOf(document.activeElement);if(!f.length)return;if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&(i===-1||i===f.length-1)){e.preventDefault();f[0].focus()}}}
+  $('iv-ok').onclick=lukV;
+  $('iv-push').onclick=function(){lukV();try{window.skiftSide('installer')}catch(e){}};
+  function andreVinduer(){return !!document.querySelector('#lyg-intro:not(.lyg-ude), #julehilsen.vis, #infopopup.vis, #video-modal.vis, #pwa-popup.vis, #graduation-modal.vis')}
+  /* vent til alle andre vinduer har været lukket sammenhængende i ≥3,2 s (så pop-up-kæden – intro → julehilsen → vinter-pop-up – er færdig); giv op efter ca. 60 s og prøv igen ved næste åbning (flaget sættes først, når velkomsten faktisk vises) */
+  function visVelkomst(forsoeg,ro){
+    if(flag())return;
+    if(andreVinduer())ro=0;else ro=(ro||0)+1;
+    if(ro<4){if(forsoeg<75)setTimeout(function(){visVelkomst(forsoeg+1,ro)},800);return}
+    $('iv-h').textContent=C.VELKOMST_TITEL;$('iv-t').textContent=C.VELKOMST_TEKST;$('iv-push').hidden=!pushMulig();
+    sæt();tilbage=document.activeElement;vk.hidden=false;vk.classList.add('vis');document.documentElement.style.overflow='hidden';document.addEventListener('keydown',nøgle,true);try{$('iv-ok').focus()}catch(e){}}
+  function start(){
+    if(standalone()){visInstalleret();setTimeout(function(){visVelkomst(0,0)},1200)}
+    pushUI();
+  }
+  new MutationObserver(function(){if(side.classList.contains('vis'))pushUI()}).observe(side,{attributes:true,attributeFilter:['class']});
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
+</script>
 
 <style id="baneguide-css">
 /* ═══ V5.12 BANEGUIDE – 9-hulsbanen (Oversigt → Baneguide) ═══ */
@@ -5784,7 +5947,7 @@ var MEDLEMSKAB_CONFIG = {
 /* BILLEDSERIE – hvilke sider viser den? Én fælles komponent (#hv) ligger øverst og flyttes aldrig, så animationen kører
    uafbrudt, når man skifter side. Fjern et side-id fra listen for at skjule billederne dér (så vises det hidtidige banner).
    Oversigt åbner som et ark over den aktuelle side; siderne under Oversigt-fanen (kontakt … forbedringer) er med. */
-var HERO_CONFIG = { sider: ['velkommen','forloeb','hold','tilmeld','kontakt','links','faq','naeste','ekstra','medlemskab','forslag','forbedringer','score','baneguide'] };
+var HERO_CONFIG = { sider: ['velkommen','forloeb','hold','tilmeld','kontakt','links','faq','naeste','ekstra','medlemskab','forslag','forbedringer','score','baneguide','installer'] };
 (function(){var g=window.skiftSide;if(typeof g!=='function')return;window.skiftSide=function(id){document.body.classList.toggle('paa-forside',id==='velkommen');document.body.classList.toggle('hero-paa',HERO_CONFIG.sider.indexOf(id)!==-1);return g.apply(this,arguments)};})();
 </script>
 <script>
